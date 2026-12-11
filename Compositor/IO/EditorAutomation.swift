@@ -89,21 +89,21 @@ final class EditorAutomation {
             guard (try? FileManager.default.removeItem(at: url)) != nil else { continue }
             let reply: [String: Any]
             if handling {
-                reply = ["error": "Compositor is handling another request. Try again when it finishes."]
+                reply = ["error": "Compositor is handling another request. Try again when it finishes.".localized]
             } else {
                 handling = true
                 do {
                     guard let deadline = request["deadline"] as? Double, deadline >= Date().timeIntervalSince1970,
                           deadline <= Date().timeIntervalSince1970 + 300,
                           let action = request["action"] as? String,
-                          let arguments = request["arguments"] as? [String: Any] else { throw Failure("Invalid request.") }
+                          let arguments = request["arguments"] as? [String: Any] else { throw Failure("Invalid request.".localized) }
                     // Disconnected in Settings: Claude's extension stays in Claude, and this is what turns it away.
                     if MCPConnect.isClaude(request["client"] as? String), MCPConnect.shared.claudeDisconnected {
-                        throw Failure("Compositor is disconnected from Claude. Connect it again in Compositor's Settings.")
+                        throw Failure("Compositor is disconnected from Claude. Connect it again in Compositor's Settings.".localized)
                     }
                     try await authorize(in: workspace.window)
                     guard deadline >= Date().timeIntervalSince1970 else {
-                        throw Failure("The MCP request expired. Send it again.")
+                        throw Failure("The MCP request expired. Send it again.".localized)
                     }
                     var input: URL?
                     if let path = request["input"] as? String {
@@ -126,13 +126,13 @@ final class EditorAutomation {
     private func authorize(in window: NSWindow?) async throws {
         if MCPAccess.current == .undecided {
             guard NSApp.modalWindow == nil, window?.attachedSheet == nil else {
-                throw Failure("Close the current dialog and try the MCP request again.")
+                throw Failure("Close the current dialog and try the MCP request again.".localized)
             }
             let alert = NSAlert()
-            alert.messageText = "Allow MCP control?"
-            alert.informativeText = "Local MCP clients can view and edit open projects, import media, and save or export your work. You can change this in Settings → General."
-            alert.addButton(withTitle: "Don’t Allow").keyEquivalent = "\u{1b}"
-            alert.addButton(withTitle: "Allow").keyEquivalent = ""
+            alert.messageText = "Allow MCP control?".localized
+            alert.informativeText = "Local MCP clients can view and edit open projects, import media, and save or export your work. You can change this in Settings → General.".localized
+            alert.addButton(withTitle: "Don’t Allow".localized).keyEquivalent = "\u{1b}"
+            alert.addButton(withTitle: "Allow".localized).keyEquivalent = ""
             NSApp.activate()
             let answer: NSApplication.ModalResponse
             if let window, window.isVisible {
@@ -515,10 +515,10 @@ final class EditorAutomation {
             value = try JSONDecoder().decode(LayerAdjustment.self, from: data)
         } catch let error as DecodingError {
             let path = decodingPath(of: error)
-            throw Failure(path.isEmpty ? "Invalid settings for this adjustment." : "Invalid setting for \"\(path)\".")
+            throw Failure(path.isEmpty ? "Invalid settings for this adjustment.".localized : String(format: "Invalid setting for \"%@\".".localized, path))
         }
-        guard value.kind == old.kind else { throw Failure("Invalid setting for \"kind\".") }
-        if let field = value.invalidField { throw Failure("Invalid setting for \"\(field)\".") }
+        guard value.kind == old.kind else { throw Failure("Invalid setting for \"kind\".".localized) }
+        if let field = value.invalidField { throw Failure(String(format: "Invalid setting for \"%@\".".localized, field)) }
         return value
     }
 
@@ -565,14 +565,14 @@ final class EditorAutomation {
 
     private func color(_ args: [String: Any]) throws -> PaletteColor {
         guard let hex = args["color"] as? String, hex.count == 7, hex.first == "#",
-              let value = UInt32(hex.dropFirst(), radix: 16) else { throw Failure("Use #RRGGBB for color.") }
+              let value = UInt32(hex.dropFirst(), radix: 16) else { throw Failure("Use #RRGGBB for color.".localized) }
         return PaletteColor(red: CGFloat((value >> 16) & 255) / 255,
                             green: CGFloat((value >> 8) & 255) / 255, blue: CGFloat(value & 255) / 255)
     }
 
     private func validateName(_ name: String) throws {
         guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, name.utf8.count <= 1024 else {
-            throw Failure("Layer name must contain between 1 and 1024 bytes.")
+            throw Failure("Layer name must contain between 1 and 1024 bytes.".localized)
         }
     }
 }
