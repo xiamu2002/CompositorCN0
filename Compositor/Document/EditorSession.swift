@@ -635,6 +635,7 @@ final class EditorSession {
         }
         tool = value
         if value == .shape { adoptShapeKindFromSelection() }
+        if value == .pen { penHandleDragIndex = nil }
         if value.isBrushTool { _ = MetalBrushCoverage.shared }
         if value == .crop, cropRect == nil, let document {
             cropRatioChoice = "Free"
