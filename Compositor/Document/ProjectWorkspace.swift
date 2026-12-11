@@ -41,7 +41,7 @@ final class ProjectWorkspace {
     private var freeUntitledName: String {
         let taken = Set(tabs.map(\.title))
         guard taken.contains("Untitled") else { return "Untitled" }
-        return (2...).lazy.map { "Untitled \($0)" }.first { !taken.contains($0) }!
+        return (2...).lazy.map { String(format: "Untitled %lld".localized, Int64($0)) }.first { !taken.contains($0) }!
     }
     /// Whether a tab can close: not the only one while it's empty, the blank start it would only be replaced with.
     func canClose(_ tab: ProjectTab) -> Bool {
@@ -266,9 +266,9 @@ final class ProjectWorkspace {
         }
         let used = target.session.document?.layers.reduce(0) { $0 + ($1.asset.map { $0.image.width * $0.image.height } ?? 0) } ?? 0
         let added = copied.reduce(0) { $0 + ($1.asset.map { $0.image.width * $0.image.height } ?? 0) }
-        guard used + added <= DocumentLimits.documentPixelBudget else { target.session.importError = "The copied layers exceed this project’s \(DocumentLimits.documentBudgetMegapixels)-megapixel limit."; return }
+        guard used + added <= DocumentLimits.documentPixelBudget else { target.session.importError = String(format: "The copied layers exceed this project’s %lld-megapixel limit.".localized, Int64(DocumentLimits.documentBudgetMegapixels)); return }
         guard target.session.canRetainGIFSources(in: (target.session.document?.layers ?? []) + copied) else {
-            target.session.importError = "The copied GIFs exceed this project’s animation memory limit."
+            target.session.importError = "The copied GIFs exceed this project’s animation memory limit.".localized
             return
         }
         isManaging = true
