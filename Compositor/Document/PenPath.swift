@@ -85,3 +85,39 @@ struct PenPath: Equatable {
         }
     }
 }
+
+
+extension EditorSession {
+    /// Adds an anchor, or closes the path when the first anchor is clicked again.
+    func addPenAnchor(at point: CGPoint) {
+        guard tool == .pen, point.x.isFinite, point.y.isFinite, !isProjectBusy else { return }
+        if let first = penPath.anchors.first, penPath.canClose,
+           hypot(first.point.x - point.x, first.point.y - point.y) <= 8 / max(viewport.zoom, 0.05) {
+            penPath.close()
+            penHandleDragIndex = nil
+            return
+        }
+        penPath.append(PenAnchor(point: point))
+        penHandleDragIndex = penPath.anchors.isEmpty ? nil : penPath.anchors.count - 1
+    }
+
+    /// Pulls a symmetric pair of direction handles from the anchor just placed.
+    func dragPenHandle(to point: CGPoint) {
+        guard tool == .pen, let index = penHandleDragIndex, penPath.anchors.indices.contains(index),
+              point.x.isFinite, point.y.isFinite else { return }
+        let anchor = penPath.anchors[index].point
+        let incoming = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
+        penPath.moveHandle(at: index, incoming: true, to: incoming)
+        penPath.moveHandle(at: index, incoming: false, to: point)
+    }
+
+    func finishPenPathAsSelection() {
+        guard tool == .pen, penPath.isClosed, penPath.anchors.count >= 3, canEditSelection else { return }
+        applySelection(penPath.cgPath, mode: .replace, name: "Pen Path Selection")
+    }
+
+    func clearPenPath() {
+        penPath = PenPath()
+        penHandleDragIndex = nil
+    }
+}
