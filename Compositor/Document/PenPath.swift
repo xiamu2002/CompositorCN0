@@ -94,6 +94,42 @@ nonisolated struct PenPath: Codable, Equatable, Sendable {
         if anchors.count < 3 { isClosed = false }
     }
 
+    func offset(x: CGFloat, y: CGFloat) -> PenPath {
+        var result = self
+        for index in result.anchors.indices {
+            result.anchors[index].move(by: CGSize(width: x, height: y))
+        }
+        return result
+    }
+
+    func scaled(x: CGFloat, y: CGFloat) -> PenPath {
+        var result = self
+        for index in result.anchors.indices {
+            func scale(_ point: CGPoint) -> CGPoint {
+                CGPoint(x: point.x * x, y: point.y * y)
+            }
+            result.anchors[index].point = scale(result.anchors[index].point)
+            result.anchors[index].incoming = result.anchors[index].incoming.map(scale)
+            result.anchors[index].outgoing = result.anchors[index].outgoing.map(scale)
+        }
+        return result
+    }
+
+    func quarterTurned(clockwise: Bool, canvas: CGSize) -> PenPath {
+        var result = self
+        func turn(_ point: CGPoint) -> CGPoint {
+            clockwise
+                ? CGPoint(x: canvas.height - point.y, y: point.x)
+                : CGPoint(x: point.y, y: canvas.width - point.x)
+        }
+        for index in result.anchors.indices {
+            result.anchors[index].point = turn(result.anchors[index].point)
+            result.anchors[index].incoming = result.anchors[index].incoming.map(turn)
+            result.anchors[index].outgoing = result.anchors[index].outgoing.map(turn)
+        }
+        return result
+    }
+
     private static func addSegment(from start: PenAnchor, to end: PenAnchor, in path: CGMutablePath) {
         let control1 = start.outgoing ?? start.point
         let control2 = end.incoming ?? end.point
