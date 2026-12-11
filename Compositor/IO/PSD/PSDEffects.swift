@@ -53,7 +53,7 @@ nonisolated enum PSDEffects {
 
         if let (items, shown) = record("FrFX", multi: "frameFXMulti", name: "stroke") {
             if enumeration(items["PntT"]).map({ $0 != "SClr" }) == true {
-                notes.append("A gradient or pattern stroke isn’t supported and was left out.")
+                notes.append("A gradient or pattern stroke isn’t supported and was left out.".localized)
             } else if let (red, green, blue) = color(items) {
                 var size = pixels(items, "Sz  ", upTo: StrokeEffect.maxSize)
                 let position = enumeration(items["Styl"])
@@ -67,22 +67,22 @@ nonisolated enum PSDEffects {
                                               opacity: opacity(items), inside: position == "InsF")
             }
         }
-        if let (items, shown) = record("DrSh", multi: "dropShadowMulti", name: "drop shadow"), let (red, green, blue) = color(items) {
+        if let (items, shown) = record("DrSh", multi: "dropShadowMulti", name: "drop shadow".localized), let (red, green, blue) = color(items) {
             effects.shadow = ShadowEffect(enabled: shown, angle: angle(items), distance: pixels(items, "Dstn", upTo: 5000),
                                           blur: pixels(items, "blur", upTo: 500), red: red, green: green, blue: blue,
                                           opacity: opacity(items))
         }
-        if let (items, shown) = record("IrSh", multi: "innerShadowMulti", name: "inner shadow"), let (red, green, blue) = color(items) {
+        if let (items, shown) = record("IrSh", multi: "innerShadowMulti", name: "inner shadow".localized), let (red, green, blue) = color(items) {
             effects.innerShadow = InnerShadowEffect(enabled: shown, angle: angle(items), distance: pixels(items, "Dstn", upTo: 5000),
                                                     blur: pixels(items, "blur", upTo: 500), red: red, green: green, blue: blue,
                                                     opacity: opacity(items))
         }
-        if let (items, shown) = record("OrGl", multi: nil, name: "outer glow") {
+        if let (items, shown) = record("OrGl", multi: nil, name: "outer glow".localized) {
             if let (red, green, blue) = color(items) {
                 effects.outerGlow = OuterGlowEffect(enabled: shown, size: pixels(items, "blur", upTo: 500),
                                                     red: red, green: green, blue: blue, opacity: opacity(items))
             } else {
-                notes.append("A gradient outer glow isn’t supported and was left out.")
+                notes.append("A gradient outer glow isn’t supported and was left out.".localized)
             }
         }
         if let (items, shown) = record("IrGl", multi: nil, name: "inner glow") {
@@ -91,18 +91,17 @@ nonisolated enum PSDEffects {
                                                     red: red, green: green, blue: blue, opacity: opacity(items))
                 if enumeration(items["glwS"]) == "SrcC" { notes.append("An inner glow from the center now glows from the edge.") }
             } else {
-                notes.append("A gradient inner glow isn’t supported and was left out.")
+                notes.append("A gradient inner glow isn’t supported and was left out.".localized)
             }
         }
-        if let (items, shown) = record("SoFi", multi: "solidFillMulti", name: "color overlay"), let (red, green, blue) = color(items) {
+        if let (items, shown) = record("SoFi", multi: "solidFillMulti", name: "color overlay".localized), let (red, green, blue) = color(items) {
             effects.colorOverlay = ColorOverlayEffect(enabled: shown, red: red, green: green, blue: blue, opacity: opacity(items))
         }
-        let unsupported = [("ebbl", nil, "Bevel & Emboss"), ("ChFX", nil, "Satin"),
-                           ("GrFl", "gradientFillMulti", "Gradient Overlay"), ("patternFill", nil, "Pattern Overlay")]
+        let unsupported = [("ebbl", nil, "Bevel & Emboss".localized), ("ChFX", nil, "Satin".localized),
+                           ("GrFl", "gradientFillMulti", "Gradient Overlay".localized), ("patternFill", nil, "Pattern Overlay".localized)]
             .compactMap { key, multi, name in record(key, multi: multi, name: name).map { _ in name } }
         if !unsupported.isEmpty {
-            notes.append(unsupported.joined(separator: ", ") + (unsupported.count == 1 ? " isn’t" : " aren’t")
-                         + " supported and " + (unsupported.count == 1 ? "was" : "were") + " left out.")
+            notes.append(unsupported.joined(separator: "、") + (unsupported.count == 1 ? " isn’t supported and was left out.".localized : " aren’t supported and were left out.".localized))
         }
         // Fill fades the pixels and keeps the effects; with no effects it is no different from the layer's opacity.
         if fill < 255, !effects.isEmpty { effects.fill = FillEffect(opacity: Double(fill) / 255) }
