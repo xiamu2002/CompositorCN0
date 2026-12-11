@@ -8,7 +8,7 @@ nonisolated enum ExportError: LocalizedError {
     case tooLarge, render, encode, webPTooLarge
     var errorDescription: String? {
         switch self {
-        case .webPTooLarge: "WebP images can be up to 16,383 pixels on a side. Export a smaller size."
+        case .webPTooLarge: "WebP images can be up to 16,383 pixels on a side. Export a smaller size.".localized
         case .tooLarge: "Image export supports canvases up to \(DocumentLimits.maxSurfaceMegapixels) megapixels and \(DocumentLimits.maxSide.formatted()) pixels per side."
         case .render: "The canvas could not be rendered. Try a smaller canvas."
         case .encode: "The image could not be encoded."
