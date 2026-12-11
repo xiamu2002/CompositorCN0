@@ -1588,3 +1588,16 @@
 "Width:Height" = "宽度:高度";
 "Width:height, such as 4:5 or 3:2" = "宽度:高度，例如 4:5 或 3:2";
 "Enter a positive ratio within the document size limits." = "请输入符合文档尺寸限制的正数比例。";
+
+
+/* 画笔说明与形状工具提示 */
+"The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain" = "喷枪笔触柔和，可通过硬度增强边缘；钢笔绘制平滑且两端渐细的墨迹；铅笔则呈现石墨质感，并会随着反复描画在纸张纹理上逐渐加深。";
+"Smooth edges; turn off for hard pixel edges, like a pencil" = "平滑边缘；关闭后可获得类似铅笔的硬像素边缘";
+"Color of the selected line" = "所选线条的颜色";
+"Color of the next line" = "下一条线的颜色";
+"Fill color of the selected shape" = "所选形状的填充颜色";
+"Stroke color" = "描边颜色";
+"Stroke drawn inside the shape, in pixels. 0 draws none" = "在形状内部绘制的描边宽度，单位为像素；设为 0 则不描边";
+"Dashes of the selected line; they grow with its width" = "所选线条的虚线样式；虚线长度会随线宽增加";
+"How this line's ends are finished" = "设置线条两端的端点样式";
+"Round this rectangle's corners by this many pixels; 0 keeps them square" = "将矩形圆角半径设为此像素值；设为 0 则保持直角";
