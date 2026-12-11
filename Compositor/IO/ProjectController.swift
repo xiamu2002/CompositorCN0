@@ -95,7 +95,7 @@ final class ProjectController {
             panel.canChooseDirectories = true
             panel.canChooseFiles = false
             panel.canCreateDirectories = true
-            panel.title = "Export \(layers.count) Layers as PNGs"
+            panel.title = String(format: "Export %lld Layers as PNGs".localized, Int64(layers.count))
             panel.message = "Choose a folder for the layers’ PNGs.".localized
             panel.prompt = "Export".localized
             guard await run(panel), let url = panel.url else { return }
@@ -104,8 +104,9 @@ final class ProjectController {
             let existing = urls.filter { FileManager.default.fileExists(atPath: $0.path) }
             if !existing.isEmpty {
                 let alert = NSAlert()
-                alert.messageText = existing.count == 1 ? "“\(existing[0].lastPathComponent)” already exists. Replace it?"
-                    : "\(existing.count) of these files already exist in “\(url.lastPathComponent)”. Replace them?"
+                alert.messageText = existing.count == 1
+                    ? String(format: "“%@” already exists. Replace it?".localized, existing[0].lastPathComponent)
+                    : String(format: "%lld of these files already exist in “%@”. Replace them?".localized, Int64(existing.count), url.lastPathComponent)
                 alert.addButton(withTitle: "Replace".localized)
                 alert.addButton(withTitle: "Cancel")
                 guard await show(alert) == .alertFirstButtonReturn else { return }
@@ -124,7 +125,9 @@ final class ProjectController {
         } catch { await showError("Couldn’t export layers", error: error); return }
         if !empty.isEmpty {
             let alert = NSAlert()
-            alert.messageText = empty.count == 1 ? "“\(empty[0])” has nothing to export" : "\(empty.count) layers have nothing to export"
+            alert.messageText = empty.count == 1
+                ? String(format: "“%@” has nothing to export".localized, empty[0])
+                : String(format: "%lld layers have nothing to export".localized, Int64(empty.count))
             alert.informativeText = "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG."
             alert.addButton(withTitle: "OK")
             _ = await show(alert)
