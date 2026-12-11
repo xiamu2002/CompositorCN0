@@ -134,7 +134,8 @@ extension EditorSession {
         beginEdit(actionName)
         let m = snapshot.manifest
         document = CanvasDocument(id: m.documentID, width: m.width, height: m.height,
-            layers: snapshot.documentLayers, resolution: m.resolution ?? 72, guides: m.guides ?? [])
+            layers: snapshot.documentLayers, resolution: m.resolution ?? 72, guides: m.guides ?? [],
+            penPath: m.penPath ?? PenPath())
         endEdit()
         if keepingZoom { viewport.recenter() } else { viewport.fit(documentSize: document!.size) }
     }
