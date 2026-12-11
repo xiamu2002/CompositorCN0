@@ -2171,7 +2171,7 @@ final class CanvasView: NSView {
                 }
             } else {
                 session.addPenAnchor(at: pixel)
-                selectedPenAnchorIndex = session.penPath.anchors.indices.last
+                selectedPenAnchorIndex = session.penPath.isClosed ? 0 : session.penPath.anchors.indices.last
             }
             synchronizeDisplay()
             return
@@ -2206,7 +2206,7 @@ final class CanvasView: NSView {
             let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
             switch drag {
             case .anchor(let index): session.penPath.moveAnchor(at: index, to: pixel)
-            case .handle(let index, let incoming): session.penPath.moveHandle(at: index, incoming: incoming, to: pixel)
+            case .handle(let index, let incoming): session.penPath.moveHandle(at: index, incoming: incoming, to: pixel, symmetric: !event.modifierFlags.contains(.option))
             }
             synchronizeDisplay()
             return
@@ -2634,7 +2634,10 @@ final class CanvasView: NSView {
             return
         }
         if session.tool == .pen, !session.penPath.isEmpty, [53, 36, 76, 51, 117].contains(event.keyCode) {
-            if event.keyCode == 53 { session.clearPenPath() }
+            if event.keyCode == 53 {
+                session.clearPenPath()
+                selectedPenAnchorIndex = nil
+            }
             else if [36, 76].contains(event.keyCode) { session.finishPenPathAsSelection() }
             else if !session.penPath.anchors.isEmpty {
                 let index = selectedPenAnchorIndex.flatMap { session.penPath.anchors.indices.contains($0) ? $0 : nil }
