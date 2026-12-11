@@ -194,7 +194,8 @@ extension EditorSession {
               !penPath.isEmpty, !isProjectBusy else { return }
         if fill && !penPath.isClosed { return }
         let path = penPath.cgPath
-        let bleed: CGFloat = fill ? 1 : 3
+        let strokeWidth = CGFloat(min(max(penStrokeWidth.isFinite ? penStrokeWidth : 4, 0.25), 200))
+        let bleed: CGFloat = fill ? 1 : strokeWidth / 2 + 2
         let rect = path.boundingBoxOfPath.insetBy(dx: -bleed, dy: -bleed).integral
         guard rect.width >= 1, rect.height >= 1,
               rect.width * rect.height <= CGFloat(Self.maxShapePixels) else {
@@ -212,7 +213,7 @@ extension EditorSession {
                 context.fillPath()
             } else {
                 context.setStrokeColor(color)
-                context.setLineWidth(4)
+                context.setLineWidth(strokeWidth)
                 context.setLineCap(.round)
                 context.setLineJoin(.round)
                 context.strokePath()
