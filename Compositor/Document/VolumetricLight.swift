@@ -606,7 +606,7 @@ extension EditorSession {
         layer.transform = source.transform
         layer.name = "Depth"
         layer.parentID = source.parentID
-        beginEdit("Extract Depth")
+        beginEdit("Extract Depth".localized)
         document?.layers.insert(layer, at: index + 1)
         activeLayerID = layer.id
         endEdit()
