@@ -80,7 +80,7 @@ struct ProjectTests {
         let reopened = EditorSession()
         reopened.installProject(loaded, from: url)
         #expect(reopened.document?.penPath == path)
-        #expect(reopened.document?.penPath?.isClosed == true)
+        #expect(reopened.document?.penPath.isClosed == true)
     }
 
     @Test func projectRoundTripSurvivesSourceRemovalAndPackageMove() async throws {
