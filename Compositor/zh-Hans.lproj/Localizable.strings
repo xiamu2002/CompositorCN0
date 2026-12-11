@@ -1578,3 +1578,13 @@
 "Close search" = "关闭搜索";
 "Search Layers" = "搜索图层";
 "Search layers" = "搜索图层";
+
+
+/* 颜色选择器与自定义裁剪比例 */
+"The color before: click to go back to it" = "之前的颜色：点击可恢复为该颜色";
+"Current color" = "当前颜色";
+"Custom…" = "自定义…";
+"Custom ratio" = "自定义比例";
+"Width:Height" = "宽度:高度";
+"Width:height, such as 4:5 or 3:2" = "宽度:高度，例如 4:5 或 3:2";
+"Enter a positive ratio within the document size limits." = "请输入符合文档尺寸限制的正数比例。";
