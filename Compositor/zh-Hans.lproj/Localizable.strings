@@ -1755,3 +1755,11 @@
 "Pattern Overlay" = "图案叠加";
 " isn’t supported and was left out." = "不受支持，已将其忽略。";
 " aren’t supported and were left out." = "不受支持，已将其忽略。";
+
+
+/* 多图层 PNG 导出对话框 */
+"Export %lld Layers as PNGs" = "导出 %lld 个图层为 PNG";
+"“%@” already exists. Replace it?" = "“%@”已存在。要替换吗？";
+"%lld of these files already exist in “%@”. Replace them?" = "其中 %lld 个文件已存在于“%@”中。要替换吗？";
+"“%@” has nothing to export" = "“%@”没有可导出的内容";
+"%lld layers have nothing to export" = "%lld 个图层没有可导出的内容";
