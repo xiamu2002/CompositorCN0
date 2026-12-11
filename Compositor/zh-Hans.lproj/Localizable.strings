@@ -1630,3 +1630,19 @@
 "Stop proofing" = "停止颜色校样";
 "Show the document's own colors again" = "恢复显示文档原本的颜色";
 "CMYK Proof" = "CMYK 颜色校样";
+
+
+/* 主菜单与图层导出 */
+"Show Extras" = "显示额外控件";
+"Distances" = "距离";
+"Sharpen" = "锐化";
+"Reduce Noise" = "减少杂色";
+"Volumetric Light" = "体积光";
+"Rim Light" = "轮廓光";
+"Export Layer as PNG" = "将图层导出为 PNG";
+"Choose a folder for the layers’ PNGs." = "为这些图层的 PNG 文件选择一个文件夹。";
+"Replace" = "替换";
+"Couldn’t export layers" = "无法导出图层";
+"A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG." = "没有可见像素的图层（例如调整图层）不会保存为 PNG。";
+"Grid Settings" = "网格设置";
+"Untitled.comp" = "未命名.comp";
