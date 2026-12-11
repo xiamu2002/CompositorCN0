@@ -116,9 +116,20 @@ extension EditorSession {
         applySelection(penPath.cgPath, mode: .replace, name: "Pen Path Selection")
     }
 
+    func closePenPath() {
+        guard penPath.canClose else { return }
+        beginEdit("Close Pen Path")
+        penPath.close()
+        penHandleDragIndex = nil
+        endEdit()
+    }
+
     func clearPenPath() {
+        guard !penPath.isEmpty else { return }
+        beginEdit("Clear Pen Path")
         penPath = PenPath()
         penHandleDragIndex = nil
+        endEdit()
     }
 
     /// Renders the current path to a new pixel layer. The vector path stays available for
