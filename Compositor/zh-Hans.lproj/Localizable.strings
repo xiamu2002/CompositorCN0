@@ -1705,3 +1705,26 @@
 "Horizontal Spacing" = "水平间距";
 "Vertical Spacing" = "垂直间距";
 "Distribute %@ (three or more layers)" = "分布%@（至少三个图层）";
+
+
+/* MCP 控制授权与自动化错误 */
+"Compositor is handling another request. Try again when it finishes." = "Compositor 正在处理另一个请求。请等待处理完成后重试。";
+"Invalid request." = "请求无效。";
+"Compositor is disconnected from Claude. Connect it again in Compositor's Settings." = "Compositor 与 Claude 的连接已断开。请在 Compositor 的设置中重新连接。";
+"The MCP request expired. Send it again." = "MCP 请求已超时，请重新发送。";
+"Close the current dialog and try the MCP request again." = "请关闭当前对话框，然后重新尝试 MCP 请求。";
+"Allow MCP control?" = "允许 MCP 控制吗？";
+"Local MCP clients can view and edit open projects, import media, and save or export your work. You can change this in Settings → General." = "本地 MCP 客户端可以查看和编辑已打开的项目、导入媒体，以及保存或导出作品。你可以在“设置 → 通用”中更改此权限。";
+"Don’t Allow" = "不允许";
+"Allow" = "允许";
+"Invalid settings for this adjustment." = "此调整的设置无效。";
+"Invalid setting for \"%@\"." = "“%@”设置无效。";
+"Use #RRGGBB for color." = "颜色请使用 #RRGGBB 格式。";
+"Layer name must contain between 1 and 1024 bytes." = "图层名称长度必须为 1 到 1024 字节。";
+
+/* 导入与导出错误提示 */
+"The selected animation timeline is missing or invalid." = "所选动画时间轴不存在或无效。";
+"WebP images can be up to 16,383 pixels on a side. Export a smaller size." = "WebP 图像的单边尺寸最大为 16,383 像素。请缩小图像后再导出。";
+"Some dropped items couldn’t be read. Drag JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) files from Finder." = "无法读取部分拖入的文件。请从访达拖入 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。";
+"Choose a JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) file." = "请选择 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。";
+"This PDF is password-protected. Save an unlocked copy, then import that." = "此 PDF 受密码保护。请另存一份未加密的副本，然后再导入。";
