@@ -85,7 +85,7 @@ final class ProjectController {
             panel.allowedContentTypes = [.png]
             panel.canCreateDirectories = true
             panel.isExtensionHidden = false
-            panel.title = "Export Layer as PNG"
+            panel.title = "Export Layer as PNG".localized
             panel.nameFieldStringValue = names[0]
             guard await run(panel), let url = panel.url else { return }
             urls = [url]
@@ -96,8 +96,8 @@ final class ProjectController {
             panel.canChooseFiles = false
             panel.canCreateDirectories = true
             panel.title = "Export \(layers.count) Layers as PNGs"
-            panel.message = "Choose a folder for the layers’ PNGs."
-            panel.prompt = "Export"
+            panel.message = "Choose a folder for the layers’ PNGs.".localized
+            panel.prompt = "Export".localized
             guard await run(panel), let url = panel.url else { return }
             urls = names.map { url.appendingPathComponent($0) }
             folder = url
@@ -106,7 +106,7 @@ final class ProjectController {
                 let alert = NSAlert()
                 alert.messageText = existing.count == 1 ? "“\(existing[0].lastPathComponent)” already exists. Replace it?"
                     : "\(existing.count) of these files already exist in “\(url.lastPathComponent)”. Replace them?"
-                alert.addButton(withTitle: "Replace")
+                alert.addButton(withTitle: "Replace".localized)
                 alert.addButton(withTitle: "Cancel")
                 guard await show(alert) == .alertFirstButtonReturn else { return }
             }
