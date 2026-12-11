@@ -345,7 +345,7 @@ extension EditorSession {
             showEffects(before, on: editing.layerID)
             if commit {
                 setEffects(edited, on: editing.layerID,
-                           name: (original.contains(editing.kind) ? "Edit " : "Add ") + editing.kind.rawValue)
+                           name: (original.contains(editing.kind) ? "Edit ".localized : "Add ".localized) + editing.kind.localizedName)
             }
         }
         effectsEditing = nil
@@ -400,7 +400,7 @@ extension EditorSession {
         }
         var effects = document?.layers.first(where: { $0.id == target })?.effects ?? LayerEffects()
         effects.take(kind, from: original)
-        setEffects(effects, on: target, name: "Copy " + kind.localizedName)
+        setEffects(effects, on: target, name: "Copy ".localized + kind.localizedName)
         selectEffect(kind, on: target)
     }
 
@@ -408,7 +408,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == id })?.effects else { return }
         let enabled = effects.isEnabled(kind)
         effects.setEnabled(!enabled, for: kind)
-        setEffects(effects, on: id, name: (enabled ? "Hide " : "Show ") + kind.localizedName)
+        setEffects(effects, on: id, name: (enabled ? "Hide ".localized : "Show ".localized) + kind.localizedName)
     }
 
     func removeSelectedEffect() {
@@ -418,7 +418,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == selectedEffect.layerID })?.effects,
               effects.contains(selectedEffect.kind) else { effectSelection = nil; return }
         effects.remove(selectedEffect.kind)
-        setEffects(effects, on: selectedEffect.layerID, name: "Remove " + selectedEffect.kind.localizedName)
+        setEffects(effects, on: selectedEffect.layerID, name: "Remove ".localized + selectedEffect.kind.localizedName)
         effectSelection = nil
     }
 }
