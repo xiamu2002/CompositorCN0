@@ -2131,12 +2131,12 @@ final class CanvasView: NSView {
             for index in anchors.indices.reversed() {
                 let anchor = anchors[index]
                 if let incoming = anchor.incoming,
-                   hypot(viewPointDistance(session.viewport.viewPoint(from: incoming, documentSize: document.size), point)) <= 10 {
+                   viewPointDistance(session.viewport.viewPoint(from: incoming, documentSize: document.size), point) <= 10 {
                     hit = .handle(index, incoming: true)
                     break
                 }
                 if let outgoing = anchor.outgoing,
-                   hypot(viewPointDistance(session.viewport.viewPoint(from: outgoing, documentSize: document.size), point)) <= 10 {
+                   viewPointDistance(session.viewport.viewPoint(from: outgoing, documentSize: document.size), point) <= 10 {
                     hit = .handle(index, incoming: false)
                     break
                 }
@@ -2144,7 +2144,7 @@ final class CanvasView: NSView {
             if hit == nil {
                 for index in anchors.indices.reversed() {
                     let anchorPoint = session.viewport.viewPoint(from: anchors[index].point, documentSize: document.size)
-                    if hypot(viewPointDistance(anchorPoint, point)) <= 9 {
+                    if viewPointDistance(anchorPoint, point) <= 9 {
                         hit = .anchor(index)
                         break
                     }
