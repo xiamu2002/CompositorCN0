@@ -10,17 +10,17 @@ struct BrushControls: View {
                     if session.tool == .brush {
                         CompositorSegmentedPicker("Mode", selection: $session.brushMode,
                                                  options: BrushToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .help("Paint with the foreground color (B), or erase pixels away (E)".localized)
                         // After Paint and Erase, which Tab switches: the tip serves both.
                         Picker("Brush".localized, selection: $session.brushKind) {
                             ForEach(BrushKind.allCases, id: \.self) { kind in
-                                Label(kind.rawValue, systemImage: kind.symbol).tag(kind)
+                                Label(kind.rawValue.localized, systemImage: kind.symbol).tag(kind)
                             }
                         }
                         .labelsHidden().pickerStyle(.menu).fixedSize()
-                        .help("The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain")
+                        .help("The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain".localized)
                     }
                     if session.tool == .blur {
                         CompositorSegmentedPicker("Mode", selection: $session.blurMode,
