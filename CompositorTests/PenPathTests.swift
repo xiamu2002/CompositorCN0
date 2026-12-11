@@ -39,10 +39,14 @@ struct PenPathTests {
         path.append(PenAnchor(point: CGPoint(x: 12, y: 24),
                               incoming: CGPoint(x: 4, y: 24), outgoing: CGPoint(x: 20, y: 24)))
         path.append(PenAnchor(point: CGPoint(x: 80, y: 40)))
+        path.append(PenAnchor(point: CGPoint(x: 48, y: 96)))
         path.close()
+        #expect(path.isClosed)
+
         let data = try JSONEncoder().encode(path)
         let restored = try JSONDecoder().decode(PenPath.self, from: data)
         #expect(restored == path)
+        #expect(restored.isClosed)
         #expect(restored.cgPath.boundingBoxOfPath == path.cgPath.boundingBoxOfPath)
     }
 
