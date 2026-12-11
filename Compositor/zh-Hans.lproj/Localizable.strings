@@ -1763,3 +1763,7 @@
 "%lld of these files already exist in “%@”. Replace them?" = "其中 %lld 个文件已存在于“%@”中。要替换吗？";
 "“%@” has nothing to export" = "“%@”没有可导出的内容";
 "%lld layers have nothing to export" = "%lld 个图层没有可导出的内容";
+
+
+"1 more tab" = "还有 1 个标签页";
+"%lld more tabs" = "还有 %lld 个标签页";
