@@ -6,6 +6,7 @@ struct PenControls: View {
     var body: some View {
         HStack(spacing: 12) {
             Text("Pen").font(ToolHeaderStyle.titleFont)
+            Text("Click to add · drag anchors or handles to edit").font(.caption).foregroundStyle(.secondary)
             Button("Close Path") {
                 session.penPath.close()
                 session.penHandleDragIndex = nil
