@@ -13,6 +13,10 @@ struct PenControls: View {
             .disabled(!session.penPath.canClose)
             Button("Make Selection") { session.finishPenPathAsSelection() }
                 .disabled(!session.penPath.isClosed || !session.canEditSelection)
+            Text("Width \(Int(session.penStrokeWidth)) px").font(.caption).monospacedDigit()
+            Slider(value: $session.penStrokeWidth, in: 1...40, step: 1)
+                .frame(width: 96)
+                .help("Pen stroke width")
             Button("Stroke Path") { session.commitPenPath(fill: false) }
                 .disabled(session.penPath.anchors.count < 2 || !session.canEditLayers)
             Button("Fill Path") { session.commitPenPath(fill: true) }
