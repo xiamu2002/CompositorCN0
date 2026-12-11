@@ -85,11 +85,34 @@ struct PenPathTests {
         #expect(counterclockwise.anchors[0].outgoing == CGPoint(x: 25, y: 85))
     }
 
-    @Test func pathValidationRejectsNonFiniteCoordinates() {
+    @Test func appendRejectsNonFiniteCoordinates() {
         var path = PenPath()
         path.append(PenAnchor(point: CGPoint(x: CGFloat.nan, y: 10)))
-        #expect(!path.isValid)
+        #expect(path.isEmpty)
+        #expect(path.isValid)
         #expect(PenPath().isValid)
+    }
+
+    @Test func editsRejectCoordinatesOutsideTheSupportedRange() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 10, y: 20),
+                              incoming: CGPoint(x: 5, y: 20), outgoing: CGPoint(x: 15, y: 20)))
+        let original = path
+
+        path.append(PenAnchor(point: CGPoint(x: PenPath.maximumCoordinateMagnitude + 1, y: 0)))
+        #expect(path == original)
+
+        path.moveAnchor(at: 0, to: CGPoint(x: PenPath.maximumCoordinateMagnitude + 1, y: 0))
+        #expect(path == original)
+
+        path.moveHandle(at: 0, incoming: true,
+                        to: CGPoint(x: PenPath.maximumCoordinateMagnitude + 1, y: 0))
+        #expect(path == original)
+
+        path.moveHandle(at: 0, incoming: true, to: CGPoint(x: -PenPath.maximumCoordinateMagnitude, y: 20),
+                        symmetric: true)
+        #expect(path == original)
+        #expect(path.isValid)
     }
 
 
