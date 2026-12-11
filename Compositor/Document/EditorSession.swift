@@ -74,16 +74,19 @@ struct CanvasDocument: Equatable {
     var layers: [ImageLayer] = [] // Bottom to top.
     /// User-placed alignment lines. Saved with the project; undo covers them.
     var guides: [CanvasGuide] = []
+    /// Editable Pen paths are document data: saves, undo and redo keep their anchors and handles.
+    var penPath: PenPath = PenPath()
     /// Part of the document so undo/redo covers selection changes. Not saved to disk.
     var selection: DocumentSelection?
     var size: CGSize { CGSize(width: width, height: height) }
-    init(id: UUID = UUID(), width: Int, height: Int, layers: [ImageLayer] = [], resolution: Double = 72, guides: [CanvasGuide] = []) {
+    init(id: UUID = UUID(), width: Int, height: Int, layers: [ImageLayer] = [], resolution: Double = 72, guides: [CanvasGuide] = [], penPath: PenPath = PenPath()) {
         self.id = id
         self.width = width
         self.height = height
         self.layers = layers
         self.resolution = resolution
         self.guides = guides
+        self.penPath = penPath
     }
 
     // Geometry limit; raster memory limits will be established with image import.
@@ -448,7 +451,10 @@ final class EditorSession {
     /// The shape being dragged out with the Shape tool, before it becomes a layer.
     var shapeDraft: ShapeDraft?
     /// The editable vector path currently being drawn with the Pen tool.
-    var penPath = PenPath()
+    var penPath: PenPath {
+        get { document?.penPath ?? PenPath() }
+        set { document?.penPath = newValue }
+    }
     /// Anchor created by the current mouse press, while its Bézier handle is being pulled.
     var penHandleDragIndex: Int?
     var selectionModeChoice = SelectionMode.replace
