@@ -55,4 +55,41 @@ struct PenPathTests {
         #expect(path.anchors[0].incoming == CGPoint(x: 25, y: 40))
         #expect(path.anchors[0].outgoing == CGPoint(x: 35, y: 40))
     }
+    @Test func canvasOffsetAndImageScaleTransformAnchorsAndHandles() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 10, y: 20),
+                              incoming: CGPoint(x: 5, y: 15), outgoing: CGPoint(x: 15, y: 25)))
+        let offset = path.offset(x: 7, y: -3)
+        #expect(offset.anchors[0].point == CGPoint(x: 17, y: 17))
+        #expect(offset.anchors[0].incoming == CGPoint(x: 12, y: 12))
+        #expect(offset.anchors[0].outgoing == CGPoint(x: 22, y: 22))
+
+        let scaled = offset.scaled(x: 2, y: 3)
+        #expect(scaled.anchors[0].point == CGPoint(x: 34, y: 51))
+        #expect(scaled.anchors[0].incoming == CGPoint(x: 24, y: 36))
+        #expect(scaled.anchors[0].outgoing == CGPoint(x: 44, y: 66))
+    }
+
+    @Test func quarterTurnTransformsAnchorsAndHandles() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 10, y: 20),
+                              incoming: CGPoint(x: 5, y: 15), outgoing: CGPoint(x: 15, y: 25)))
+        let clockwise = path.quarterTurned(clockwise: true, canvas: CGSize(width: 100, height: 80))
+        #expect(clockwise.anchors[0].point == CGPoint(x: 60, y: 10))
+        #expect(clockwise.anchors[0].incoming == CGPoint(x: 65, y: 5))
+        #expect(clockwise.anchors[0].outgoing == CGPoint(x: 55, y: 15))
+
+        let counterclockwise = path.quarterTurned(clockwise: false, canvas: CGSize(width: 100, height: 80))
+        #expect(counterclockwise.anchors[0].point == CGPoint(x: 20, y: 90))
+        #expect(counterclockwise.anchors[0].incoming == CGPoint(x: 15, y: 95))
+        #expect(counterclockwise.anchors[0].outgoing == CGPoint(x: 25, y: 85))
+    }
+
+    @Test func pathValidationRejectsNonFiniteCoordinates() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: .nan, y: 10)))
+        #expect(!path.isValid)
+        #expect(PenPath().isValid)
+    }
+
 }
