@@ -34,6 +34,8 @@ nonisolated struct ProjectManifest: Codable, Sendable {
     var layers: [ProjectLayerRecord]
     /// Alignment guides. Missing on versions 1–7.
     var guides: [CanvasGuide]? = nil
+    /// The current editable vector path, absent in projects saved before the Pen tool.
+    var penPath: PenPath? = nil
 }
 
 nonisolated struct ProjectLayerRecord: Codable, Sendable {
