@@ -1655,3 +1655,15 @@
 "Hide " = "隐藏";
 "Show " = "显示";
 "Remove " = "移除";
+
+
+/* 导出预览与格式说明 */
+"Pause the animation preview." = "暂停动画预览。";
+"Play the animation preview." = "播放动画预览。";
+"Pause animation preview" = "暂停动画预览";
+"Play animation preview" = "播放动画预览";
+"Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%." = "此处与画布一样会应用已启用的蒙版。拖动或滚动可移动视图；双击可在适合窗口和 100% 显示之间切换。";
+"Changes" = "更改";
+"Lossless" = "无损";
+"At 100%, WebP is lossless: every pixel is kept, as in a PNG." = "质量设为 100% 时，WebP 为无损格式，会像 PNG 一样保留每个像素。";
+"No profile" = "无配置文件";
