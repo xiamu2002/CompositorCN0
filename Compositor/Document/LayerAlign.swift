@@ -136,7 +136,7 @@ extension EditorSession {
         commitTransform()
         let items = alignmentItems
         guard items.count > 2 else { return }
-        move(items, by: distribution.offsets(of: items.map(\.box)), name: "Distribute " + distribution.rawValue)
+        move(items, by: distribution.offsets(of: items.map(\.box)), name: "Distribute ".localized + distribution.rawValue.localized)
     }
 
     /// Moves each item's layers by its offset, rounded to whole pixels so nothing lands between them and has to be
