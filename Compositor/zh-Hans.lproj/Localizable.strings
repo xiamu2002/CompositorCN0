@@ -1739,3 +1739,19 @@
 
 /* 项目标签页 */
 "The copied GIFs exceed this project’s animation memory limit." = "复制的 GIF 超出此项目的动画内存限制。";
+
+
+/* Photoshop 图层效果导入提示 */
+"A gradient or pattern stroke isn’t supported and was left out." = "不支持渐变或图案描边，已将其忽略。";
+"drop shadow" = "投影";
+"inner shadow" = "内阴影";
+"outer glow" = "外发光";
+"A gradient outer glow isn’t supported and was left out." = "不支持渐变外发光，已将其忽略。";
+"A gradient inner glow isn’t supported and was left out." = "不支持渐变内发光，已将其忽略。";
+"color overlay" = "颜色叠加";
+"Bevel & Emboss" = "斜面和浮雕";
+"Satin" = "缎面";
+"Gradient Overlay" = "渐变叠加";
+"Pattern Overlay" = "图案叠加";
+" isn’t supported and was left out." = "不受支持，已将其忽略。";
+" aren’t supported and were left out." = "不受支持，已将其忽略。";
