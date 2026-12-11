@@ -1616,3 +1616,8 @@
 "Select Movie Frame" = "选择视频帧";
 "Grab Movie Frame" = "截取视频帧";
 "Relink Movie" = "重新关联视频";
+
+
+/* 字体列表搜索 */
+"Search Fonts" = "搜索字体";
+"Clear search" = "清除搜索";
