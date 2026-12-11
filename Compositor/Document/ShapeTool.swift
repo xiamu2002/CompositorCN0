@@ -394,7 +394,7 @@ extension EditorSession {
                                         lineCap: line && draft.lineCap != .round ? draft.lineCap : nil)
             if !line { style.setStroke(width: draft.strokeWidth, color: draft.strokeColor) }
             let image = try Self.shapeImage(style, size: rect.size)
-            addPixelLayer(image, at: rect.origin, name: nextShapeName(draft.kind), editName: draft.kind.rawValue,
+            addPixelLayer(image, at: rect.origin, name: nextShapeName(draft.kind), editName: draft.kind.rawValue.localized,
                           dropsSelection: false, shape: LayerShape(style: style, image: image))
         } catch { brushError = error.localizedDescription }
     }
@@ -403,8 +403,9 @@ extension EditorSession {
     func nextShapeName(_ kind: ShapeKind) -> String {
         let names = Set(document?.layers.map(\.name) ?? [])
         var number = 1
-        while names.contains("\(kind.rawValue) \(number)") { number += 1 }
-        return "\(kind.rawValue) \(number)"
+        let base = kind.rawValue.localized
+        while names.contains("\(base) \(number)") { number += 1 }
+        return "\(base) \(number)"
     }
 
     /// A shape layer scaled to a new size draws its shape again at that size, so a rounded corner keeps its radius
@@ -582,7 +583,7 @@ extension EditorSession {
         guard shapeStyleEditLayerID == nil, let layer = editingShapeLayer ?? editingLineLayer, canEditLayers else { return }
         if shapeColorPickerIsOpen { closeColorPicker(commit: true) }
         finishOpacityEdit()
-        beginEdit("Shape Style")
+        beginEdit("Shape Style".localized)
         shapeStyleEditLayerID = layer.id
     }
 
