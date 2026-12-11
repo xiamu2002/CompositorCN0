@@ -1767,3 +1767,9 @@
 
 "1 more tab" = "还有 1 个标签页";
 "%lld more tabs" = "还有 %lld 个标签页";
+
+
+/* 形状、通道与深度工具 */
+"Shape Style" = "形状样式";
+"Split Channels" = "分离通道";
+"Extract Depth" = "提取深度";
