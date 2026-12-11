@@ -1677,3 +1677,32 @@
 "GIF frame" = "GIF 帧";
 "Duplicate Frame" = "复制帧";
 "Delete Frame" = "删除帧";
+
+
+/* 图层列表工具提示与辅助功能说明 */
+"Release clipping mask" = "释放剪贴蒙版";
+"Create clipping mask" = "创建剪贴蒙版";
+"Show mask alone" = "单独显示蒙版";
+"Select layer; Cmd-click to select its pixels (Cmd-Shift adds, Cmd-Option subtracts)" = "选择图层；按住 Command 点击可载入像素选区（Command-Shift 添加，Command-Option 减去）";
+"Expand or collapse folder" = "展开或折叠文件夹";
+"Link layer and mask so they move together" = "链接图层与蒙版，使其一起移动";
+"Unlink layer and mask to move or transform them separately" = "取消图层与蒙版的链接，以便分别移动或变换";
+"Link mask: %@" = "链接蒙版：%@";
+"Unlink mask: %@" = "取消链接蒙版：%@";
+"Editable text layer" = "可编辑文字图层";
+"Select image pixels" = "选择图像像素";
+"Select layer mask; Option-click to view it alone; Shift-click to enable/disable; Cmd-click to select its black areas (Cmd-Shift adds, Cmd-Option subtracts)" = "选择图层蒙版；按住 Option 点击可单独查看；按住 Shift 点击可启用或停用；按住 Command 点击可选择蒙版的黑色区域（Command-Shift 添加，Command-Option 减去）";
+"Select %@: %@" = "选择%@：%@";
+"Select mask: %@" = "选择蒙版：%@";
+"Text · Double-click to edit" = "文字 · 双击进行编辑";
+"Adjustment · Double-click to edit" = "调整 · 双击进行编辑";
+"Folder" = "文件夹";
+"Animated GIF: select it to show its frames under the canvas" = "动画 GIF：选择此图层可在画布下方显示动画帧";
+"HDR layer: keeps light brighter than white, shown as white" = "HDR 图层：保留亮度高于白色的光线，但缩略图显示为白色";
+"16-bit layer: keeps 16 bits a channel" = "16 位图层：每个通道保留 16 位精度";
+"Missing source" = "源图层不存在";
+"Clipped to %@" = "剪贴到 %@";
+"Clipping mask based on %@. Option-click the bottom of its row to release." = "基于 %@ 的剪贴蒙版。按住 Option 点击该图层行底部可释放蒙版。";
+"Editable text" = "可编辑文字";
+"Click to select; double-click to edit; Option-drag to copy %@" = "单击选择；双击编辑；按住 Option 拖动可复制%@";
+"%@ effect" = "%@效果";
