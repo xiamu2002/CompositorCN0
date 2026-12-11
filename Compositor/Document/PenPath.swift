@@ -2,7 +2,7 @@ import AppKit
 
 /// One editable anchor in a Pen path. Handles are absolute document-space points.
 /// A missing handle makes that side of the segment meet the anchor with a straight tangent.
-struct PenAnchor: Codable, Equatable, Sendable {
+nonisolated struct PenAnchor: Codable, Equatable, Sendable {
     var point: CGPoint
     var incoming: CGPoint?
     var outgoing: CGPoint?
@@ -21,7 +21,26 @@ struct PenAnchor: Codable, Equatable, Sendable {
 
 /// An editable Bézier path in document pixels. It is runtime tool state, not a raster layer:
 /// anchors and handles remain editable until the user converts the path to a selection or paint.
-struct PenPath: Codable, Equatable, Sendable {
+nonisolated struct PenPath: Codable, Equatable, Sendable {
+    /// Reject corrupt or unreasonable path payloads before a project is installed.
+    static let maximumAnchorCount = 100_000
+    static let maximumCoordinateMagnitude: CGFloat = 1_000_000
+
+    var isValid: Bool {
+        guard anchors.count <= Self.maximumAnchorCount,
+              !isClosed || anchors.count >= 3 else { return false }
+        func valid(_ point: CGPoint) -> Bool {
+            point.x.isFinite && point.y.isFinite
+                && abs(point.x) <= Self.maximumCoordinateMagnitude
+                && abs(point.y) <= Self.maximumCoordinateMagnitude
+        }
+        return anchors.allSatisfy { anchor in
+            valid(anchor.point)
+                && (anchor.incoming.map(valid) ?? true)
+                && (anchor.outgoing.map(valid) ?? true)
+        }
+    }
+
     var anchors: [PenAnchor] = []
     var isClosed = false
 
