@@ -200,10 +200,10 @@ private struct AlignButton: View {
     private func row(_ alignments: [LayerAlignment], _ distributions: [LayerDistribution]) -> some View {
         HStack(spacing: 2) {
             ForEach(alignments, id: \.self) { alignment in
-                icon(alignment.symbol, "Align " + alignment.rawValue) { session.alignLayers(alignment) }
+                icon(alignment.symbol, "Align ".localized + alignment.rawValue.localized) { session.alignLayers(alignment) }
             }
             ForEach(distributions, id: \.self) { distribution in
-                icon(distribution.symbol, "Distribute " + distribution.rawValue + " (three or more layers)") {
+                icon(distribution.symbol, String(format: "Distribute %@ (three or more layers)".localized, distribution.rawValue.localized)) {
                     session.distributeLayers(distribution)
                 }
                 .disabled(!session.canDistributeLayers)
