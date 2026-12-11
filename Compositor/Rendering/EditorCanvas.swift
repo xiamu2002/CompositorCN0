@@ -25,6 +25,8 @@ final class CanvasView: NSView {
         case handle(Int, incoming: Bool)
     }
     private var penPathDrag: PenPathDrag?
+    /// The anchor targeted by Delete/Backspace; nil means use the last anchor.
+    private var selectedPenAnchorIndex: Int?
     var inlineTextEditor: InlineTextEditor?
     /// The text being typed, rendered as the layer will hold it, remade only when its style changes.
     private var draftTextCache: (style: LayerTextStyle, image: CGImage)?
@@ -1088,7 +1090,7 @@ final class CanvasView: NSView {
         NSColor.systemBlue.setStroke()
         path.stroke()
 
-        for anchor in anchors {
+        for (index, anchor) in anchors.enumerated() {
             let point = viewPoint(anchor.point)
             for handle in [anchor.incoming, anchor.outgoing].compactMap({ $0 }) {
                 let handlePoint = viewPoint(handle)
@@ -1105,11 +1107,15 @@ final class CanvasView: NSView {
                 handleDot.lineWidth = 1
                 handleDot.stroke()
             }
-            let dot = NSBezierPath(ovalIn: CGRect(x: point.x - 4, y: point.y - 4, width: 8, height: 8))
-            NSColor.white.setFill()
+            let isSelected = index == selectedPenAnchorIndex
+            let dot = NSBezierPath(ovalIn: CGRect(x: point.x - (isSelected ? 5 : 4),
+                                                   y: point.y - (isSelected ? 5 : 4),
+                                                   width: isSelected ? 10 : 8,
+                                                   height: isSelected ? 10 : 8))
+            (isSelected ? NSColor.systemBlue : NSColor.white).setFill()
             dot.fill()
             NSColor.systemBlue.setStroke()
-            dot.lineWidth = 1.5
+            dot.lineWidth = isSelected ? 2 : 1.5
             dot.stroke()
         }
     }
@@ -2152,6 +2158,12 @@ final class CanvasView: NSView {
                 }
             }
             if let hit {
+                switch hit {
+                case .anchor(let index):
+                    selectedPenAnchorIndex = index
+                case .handle(let index, _):
+                    selectedPenAnchorIndex = index
+                }
                 if case .anchor(0) = hit, session.penPath.canClose, !event.modifierFlags.contains(.option) {
                     session.penPath.close()
                 } else {
@@ -2159,6 +2171,7 @@ final class CanvasView: NSView {
                 }
             } else {
                 session.addPenAnchor(at: pixel)
+                selectedPenAnchorIndex = session.penPath.anchors.indices.last
             }
             synchronizeDisplay()
             return
@@ -2459,6 +2472,9 @@ final class CanvasView: NSView {
         if session.tool == .pen {
             session.penHandleDragIndex = nil
             penPathDrag = nil
+            if let selectedPenAnchorIndex, !session.penPath.anchors.indices.contains(selectedPenAnchorIndex) {
+                self.selectedPenAnchorIndex = session.penPath.anchors.indices.last
+            }
             session.endEdit()
         }
         if rgbSplitDrag || volumetricDrag {
@@ -2620,10 +2636,14 @@ final class CanvasView: NSView {
         if session.tool == .pen, !session.penPath.isEmpty, [53, 36, 76, 51, 117].contains(event.keyCode) {
             if event.keyCode == 53 { session.clearPenPath() }
             else if [36, 76].contains(event.keyCode) { session.finishPenPathAsSelection() }
-            else if !session.penPath.isClosed, !session.penPath.anchors.isEmpty {
+            else if !session.penPath.anchors.isEmpty {
+                let index = selectedPenAnchorIndex.flatMap { session.penPath.anchors.indices.contains($0) ? $0 : nil }
+                    ?? (session.penPath.anchors.count - 1)
                 session.beginEdit("Remove Pen Anchor")
-                session.penPath.removeAnchor(at: session.penPath.anchors.count - 1)
+                session.penPath.removeAnchor(at: index)
                 session.endEdit()
+                selectedPenAnchorIndex = session.penPath.anchors.isEmpty ? nil
+                    : min(index, session.penPath.anchors.count - 1)
             }
             session.penHandleDragIndex = nil
             synchronizeDisplay()
