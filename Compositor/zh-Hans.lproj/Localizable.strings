@@ -1601,3 +1601,18 @@
 "Dashes of the selected line; they grow with its width" = "所选线条的虚线样式；虚线长度会随线宽增加";
 "How this line's ends are finished" = "设置线条两端的端点样式";
 "Round this rectangle's corners by this many pixels; 0 keeps them square" = "将矩形圆角半径设为此像素值；设为 0 则保持直角";
+
+
+/* 视频帧时间轴与颜色面板 */
+"Reset colors to black and white (D)" = "将颜色重置为黑色和白色 (D)";
+"Reset all" = "全部重置";
+"Unmute movie" = "取消静音";
+"Mute movie" = "静音";
+"Movie playhead" = "视频播放头";
+"Grab Frame" = "截取帧";
+"Relink…" = "重新关联…";
+"Movie unavailable. Right-click the timeline to relink and play." = "视频不可用。右键点击时间轴以重新关联并播放。";
+"Movie unavailable. Right-click the timeline to relink and scrub." = "视频不可用。右键点击时间轴以重新关联并逐帧浏览。";
+"Select Movie Frame" = "选择视频帧";
+"Grab Movie Frame" = "截取视频帧";
+"Relink Movie" = "重新关联视频";
