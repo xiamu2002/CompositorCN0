@@ -167,8 +167,13 @@ extension EditorSession {
             penHandleDragIndex = nil
             return
         }
+        let previousAnchorCount = penPath.anchors.count
         penPath.append(PenAnchor(point: point))
-        penHandleDragIndex = penPath.anchors.isEmpty ? nil : penPath.anchors.count - 1
+        // append() can reject duplicate or out-of-range points. Only arm handle dragging
+        // when this mouse press actually created a new anchor.
+        penHandleDragIndex = penPath.anchors.count > previousAnchorCount
+            ? penPath.anchors.count - 1
+            : nil
     }
 
     /// Pulls a symmetric pair of direction handles from the anchor just placed.
