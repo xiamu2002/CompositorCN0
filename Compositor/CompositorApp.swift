@@ -177,7 +177,7 @@ struct CompositorApp: App {
                                                                               set: { session.showsTransformControls = $0 }))
                                 .configuredKeyboardShortcut("h").disabled(session.document == nil)
                         } else {
-                            Toggle("Show Extras", isOn: Binding(get: { session.showsExtras }, set: { session.showsExtras = $0 }))
+                            Toggle("Show Extras".localized, isOn: Binding(get: { session.showsExtras }, set: { session.showsExtras = $0 }))
                                 .configuredKeyboardShortcut("h").disabled(session.document == nil)
                         }
                         Divider()
@@ -209,7 +209,7 @@ struct CompositorApp: App {
                                     .configuredKeyboardShortcut("'").disabled(session.document == nil)
                                 Toggle("Guides".localized, isOn: Binding(get: { session.showsGuides }, set: { session.showsGuides = $0 }))
                                     .configuredKeyboardShortcut(";").disabled(session.document == nil)
-                                Toggle("Distances", isOn: Binding(get: { session.showsDistances }, set: { session.showsDistances = $0 }))
+                                Toggle("Distances".localized, isOn: Binding(get: { session.showsDistances }, set: { session.showsDistances = $0 }))
                                     .disabled(session.document == nil)
                             }
                             Button("Grid Settings…".localized) { applicationDelegate.projects.gridSettings() }
