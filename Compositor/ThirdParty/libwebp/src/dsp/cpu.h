@@ -67,7 +67,8 @@
 // files without intrinsics, allowing the corresponding Init() to be called.
 // Files containing intrinsics will need to be built targeting the instruction
 // set so should succeed on one of the earlier tests.
-#if (defined(__SSE2__) || defined(WEBP_MSC_SSE2)) && \
+#if !defined(WEBP_DISABLE_X86_SIMD) && \
+    (defined(__SSE2__) || defined(WEBP_MSC_SSE2)) && \
     (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE2))
 #define WEBP_USE_SSE2
 #endif
@@ -76,7 +77,8 @@
 #define WEBP_HAVE_SSE2
 #endif
 
-#if (defined(__SSE4_1__) || defined(WEBP_MSC_SSE41)) && \
+#if !defined(WEBP_DISABLE_X86_SIMD) && \
+    (defined(__SSE4_1__) || defined(WEBP_MSC_SSE41)) && \
     (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_SSE41))
 #define WEBP_USE_SSE41
 #endif
@@ -85,7 +87,8 @@
 #define WEBP_HAVE_SSE41
 #endif
 
-#if (defined(__AVX2__) || defined(WEBP_MSC_AVX2)) && \
+#if !defined(WEBP_DISABLE_X86_SIMD) && \
+    (defined(__AVX2__) || defined(WEBP_MSC_AVX2)) && \
     (!defined(HAVE_CONFIG_H) || defined(WEBP_HAVE_AVX2))
 #define WEBP_USE_AVX2
 #endif

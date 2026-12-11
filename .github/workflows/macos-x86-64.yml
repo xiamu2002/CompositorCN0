@@ -76,6 +76,7 @@ jobs:
               -configuration "$CFG" \
               -destination 'generic/platform=macOS' \
               ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
+              'GCC_PREPROCESSOR_DEFINITIONS=$(inherited) WEBP_DISABLE_X86_SIMD=1' \
               -archivePath "$PWD/Compositor.xcarchive" \
               -derivedDataPath DerivedData \
               CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM="$TEAM"
@@ -109,6 +110,7 @@ jobs:
               -configuration "$CFG" \
               -destination 'generic/platform=macOS' \
               ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
+              'GCC_PREPROCESSOR_DEFINITIONS=$(inherited) WEBP_DISABLE_X86_SIMD=1' \
               -derivedDataPath DerivedData \
               CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
             APP_PATH="$PWD/DerivedData/Build/Products/$CFG/Compositor.app"
