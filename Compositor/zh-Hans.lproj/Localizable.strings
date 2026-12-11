@@ -1706,3 +1706,10 @@
 "Editable text" = "可编辑文字";
 "Click to select; double-click to edit; Option-drag to copy %@" = "单击选择；双击编辑；按住 Option 拖动可复制%@";
 "%@ effect" = "%@效果";
+
+
+/* 图层移动与复制记录 */
+"Duplicate Layers" = "复制图层";
+"Duplicate Layer" = "复制图层";
+"Move Layers" = "移动图层";
+"Move Layer" = "移动图层";
