@@ -447,6 +447,10 @@ final class EditorSession {
     var shapeColorPreview: (layerID: UUID, image: CGImage)?
     /// The shape being dragged out with the Shape tool, before it becomes a layer.
     var shapeDraft: ShapeDraft?
+    /// The editable vector path currently being drawn with the Pen tool.
+    var penPath = PenPath()
+    /// Anchor created by the current mouse press, while its Bézier handle is being pulled.
+    var penHandleDragIndex: Int?
     var selectionModeChoice = SelectionMode.replace
     /// Mode implied by the Shift/Option keys currently held, nil when neither is.
     var heldSelectionMode: SelectionMode?
