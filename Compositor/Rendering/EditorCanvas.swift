@@ -2123,6 +2123,7 @@ final class CanvasView: NSView {
             brushLastPixel = pixel
             synchronizeDisplay()
         } else if session.tool == .pen, let document = session.document {
+            session.beginEdit("Pen Path")
             let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
             // Existing handles and anchors are directly editable. Handles take priority so they
             // remain easy to grab even when they sit close to their anchor.
@@ -2455,7 +2456,11 @@ final class CanvasView: NSView {
         return horizontal ? CGPoint(x: pixel.x, y: anchor.y) : CGPoint(x: anchor.x, y: pixel.y)
     }
     override func mouseUp(with event: NSEvent) {
-        if session.tool == .pen { session.penHandleDragIndex = nil; penPathDrag = nil }
+        if session.tool == .pen {
+            session.penHandleDragIndex = nil
+            penPathDrag = nil
+            session.endEdit()
+        }
         if rgbSplitDrag || volumetricDrag {
             rgbSplitDrag = false
             volumetricDrag = false
@@ -2616,7 +2621,9 @@ final class CanvasView: NSView {
             if event.keyCode == 53 { session.clearPenPath() }
             else if [36, 76].contains(event.keyCode) { session.finishPenPathAsSelection() }
             else if !session.penPath.isClosed, !session.penPath.anchors.isEmpty {
+                session.beginEdit("Remove Pen Anchor")
                 session.penPath.removeAnchor(at: session.penPath.anchors.count - 1)
+                session.endEdit()
             }
             session.penHandleDragIndex = nil
             synchronizeDisplay()
