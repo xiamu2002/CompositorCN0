@@ -26,18 +26,19 @@ nonisolated struct PenPath: Codable, Equatable, Sendable {
     static let maximumAnchorCount = 100_000
     static let maximumCoordinateMagnitude: CGFloat = 1_000_000
 
+    private static func isSafe(_ point: CGPoint) -> Bool {
+        point.x.isFinite && point.y.isFinite
+            && abs(point.x) <= Self.maximumCoordinateMagnitude
+            && abs(point.y) <= Self.maximumCoordinateMagnitude
+    }
+
     var isValid: Bool {
         guard anchors.count <= Self.maximumAnchorCount,
               !isClosed || anchors.count >= 3 else { return false }
-        func valid(_ point: CGPoint) -> Bool {
-            point.x.isFinite && point.y.isFinite
-                && abs(point.x) <= Self.maximumCoordinateMagnitude
-                && abs(point.y) <= Self.maximumCoordinateMagnitude
-        }
         return anchors.allSatisfy { anchor in
-            valid(anchor.point)
-                && (anchor.incoming.map(valid) ?? true)
-                && (anchor.outgoing.map(valid) ?? true)
+            Self.isSafe(anchor.point)
+                && (anchor.incoming.map(Self.isSafe) ?? true)
+                && (anchor.outgoing.map(Self.isSafe) ?? true)
         }
     }
 
@@ -63,7 +64,10 @@ nonisolated struct PenPath: Codable, Equatable, Sendable {
     }
 
     mutating func append(_ anchor: PenAnchor) {
-        guard !isClosed else { return }
+        guard !isClosed, anchors.count < Self.maximumAnchorCount,
+              Self.isSafe(anchor.point),
+              anchor.incoming.map(Self.isSafe) ?? true,
+              anchor.outgoing.map(Self.isSafe) ?? true else { return }
         if let last = anchors.last, hypot(last.point.x - anchor.point.x, last.point.y - anchor.point.y) < 0.01 {
             return
         }
@@ -76,25 +80,26 @@ nonisolated struct PenPath: Codable, Equatable, Sendable {
     }
 
     mutating func moveAnchor(at index: Int, to point: CGPoint) {
-        guard anchors.indices.contains(index), point.x.isFinite, point.y.isFinite else { return }
+        guard anchors.indices.contains(index), Self.isSafe(point) else { return }
         var anchor = anchors[index]
         anchor.move(by: CGSize(width: point.x - anchor.point.x, height: point.y - anchor.point.y))
+        guard Self.isSafe(anchor.point),
+              anchor.incoming.map(Self.isSafe) ?? true,
+              anchor.outgoing.map(Self.isSafe) ?? true else { return }
         anchors[index] = anchor
     }
 
     mutating func moveHandle(at index: Int, incoming: Bool, to point: CGPoint, symmetric: Bool = false) {
-        guard anchors.indices.contains(index), point.x.isFinite, point.y.isFinite else { return }
+        guard anchors.indices.contains(index), Self.isSafe(point) else { return }
         let anchor = anchors[index].point
+        let opposite = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
+        guard !symmetric || Self.isSafe(opposite) else { return }
         if incoming {
             anchors[index].incoming = point
-            if symmetric {
-                anchors[index].outgoing = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
-            }
+            if symmetric { anchors[index].outgoing = opposite }
         } else {
             anchors[index].outgoing = point
-            if symmetric {
-                anchors[index].incoming = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
-            }
+            if symmetric { anchors[index].incoming = opposite }
         }
     }
 
