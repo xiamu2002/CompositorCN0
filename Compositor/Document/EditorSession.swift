@@ -457,6 +457,8 @@ final class EditorSession {
     }
     /// Anchor created by the current mouse press, while its Bézier handle is being pulled.
     var penHandleDragIndex: Int?
+    /// Width used when the current vector path is rasterized as a stroke.
+    var penStrokeWidth: Double = 4
     var selectionModeChoice = SelectionMode.replace
     /// Mode implied by the Shift/Option keys currently held, nil when neither is.
     var heldSelectionMode: SelectionMode?
