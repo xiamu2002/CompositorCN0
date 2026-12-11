@@ -64,6 +64,7 @@ struct ToolRailStack: View {
         Button { session.selectTool(tool) } label: {
             Group {
                 if tool == .gradient { GradientToolIcon().frame(width: 18, height: 18) }
+                else if tool == .pen { Image(systemName: "pencil.tip.crop.circle").font(.system(size: 17)) }
                 else if tool == .cloneStamp { CloneStampToolIcon().frame(width: 18, height: 18) }
                 else if tool == .lasso, session.lassoKind == .polygonal { PolygonalLassoToolIcon().frame(width: 18, height: 18) }
                 else if tool == .wand, session.wandMode == .object { ObjectSelectionToolIcon().frame(width: 18, height: 18) }
