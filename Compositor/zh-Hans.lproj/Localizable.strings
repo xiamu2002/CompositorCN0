@@ -1566,7 +1566,7 @@
 "Shapes" = "形状";
 "Folders" = "文件夹";
 "Adjustments" = "调整";
-"Selected" = "已选中";
+
 "Filter to image layers" = "仅显示图像图层";
 "Filter to shape layers" = "仅显示形状图层";
 "Filter to text layers" = "仅显示文字图层";
