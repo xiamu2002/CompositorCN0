@@ -260,6 +260,9 @@ nonisolated struct LayerEffects: Codable, Equatable, Sendable {
 nonisolated enum LayerEffectKind: String, CaseIterable, Sendable {
     case fill = "Fill"
     case stroke = "Stroke", shadow = "Drop Shadow", colorOverlay = "Color Overlay", innerShadow = "Inner Shadow", outerGlow = "Outer Glow", innerGlow = "Inner Glow"
+
+    /// The localized name.
+    var localizedName: String { rawValue.localized }
 }
 
 struct LayerEffectSelection: Equatable {
@@ -397,7 +400,7 @@ extension EditorSession {
         }
         var effects = document?.layers.first(where: { $0.id == target })?.effects ?? LayerEffects()
         effects.take(kind, from: original)
-        setEffects(effects, on: target, name: "Copy " + kind.rawValue)
+        setEffects(effects, on: target, name: "Copy " + kind.localizedName)
         selectEffect(kind, on: target)
     }
 
@@ -405,7 +408,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == id })?.effects else { return }
         let enabled = effects.isEnabled(kind)
         effects.setEnabled(!enabled, for: kind)
-        setEffects(effects, on: id, name: (enabled ? "Hide " : "Show ") + kind.rawValue)
+        setEffects(effects, on: id, name: (enabled ? "Hide " : "Show ") + kind.localizedName)
     }
 
     func removeSelectedEffect() {
@@ -415,7 +418,7 @@ extension EditorSession {
         guard var effects = document?.layers.first(where: { $0.id == selectedEffect.layerID })?.effects,
               effects.contains(selectedEffect.kind) else { effectSelection = nil; return }
         effects.remove(selectedEffect.kind)
-        setEffects(effects, on: selectedEffect.layerID, name: "Remove " + selectedEffect.kind.rawValue)
+        setEffects(effects, on: selectedEffect.layerID, name: "Remove " + selectedEffect.kind.localizedName)
         effectSelection = nil
     }
 }

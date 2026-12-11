@@ -65,6 +65,9 @@ nonisolated enum AdjustmentKind: String, Codable, CaseIterable, Sendable {
         case .hsv, .levels, .invert: return nil
         }
     }
+
+    /// The localized name.
+    var localizedName: String { rawValue.localized }
 }
 nonisolated struct LayerAdjustment: Codable, Equatable, Sendable {
     var kind: AdjustmentKind
@@ -271,7 +274,7 @@ nonisolated struct LayerAdjustment: Codable, Equatable, Sendable {
 extension EditorSession {
     func addAdjustment(_ kind: AdjustmentKind, opensEditor: Bool = true) {
         guard canEditLayers, let document, document.layers.count < 10_000 else { return }
-        var layer = ImageLayer(name: kind.rawValue, blankSize: document.size)
+        var layer = ImageLayer(name: kind.localizedName, blankSize: document.size)
         var adjustment = LayerAdjustment(kind: kind)
         // A new Gradient Map runs from the foreground to the background color, as in Photoshop;
         // each Grain layer gets a pattern of its own.
@@ -293,7 +296,7 @@ extension EditorSession {
         layer.adjustment = adjustment
         layer.parentID = activeLayer?.isGroup == true ? activeLayerID : activeLayer?.parentID
         let index = document.layers.firstIndex { $0.id == activeLayerID }.map { $0 + 1 } ?? document.layers.count
-        beginEdit("New \(kind.rawValue) Adjustment")
+        beginEdit("New \(kind.localizedName) Adjustment")
         self.document?.layers.insert(layer, at: index)
         if let parent = layer.parentID { collapsedGroupIDs.remove(parent) }
         activeLayerID = layer.id
