@@ -1521,3 +1521,60 @@
 "Drag a path segment to bend it · ⌘Z undo · Tab changes path tool" = "拖动路径线段使其弯曲 · ⌘Z 撤销 · Tab 切换路径工具";
 "Click a path segment to cut it · Closed paths open; open paths split into separate pieces · ⌘Z undo" = "单击路径线段将其剪断 · 闭合路径变为开放,开放路径拆分为独立线段 · ⌘Z 撤销";
 "Drag the circular eraser across the selected path · [ ] size · Right-drag size · Escape returns to Draw · ⌘Z undo" = "将圆形橡皮拖过选中的路径 · [ ] 调整大小 · 右键拖动调整大小 · Esc 返回绘制 · ⌘Z 撤销";
+
+
+/* 设置窗口与 MCP 连接 */
+"General" = "通用";
+"Shortcuts" = "快捷键";
+"Updates" = "更新";
+"Settings" = "设置";
+"Lets AI apps view and edit your open projects." = "允许 AI 应用查看和编辑已打开的项目。";
+"Appearance" = "外观";
+"Allow MCP control" = "允许 MCP 控制";
+"Add Compositor to your AI app" = "将 Compositor 添加到 AI 应用";
+"Turn on Allow MCP control to connect AI apps." = "开启“允许 MCP 控制”以连接 AI 应用。";
+"Software Update" = "软件更新";
+"Installed version" = "已安装版本";
+"Last checked" = "上次检查";
+"Never" = "从未";
+"Check for updates automatically" = "自动检查更新";
+"Release Notes" = "发行说明";
+"Read what changed in each version on GitHub." = "在 GitHub 上查看各版本的更新内容。";
+"View GitHub Releases" = "查看 GitHub 发行版本";
+"Adds Compositor to ChatGPT." = "将 Compositor 添加到 ChatGPT。";
+"Adds Compositor to Claude as an extension." = "将 Compositor 作为扩展添加到 Claude。";
+"Paste into Terminal." = "粘贴到终端中。";
+"ChatGPT isn't on this Mac." = "此 Mac 上未安装 ChatGPT。";
+"Connected. Restart ChatGPT to start using it." = "已连接。重新启动 ChatGPT 即可开始使用。";
+"Connected. Ask ChatGPT in a new chat." = "已连接。在 ChatGPT 的新对话中即可使用。";
+"Claude isn't on this Mac." = "此 Mac 上未安装 Claude。";
+"Connected. Ask Claude in a new chat." = "已连接。在 Claude 的新对话中即可使用。";
+"Disconnected. To remove it from Claude too, use Claude's Settings › Plugins." = "已断开连接。如需同时从 Claude 中移除，请前往 Claude 的“设置 › 插件”。";
+"Click Install in Claude to finish." = "在 Claude 中点击“安装”以完成设置。";
+"Connected" = "已连接";
+"Disconnect" = "断开连接";
+"Connect" = "连接";
+"Open Again" = "重新打开";
+"Copied" = "已复制";
+"Copy Setup" = "复制配置";
+"Development" = "开发版本";
+
+/* 图层列表筛选与搜索 */
+"No layers match the filter." = "没有符合筛选条件的图层。";
+"Clear All" = "全部清除";
+"Images" = "图像";
+"Shapes" = "形状";
+"Folders" = "文件夹";
+"Adjustments" = "调整";
+"Selected" = "已选中";
+"Filter to image layers" = "仅显示图像图层";
+"Filter to shape layers" = "仅显示形状图层";
+"Filter to text layers" = "仅显示文字图层";
+"Filter to folder layers" = "仅显示文件夹图层";
+"Filter to adjustment layers" = "仅显示调整图层";
+"Filter to the selected layers" = "仅显示选中的图层";
+"Close the search" = "关闭搜索";
+"Search layers by name" = "按名称搜索图层";
+"Close search" = "关闭搜索";
+"Search Layers" = "搜索图层";
+"Search layers" = "搜索图层";
