@@ -120,4 +120,42 @@ extension EditorSession {
         penPath = PenPath()
         penHandleDragIndex = nil
     }
+
+    /// Renders the current path to a new pixel layer. The vector path stays available for
+    /// further edits; fill requires a closed path, while stroke also works on open paths.
+    func commitPenPath(fill: Bool) {
+        guard tool == .pen, canEditLayers, penPath.anchors.count >= (fill ? 3 : 2),
+              !penPath.isEmpty, !isProjectBusy else { return }
+        if fill && !penPath.isClosed { return }
+        let path = penPath.cgPath
+        let bleed: CGFloat = fill ? 1 : 3
+        let rect = path.boundingBoxOfPath.insetBy(dx: -bleed, dy: -bleed).integral
+        guard rect.width >= 1, rect.height >= 1,
+              rect.width * rect.height <= CGFloat(Self.maxShapePixels) else {
+            brushError = "That path is too large to render."
+            return
+        }
+        do {
+            let context = try BrushRaster.context(width: Int(rect.width), height: Int(rect.height), mask: false)
+            context.translateBy(x: -rect.minX, y: -rect.minY)
+            context.addPath(path)
+            let color = CGColor(srgbRed: foregroundColor.red, green: foregroundColor.green,
+                                blue: foregroundColor.blue, alpha: 1)
+            if fill {
+                context.setFillColor(color)
+                context.fillPath()
+            } else {
+                context.setStrokeColor(color)
+                context.setLineWidth(4)
+                context.setLineCap(.round)
+                context.setLineJoin(.round)
+                context.strokePath()
+            }
+            guard let image = context.makeImage() else { throw ExportError.render }
+            addPixelLayer(image, at: rect.origin, name: fill ? "Pen Fill" : "Pen Stroke",
+                          editName: fill ? "Fill Path" : "Stroke Path", dropsSelection: false)
+        } catch {
+            brushError = error.localizedDescription
+        }
+    }
 }
