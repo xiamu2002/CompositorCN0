@@ -1624,21 +1624,65 @@
 
 
 /* 选区工具与色彩校样提示 */
+"How many pixels to expand, contract or feather the selection by" = "设置选区扩展、收缩或羽化的像素数";
+"Hide the gamut warning" = "隐藏色域警告";
+"Stop marking colors the profile can't print" = "停止标记色彩配置文件无法打印的颜色";
+"Stop proofing" = "停止颜色校样";
+"Show the document's own colors again" = "恢复显示文档原本的颜色";
+"CMYK Proof" = "CMYK 颜色校样";
 
 
 /* 主菜单与图层导出 */
+"Show Extras" = "显示额外控件";
+"Distances" = "距离";
+"Sharpen" = "锐化";
+"Reduce Noise" = "减少杂色";
+"Volumetric Light" = "体积光";
+"Rim Light" = "轮廓光";
+"Export Layer as PNG" = "将图层导出为 PNG";
+"Choose a folder for the layers’ PNGs." = "为这些图层的 PNG 文件选择一个文件夹。";
+"Replace" = "替换";
+"Couldn’t export layers" = "无法导出图层";
+"A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG." = "没有可见像素的图层（例如调整图层）不会保存为 PNG。";
+"Grid Settings" = "网格设置";
+"Untitled.comp" = "未命名.comp";
 
 
 /* 图层效果历史记录 */
+"Edit " = "编辑";
+"Add " = "添加";
+"Copy " = "复制";
+"Hide " = "隐藏";
+"Show " = "显示";
+"Remove " = "移除";
 
 
 /* 导出预览与格式说明 */
+"Pause the animation preview." = "暂停动画预览。";
+"Play the animation preview." = "播放动画预览。";
+"Pause animation preview" = "暂停动画预览";
+"Play animation preview" = "播放动画预览";
+"Enabled masks apply here, as on the canvas. Drag or scroll to move around; double-click switches between Fit and 100%." = "此处与画布一样会应用已启用的蒙版。拖动或滚动可移动视图；双击可在适合窗口和 100% 显示之间切换。";
+"Changes" = "更改";
+"Lossless" = "无损";
+"At 100%, WebP is lossless: every pixel is kept, as in a PNG." = "质量设为 100% 时，WebP 为无损格式，会像 PNG 一样保留每个像素。";
+"No profile" = "无配置文件";
 
 
 /* GIF 时间轴 */
+"Pause" = "暂停";
+"Play" = "播放";
+"How long each frame shows" = "每帧的显示时长";
+"Frame delay" = "帧延迟";
+"GIF frame" = "GIF 帧";
+"Duplicate Frame" = "复制帧";
+"Delete Frame" = "删除帧";
 
 
 /* 图层列表工具提示与辅助功能说明 */
+"Animated GIF: select it to show its frames under the canvas" = "动画 GIF：选择此图层可在画布下方显示动画帧";
+"HDR layer: keeps light brighter than white, shown as white" = "HDR 图层：保留亮度高于白色的光线，但缩略图显示为白色";
+"16-bit layer: keeps 16 bits a channel" = "16 位图层：每个通道保留 16 位精度";
 
 
 /* 图层移动与复制记录 */
