@@ -2,7 +2,7 @@ import AppKit
 
 /// One editable anchor in a Pen path. Handles are absolute document-space points.
 /// A missing handle makes that side of the segment meet the anchor with a straight tangent.
-struct PenAnchor: Equatable {
+struct PenAnchor: Codable, Equatable, Sendable {
     var point: CGPoint
     var incoming: CGPoint?
     var outgoing: CGPoint?
@@ -21,7 +21,7 @@ struct PenAnchor: Equatable {
 
 /// An editable Bézier path in document pixels. It is runtime tool state, not a raster layer:
 /// anchors and handles remain editable until the user converts the path to a selection or paint.
-struct PenPath: Equatable {
+struct PenPath: Codable, Equatable, Sendable {
     var anchors: [PenAnchor] = []
     var isClosed = false
 
