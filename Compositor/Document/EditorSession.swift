@@ -116,6 +116,7 @@ enum NavigationTool: String, CaseIterable {
         case .blur: return NSLocalizedString("Smear (R)", comment: "")
         case .gradient: return NSLocalizedString("Gradient (G)", comment: "")
         case .shape: return NSLocalizedString("Shape (U) · Shift-U switches Rectangle/Ellipse", comment: "")
+        case .pen: return NSLocalizedString("Pen (P) · Click to add anchors, drag to pull Bézier handles", comment: "")
         case .crop: return NSLocalizedString("Crop (C)", comment: "")
         case .move: return NSLocalizedString("Move / Transform (V)", comment: "")
         case .hand: return NSLocalizedString("Hand (H)", comment: "")
