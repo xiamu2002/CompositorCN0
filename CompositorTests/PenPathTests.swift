@@ -92,4 +92,21 @@ struct PenPathTests {
         #expect(PenPath().isValid)
     }
 
+
+    @Test func removingAnAnchorReopensAClosedPathWhenTooFewRemain() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 0, y: 0)))
+        path.append(PenAnchor(point: CGPoint(x: 100, y: 0)))
+        path.append(PenAnchor(point: CGPoint(x: 50, y: 100)))
+        path.close()
+
+        path.removeAnchor(at: 1)
+        #expect(path.anchors.count == 2)
+        #expect(!path.isClosed)
+        #expect(path.isValid)
+
+        path.removeAnchor(at: 0)
+        #expect(path.anchors.count == 1)
+        #expect(path.isValid)
+    }
 }
