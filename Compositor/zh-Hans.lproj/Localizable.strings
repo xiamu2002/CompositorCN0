@@ -1621,3 +1621,12 @@
 /* 字体列表搜索 */
 "Search Fonts" = "搜索字体";
 "Clear search" = "清除搜索";
+
+
+/* 选区工具与色彩校样提示 */
+"How many pixels to expand, contract or feather the selection by" = "设置选区扩展、收缩或羽化的像素数";
+"Hide the gamut warning" = "隐藏色域警告";
+"Stop marking colors the profile can't print" = "停止标记色彩配置文件无法打印的颜色";
+"Stop proofing" = "停止颜色校样";
+"Show the document's own colors again" = "恢复显示文档原本的颜色";
+"CMYK Proof" = "CMYK 颜色校样";
