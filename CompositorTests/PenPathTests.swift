@@ -34,6 +34,18 @@ struct PenPathTests {
         #expect(path.cgPath.boundingBoxOfPath == CGRect(x: 0, y: 0, width: 100, height: 100))
     }
 
+    @Test func pathRoundTripsThroughCodable() throws {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 12, y: 24),
+                              incoming: CGPoint(x: 4, y: 24), outgoing: CGPoint(x: 20, y: 24)))
+        path.append(PenAnchor(point: CGPoint(x: 80, y: 40)))
+        path.close()
+        let data = try JSONEncoder().encode(path)
+        let restored = try JSONDecoder().decode(PenPath.self, from: data)
+        #expect(restored == path)
+        #expect(restored.cgPath.boundingBoxOfPath == path.cgPath.boundingBoxOfPath)
+    }
+
     @Test func movingAnAnchorKeepsItsHandlesAttached() {
         var path = PenPath()
         path.append(PenAnchor(point: CGPoint(x: 10, y: 10),
