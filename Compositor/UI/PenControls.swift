@@ -8,8 +8,7 @@ struct PenControls: View {
             Text("Pen").font(ToolHeaderStyle.titleFont)
             Text("Click to add · drag anchors or handles to edit").font(.caption).foregroundStyle(.secondary)
             Button("Close Path") {
-                session.penPath.close()
-                session.penHandleDragIndex = nil
+                session.closePenPath()
             }
             .disabled(!session.penPath.canClose)
             Button("Make Selection") { session.finishPenPathAsSelection() }
