@@ -82,10 +82,20 @@ nonisolated struct PenPath: Codable, Equatable, Sendable {
         anchors[index] = anchor
     }
 
-    mutating func moveHandle(at index: Int, incoming: Bool, to point: CGPoint) {
+    mutating func moveHandle(at index: Int, incoming: Bool, to point: CGPoint, symmetric: Bool = false) {
         guard anchors.indices.contains(index), point.x.isFinite, point.y.isFinite else { return }
-        if incoming { anchors[index].incoming = point }
-        else { anchors[index].outgoing = point }
+        let anchor = anchors[index].point
+        if incoming {
+            anchors[index].incoming = point
+            if symmetric {
+                anchors[index].outgoing = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
+            }
+        } else {
+            anchors[index].outgoing = point
+            if symmetric {
+                anchors[index].incoming = CGPoint(x: anchor.x * 2 - point.x, y: anchor.y * 2 - point.y)
+            }
+        }
     }
 
     mutating func removeAnchor(at index: Int) {
