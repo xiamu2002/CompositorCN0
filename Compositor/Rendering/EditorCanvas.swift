@@ -2151,7 +2151,11 @@ final class CanvasView: NSView {
                 }
             }
             if let hit {
-                penPathDrag = hit
+                if case .anchor(0) = hit, session.penPath.canClose, !event.modifierFlags.contains(.option) {
+                    session.penPath.close()
+                } else {
+                    penPathDrag = hit
+                }
             } else {
                 session.addPenAnchor(at: pixel)
             }
