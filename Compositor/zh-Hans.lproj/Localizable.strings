@@ -1728,3 +1728,10 @@
 "Some dropped items couldn’t be read. Drag JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) files from Finder." = "无法读取部分拖入的文件。请从访达拖入 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。";
 "Choose a JPEG, PNG, GIF, HEIC, HEIF, TIFF, WebP, PDF, or Photoshop (PSD) file." = "请选择 JPEG、PNG、GIF、HEIC、HEIF、TIFF、WebP、PDF 或 Photoshop (PSD) 文件。";
 "This PDF is password-protected. Save an unlocked copy, then import that." = "此 PDF 受密码保护。请另存一份未加密的副本，然后再导入。";
+
+
+/* 画笔类型与位深转换 */
+"Airbrush" = "喷枪";
+"Pencil" = "铅笔";
+"Convert to 16-Bit" = "转换为 16 位";
+"Convert to 8-Bit" = "转换为 8 位";
