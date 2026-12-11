@@ -20,6 +20,13 @@ struct EditorCanvas: NSViewRepresentable {
 }
 
 final class CanvasView: NSView {
+    private enum PenPathDrag {
+        case anchor(Int)
+        case handle(Int, incoming: Bool)
+    }
+    private var penPathDrag: PenPathDrag?
+    /// The anchor targeted by Delete/Backspace; nil means use the last anchor.
+    private var selectedPenAnchorIndex: Int?
     var inlineTextEditor: InlineTextEditor?
     /// The text being typed, rendered as the layer will hold it, remade only when its style changes.
     private var draftTextCache: (style: LayerTextStyle, image: CGImage)?
@@ -998,6 +1005,7 @@ final class CanvasView: NSView {
         // The grid and a text frame being dragged follow the pixels under them.
         if lines.frame != bounds { lines.frame = bounds }
         lines.needsDisplay = true
+        allowsGPU = session.tool != .pen
         if drawOnGPU(dirtyRect) { return }
         NSColor(white: surround, alpha: 1).setFill()
         dirtyRect.fill()
@@ -1048,6 +1056,68 @@ final class CanvasView: NSView {
         context.setStrokeColor(NSColor.white.withAlphaComponent(0.13).cgColor)
         context.setLineWidth(1 / session.viewport.backingScale)
         context.stroke(rect)
+        drawPenPathOverlay(document: document)
+    }
+
+    /// Draws the current vector path and its editable anchors over the canvas.
+    private func drawPenPathOverlay(document: CanvasDocument) {
+        guard session.tool == .pen, !session.penPath.isEmpty else { return }
+        func viewPoint(_ point: CGPoint) -> CGPoint {
+            session.viewport.viewPoint(from: point, documentSize: document.size)
+        }
+        let path = NSBezierPath()
+        let anchors = session.penPath.anchors
+        guard let first = anchors.first else { return }
+        path.move(to: viewPoint(first.point))
+        if anchors.count > 1 {
+            for index in 0..<(anchors.count - 1) {
+                let start = anchors[index], end = anchors[index + 1]
+                path.curve(to: viewPoint(end.point),
+                           controlPoint1: viewPoint(start.outgoing ?? start.point),
+                           controlPoint2: viewPoint(end.incoming ?? end.point))
+            }
+        }
+        if session.penPath.isClosed, anchors.count > 1 {
+            let last = anchors[anchors.count - 1]
+            path.curve(to: viewPoint(first.point),
+                       controlPoint1: viewPoint(last.outgoing ?? last.point),
+                       controlPoint2: viewPoint(first.incoming ?? first.point))
+            path.close()
+        }
+        path.lineWidth = 1.5
+        path.lineCapStyle = .round
+        path.lineJoinStyle = .round
+        NSColor.systemBlue.setStroke()
+        path.stroke()
+
+        for (index, anchor) in anchors.enumerated() {
+            let point = viewPoint(anchor.point)
+            for handle in [anchor.incoming, anchor.outgoing].compactMap({ $0 }) {
+                let handlePoint = viewPoint(handle)
+                let guide = NSBezierPath()
+                guide.move(to: point)
+                guide.line(to: handlePoint)
+                guide.lineWidth = 1
+                NSColor.systemBlue.withAlphaComponent(0.8).setStroke()
+                guide.stroke()
+                let handleDot = NSBezierPath(ovalIn: CGRect(x: handlePoint.x - 3, y: handlePoint.y - 3, width: 6, height: 6))
+                NSColor.white.setFill()
+                handleDot.fill()
+                NSColor.systemBlue.setStroke()
+                handleDot.lineWidth = 1
+                handleDot.stroke()
+            }
+            let isSelected = index == selectedPenAnchorIndex
+            let dot = NSBezierPath(ovalIn: CGRect(x: point.x - (isSelected ? 5 : 4),
+                                                   y: point.y - (isSelected ? 5 : 4),
+                                                   width: isSelected ? 10 : 8,
+                                                   height: isSelected ? 10 : 8))
+            (isSelected ? NSColor.systemBlue : NSColor.white).setFill()
+            dot.fill()
+            NSColor.systemBlue.setStroke()
+            dot.lineWidth = isSelected ? 2 : 1.5
+            dot.stroke()
+        }
     }
 
     /// From 200% (2 screen pixels per document pixel) the canvas shows hard-edged
@@ -2058,6 +2128,53 @@ final class CanvasView: NSView {
             brushAxisHorizontal = nil
             brushLastPixel = pixel
             synchronizeDisplay()
+        } else if session.tool == .pen, let document = session.document {
+            session.beginEdit("Pen Path")
+            let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            // Existing handles and anchors are directly editable. Handles take priority so they
+            // remain easy to grab even when they sit close to their anchor.
+            let anchors = session.penPath.anchors
+            var hit: PenPathDrag?
+            for index in anchors.indices.reversed() {
+                let anchor = anchors[index]
+                if let incoming = anchor.incoming,
+                   viewPointDistance(session.viewport.viewPoint(from: incoming, documentSize: document.size), point) <= 10 {
+                    hit = .handle(index, incoming: true)
+                    break
+                }
+                if let outgoing = anchor.outgoing,
+                   viewPointDistance(session.viewport.viewPoint(from: outgoing, documentSize: document.size), point) <= 10 {
+                    hit = .handle(index, incoming: false)
+                    break
+                }
+            }
+            if hit == nil {
+                for index in anchors.indices.reversed() {
+                    let anchorPoint = session.viewport.viewPoint(from: anchors[index].point, documentSize: document.size)
+                    if viewPointDistance(anchorPoint, point) <= 9 {
+                        hit = .anchor(index)
+                        break
+                    }
+                }
+            }
+            if let hit {
+                switch hit {
+                case .anchor(let index):
+                    selectedPenAnchorIndex = index
+                case .handle(let index, _):
+                    selectedPenAnchorIndex = index
+                }
+                if case .anchor(0) = hit, session.penPath.canClose, !event.modifierFlags.contains(.option) {
+                    session.penPath.close()
+                } else {
+                    penPathDrag = hit
+                }
+            } else {
+                session.addPenAnchor(at: pixel)
+                selectedPenAnchorIndex = session.penPath.isClosed ? 0 : session.penPath.anchors.indices.last
+            }
+            synchronizeDisplay()
+            return
         } else if session.tool.isSelectionTool {
             lassoMouseDown(at: point, event: event)
             refreshLassoCursor()
@@ -2080,9 +2197,25 @@ final class CanvasView: NSView {
             toolCursor.set()
         }
     }
+    private func viewPointDistance(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot(a.x - b.x, a.y - b.y) }
+
     override func mouseDragged(with event: NSEvent) {
         guard session.document != nil else { return }
         let point = convert(event.locationInWindow, from: nil)
+        if session.tool == .pen, let document = session.document, let drag = penPathDrag {
+            let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            switch drag {
+            case .anchor(let index): session.penPath.moveAnchor(at: index, to: pixel)
+            case .handle(let index, let incoming): session.penPath.moveHandle(at: index, incoming: incoming, to: pixel, symmetric: !event.modifierFlags.contains(.option))
+            }
+            synchronizeDisplay()
+            return
+        }
+        if session.tool == .pen, session.penHandleDragIndex != nil, let document = session.document {
+            session.dragPenHandle(to: session.viewport.documentPoint(from: point, documentSize: document.size))
+            synchronizeDisplay()
+            return
+        }
         if session.filterEdit?.drawingCameraRawGeometryGuide == true, session.filterEdit?.cameraRawGuideDraft != nil,
            let document = session.document {
             session.continueCameraRawGeometryGuide(to: session.viewport.documentPoint(from: point, documentSize: document.size))
@@ -2336,6 +2469,14 @@ final class CanvasView: NSView {
         return horizontal ? CGPoint(x: pixel.x, y: anchor.y) : CGPoint(x: anchor.x, y: pixel.y)
     }
     override func mouseUp(with event: NSEvent) {
+        if session.tool == .pen {
+            session.penHandleDragIndex = nil
+            penPathDrag = nil
+            if let selectedPenAnchorIndex, !session.penPath.anchors.indices.contains(selectedPenAnchorIndex) {
+                self.selectedPenAnchorIndex = session.penPath.anchors.indices.last
+            }
+            session.endEdit()
+        }
         if rgbSplitDrag || volumetricDrag {
             rgbSplitDrag = false
             volumetricDrag = false
@@ -2492,7 +2633,24 @@ final class CanvasView: NSView {
             if event.keyCode == 53 && !session.isProjectBusy { session.cancelBrush(); synchronizeDisplay() }
             return
         }
-        if session.lassoDraft != nil, [53, 36, 76, 51, 117].contains(event.keyCode) {
+        if session.tool == .pen, !session.penPath.isEmpty, [53, 36, 76, 51, 117].contains(event.keyCode) {
+            if event.keyCode == 53 {
+                session.clearPenPath()
+                selectedPenAnchorIndex = nil
+            }
+            else if [36, 76].contains(event.keyCode) { session.finishPenPathAsSelection() }
+            else if !session.penPath.anchors.isEmpty {
+                let index = selectedPenAnchorIndex.flatMap { session.penPath.anchors.indices.contains($0) ? $0 : nil }
+                    ?? (session.penPath.anchors.count - 1)
+                session.beginEdit("Remove Pen Anchor")
+                session.penPath.removeAnchor(at: index)
+                session.endEdit()
+                selectedPenAnchorIndex = session.penPath.anchors.isEmpty ? nil
+                    : min(index, session.penPath.anchors.count - 1)
+            }
+            session.penHandleDragIndex = nil
+            synchronizeDisplay()
+        } else if session.lassoDraft != nil, [53, 36, 76, 51, 117].contains(event.keyCode) {
             if event.keyCode == 53 { session.cancelLasso() }
             else if [36, 76].contains(event.keyCode) { session.finishLasso() }
             else { session.removeLastLassoPoint() }
@@ -2568,6 +2726,7 @@ final class CanvasView: NSView {
             case "j": session.selectTool(.spotHealing)
             case "s": session.selectTool(.cloneStamp)
             case "t": session.selectTool(.type)
+            case "p": session.selectTool(.pen)
             case "g": session.selectTool(.gradient)
             case "u":
                 if event.modifierFlags.contains(.shift), session.tool == .shape { session.toggleShapeKind() }

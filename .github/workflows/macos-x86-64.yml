@@ -1,6 +1,8 @@
 name: MacOS X86_64
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       configuration:
@@ -66,7 +68,7 @@ jobs:
         id: build
         run: |
           set -euo pipefail
-          CFG="${{ inputs.configuration }}"
+          CFG="${{ inputs.configuration || 'Release' }}"
           if [[ "${{ inputs.sign }}" == "true" ]]; then
             IDENTITY="${{ secrets.MACOS_CERT_SIGN_IDENTITY }}"
             TEAM="${{ secrets.MACOS_CERT_TEAM_ID }}"
@@ -183,12 +185,13 @@ jobs:
       - name: Upload DMG
         uses: actions/upload-artifact@v7
         with:
-          name: Compositor-MacOS-X86_64-${{ inputs.configuration }}-dmg
+          name: Compositor-MacOS-X86_64-${{ inputs.configuration || 'Release' }}-dmg
           path: ${{ steps.dmg.outputs.DMG_PATH }}
           if-no-files-found: error
           retention-days: 14
 
       - name: Publish GitHub Release
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -56,6 +56,33 @@ struct ProjectTests {
         #expect(zip(before, after).allSatisfy { abs(Int($0) - Int($1)) <= 1 }, "\(before.prefix(8)) vs \(after.prefix(8))")
     }
 
+    @Test func editablePenPathSurvivesProjectSaveAndReopen() async throws {
+        let root = try temporaryFolder()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let session = EditorSession()
+        session.createDocument(width: 100, height: 80)
+        session.addBlankLayer()
+
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 12, y: 18),
+                              incoming: CGPoint(x: 6, y: 18), outgoing: CGPoint(x: 20, y: 24)))
+        path.append(PenAnchor(point: CGPoint(x: 76, y: 20),
+                              incoming: CGPoint(x: 68, y: 12), outgoing: CGPoint(x: 84, y: 28)))
+        path.append(PenAnchor(point: CGPoint(x: 42, y: 68)))
+        path.close()
+        session.penPath = path
+
+        let url = root.appendingPathComponent("PenPath.comp")
+        try await ProjectStore.shared.save(try #require(session.projectSnapshot()), to: url)
+        let loaded = try await ProjectStore.shared.load(from: url)
+        #expect(loaded.manifest.penPath == path)
+
+        let reopened = EditorSession()
+        reopened.installProject(loaded, from: url)
+        #expect(reopened.document?.penPath == path)
+        #expect(reopened.document?.penPath.isClosed == true)
+    }
+
     @Test func projectRoundTripSurvivesSourceRemovalAndPackageMove() async throws {
         let root = try temporaryFolder()
         defer { try? FileManager.default.removeItem(at: root) }

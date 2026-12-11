@@ -34,6 +34,8 @@ nonisolated struct ProjectManifest: Codable, Sendable {
     var layers: [ProjectLayerRecord]
     /// Alignment guides. Missing on versions 1–7.
     var guides: [CanvasGuide]? = nil
+    /// The current editable vector path, absent in projects saved before the Pen tool.
+    var penPath: PenPath? = nil
 }
 
 nonisolated struct ProjectLayerRecord: Codable, Sendable {
@@ -336,6 +338,7 @@ actor ProjectStore {
         guard manifest.format == "com.compositor.project" else { throw ProjectError.invalid }
         guard ProjectManifest.supported.contains(manifest.version) else { throw ProjectError.version(manifest.version) }
         guard manifest.colorSpace == "sRGB" else { throw ProjectError.invalid }
+        guard manifest.penPath?.isValid ?? true else { throw ProjectError.invalid }
         if let resolution = manifest.resolution {
             guard resolution.isFinite, (1...9600).contains(resolution) else { throw ProjectError.invalid }
         }

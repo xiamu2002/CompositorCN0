@@ -74,16 +74,19 @@ struct CanvasDocument: Equatable {
     var layers: [ImageLayer] = [] // Bottom to top.
     /// User-placed alignment lines. Saved with the project; undo covers them.
     var guides: [CanvasGuide] = []
+    /// Editable Pen paths are document data: saves, undo and redo keep their anchors and handles.
+    var penPath: PenPath = PenPath()
     /// Part of the document so undo/redo covers selection changes. Not saved to disk.
     var selection: DocumentSelection?
     var size: CGSize { CGSize(width: width, height: height) }
-    init(id: UUID = UUID(), width: Int, height: Int, layers: [ImageLayer] = [], resolution: Double = 72, guides: [CanvasGuide] = []) {
+    init(id: UUID = UUID(), width: Int, height: Int, layers: [ImageLayer] = [], resolution: Double = 72, guides: [CanvasGuide] = [], penPath: PenPath = PenPath()) {
         self.id = id
         self.width = width
         self.height = height
         self.layers = layers
         self.resolution = resolution
         self.guides = guides
+        self.penPath = penPath
     }
 
     // Geometry limit; raster memory limits will be established with image import.
@@ -95,14 +98,14 @@ struct CanvasDocument: Equatable {
 }
 
 enum NavigationTool: String, CaseIterable {
-    case move, marquee, lasso, wand, crop, brush, spotHealing, cloneStamp, blur, gradient, shape, type, eyedropper, hand, zoom
+    case move, marquee, lasso, wand, crop, brush, spotHealing, cloneStamp, blur, gradient, shape, pen, type, eyedropper, hand, zoom
     /// No tool (A): nothing in the tool rail is selected and canvas clicks do nothing.
     case idle
     /// Tools that paint with the brush tip, sharing its size, hardness, opacity, and keys.
     var isBrushTool: Bool { self == .brush || self == .spotHealing || self == .cloneStamp || self == .blur }
     /// Tools that draw and edit selections, sharing modifiers, moving, and nudging.
     var isSelectionTool: Bool { self == .marquee || self == .lasso || self == .wand }
-    var symbol: String { self == .type ? "textformat" : self == .eyedropper ? "eyedropper" : self == .marquee ? "rectangle.dashed" : self == .lasso ? "lasso" : self == .wand ? "wand.and.stars" : self == .brush ? "paintbrush.pointed" : self == .spotHealing ? "bandage" : self == .cloneStamp ? "seal" : self == .blur ? "drop" : self == .gradient ? "square.bottomhalf.filled" : self == .shape ? "square.on.circle" : self == .crop ? "crop" : self == .move ? "arrow.up.left.and.arrow.down.right" : self == .hand ? "hand.raised" : "magnifyingglass" }
+    var symbol: String { self == .type ? "textformat" : self == .eyedropper ? "eyedropper" : self == .marquee ? "rectangle.dashed" : self == .lasso ? "lasso" : self == .wand ? "wand.and.stars" : self == .brush ? "paintbrush.pointed" : self == .spotHealing ? "bandage" : self == .cloneStamp ? "seal" : self == .blur ? "drop" : self == .gradient ? "square.bottomhalf.filled" : self == .shape ? "square.on.circle" : self == .pen ? "pencil.tip.crop.circle" : self == .crop ? "crop" : self == .move ? "arrow.up.left.and.arrow.down.right" : self == .hand ? "hand.raised" : "magnifyingglass" }
     var label: String {
         switch self {
         case .type: return NSLocalizedString("Type (T)", comment: "")
@@ -116,6 +119,7 @@ enum NavigationTool: String, CaseIterable {
         case .blur: return NSLocalizedString("Smear (R)", comment: "")
         case .gradient: return NSLocalizedString("Gradient (G)", comment: "")
         case .shape: return NSLocalizedString("Shape (U) · Shift-U switches Rectangle/Ellipse", comment: "")
+        case .pen: return NSLocalizedString("Pen (P) · Click to add anchors, drag to pull Bézier handles", comment: "")
         case .crop: return NSLocalizedString("Crop (C)", comment: "")
         case .move: return NSLocalizedString("Move / Transform (V)", comment: "")
         case .hand: return NSLocalizedString("Hand (H)", comment: "")
@@ -446,6 +450,15 @@ final class EditorSession {
     var shapeColorPreview: (layerID: UUID, image: CGImage)?
     /// The shape being dragged out with the Shape tool, before it becomes a layer.
     var shapeDraft: ShapeDraft?
+    /// The editable vector path currently being drawn with the Pen tool.
+    var penPath: PenPath {
+        get { document?.penPath ?? PenPath() }
+        set { document?.penPath = newValue }
+    }
+    /// Anchor created by the current mouse press, while its Bézier handle is being pulled.
+    var penHandleDragIndex: Int?
+    /// Width used when the current vector path is rasterized as a stroke.
+    var penStrokeWidth: Double = 4
     var selectionModeChoice = SelectionMode.replace
     /// Mode implied by the Shift/Option keys currently held, nil when neither is.
     var heldSelectionMode: SelectionMode?
@@ -630,6 +643,7 @@ final class EditorSession {
         }
         tool = value
         if value == .shape { adoptShapeKindFromSelection() }
+        if value == .pen { penHandleDragIndex = nil }
         if value.isBrushTool { _ = MetalBrushCoverage.shared }
         if value == .crop, cropRect == nil, let document {
             cropRatioChoice = "Free"

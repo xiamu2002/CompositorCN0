@@ -26,7 +26,7 @@ extension EditorSession {
         }
         return ProjectSnapshot(manifest: ProjectManifest(resolution: document.resolution, documentID: document.id, width: document.width,
             height: document.height, activeLayerID: activeLayerID, layers: layers,
-            guides: document.guides.isEmpty ? nil : document.guides), images: images, masks: masks,
+            guides: document.guides.isEmpty ? nil : document.guides, penPath: penPath.isEmpty ? nil : penPath), images: images, masks: masks,
             animations: animations)
     }
 
@@ -40,7 +40,7 @@ extension EditorSession {
         let manifest = snapshot.manifest
         transformEdit = nil
         document = CanvasDocument(id: manifest.documentID, width: manifest.width, height: manifest.height,
-            layers: snapshot.documentLayers, resolution: manifest.resolution ?? 72, guides: manifest.guides ?? [])
+            layers: snapshot.documentLayers, resolution: manifest.resolution ?? 72, guides: manifest.guides ?? [], penPath: manifest.penPath ?? PenPath())
         activeLayerID = manifest.activeLayerID
         projectURL = url
         sourceImageURL = nil
@@ -76,6 +76,7 @@ extension EditorSession {
         transformEdit = nil
         guideDrag = nil
         document = nil
+        penHandleDragIndex = nil
         activeLayerID = nil
         renamingLayerID = nil
         projectURL = nil
