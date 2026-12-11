@@ -17,7 +17,7 @@ actor ImageResizer {
         let old = snapshot.manifest
         var manifest = ProjectManifest(resolution: options.resolution, documentID: old.documentID,
             width: options.width, height: options.height, activeLayerID: old.activeLayerID, layers: [],
-            guides: old.guides)
+            guides: old.guides, penPath: old.penPath)
         if old.width == options.width && old.height == options.height {
             manifest.layers = old.layers
             return ProjectSnapshot(manifest: manifest, images: snapshot.images, masks: snapshot.masks,
@@ -26,6 +26,7 @@ actor ImageResizer {
         guard options.width * options.height <= DocumentLimits.maxSurfacePixels else { throw ProjectError.tooLarge }
         let sx = CGFloat(options.width) / CGFloat(old.width)
         let sy = CGFloat(options.height) / CGFloat(old.height)
+        manifest.penPath = old.penPath?.scaled(x: sx, y: sy)
         // Effects are sized in pixels, so they scale with the pixels, as Photoshop's Scale Styles does: by the mean of
         // the two factors when the image is stretched. Live text and shapes are resampled into plain pixels.
         let effectScale = (sx * sy).squareRoot()
