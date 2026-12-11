@@ -18,7 +18,7 @@ nonisolated enum GIFExportError: LocalizedError {
         switch self {
         case .tooLarge:
             "Animation export supports up to \(GIFTimelineLimits.maxFrames.formatted()) frames, \(GIFExporter.pixelBudget / 1_000_000) megapixels across all exported frames, and 512 MiB of encoded data. Reduce the export size or frame count."
-        case .invalidTimeline: "The selected animation timeline is missing or invalid."
+        case .invalidTimeline: "The selected animation timeline is missing or invalid.".localized
         }
     }
 }
