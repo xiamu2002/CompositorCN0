@@ -87,7 +87,7 @@ struct PenPathTests {
 
     @Test func pathValidationRejectsNonFiniteCoordinates() {
         var path = PenPath()
-        path.append(PenAnchor(point: CGPoint(x: .nan, y: 10)))
+        path.append(PenAnchor(point: CGPoint(x: CGFloat.nan, y: 10)))
         #expect(!path.isValid)
         #expect(PenPath().isValid)
     }
