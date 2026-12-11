@@ -20,6 +20,11 @@ struct EditorCanvas: NSViewRepresentable {
 }
 
 final class CanvasView: NSView {
+    private enum PenPathDrag {
+        case anchor(Int)
+        case handle(Int, incoming: Bool)
+    }
+    private var penPathDrag: PenPathDrag?
     var inlineTextEditor: InlineTextEditor?
     /// The text being typed, rendered as the layer will hold it, remade only when its style changes.
     private var draftTextCache: (style: LayerTextStyle, image: CGImage)?
@@ -2118,7 +2123,38 @@ final class CanvasView: NSView {
             brushLastPixel = pixel
             synchronizeDisplay()
         } else if session.tool == .pen, let document = session.document {
-            session.addPenAnchor(at: session.viewport.documentPoint(from: point, documentSize: document.size))
+            let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            // Existing handles and anchors are directly editable. Handles take priority so they
+            // remain easy to grab even when they sit close to their anchor.
+            let anchors = session.penPath.anchors
+            var hit: PenPathDrag?
+            for index in anchors.indices.reversed() {
+                let anchor = anchors[index]
+                if let incoming = anchor.incoming,
+                   hypot(viewPointDistance(session.viewport.viewPoint(from: incoming, documentSize: document.size), point)) <= 10 {
+                    hit = .handle(index, incoming: true)
+                    break
+                }
+                if let outgoing = anchor.outgoing,
+                   hypot(viewPointDistance(session.viewport.viewPoint(from: outgoing, documentSize: document.size), point)) <= 10 {
+                    hit = .handle(index, incoming: false)
+                    break
+                }
+            }
+            if hit == nil {
+                for index in anchors.indices.reversed() {
+                    let anchorPoint = session.viewport.viewPoint(from: anchors[index].point, documentSize: document.size)
+                    if hypot(viewPointDistance(anchorPoint, point)) <= 9 {
+                        hit = .anchor(index)
+                        break
+                    }
+                }
+            }
+            if let hit {
+                penPathDrag = hit
+            } else {
+                session.addPenAnchor(at: pixel)
+            }
             synchronizeDisplay()
             return
         } else if session.tool.isSelectionTool {
@@ -2143,9 +2179,20 @@ final class CanvasView: NSView {
             toolCursor.set()
         }
     }
+    private func viewPointDistance(_ a: CGPoint, _ b: CGPoint) -> CGFloat { hypot(a.x - b.x, a.y - b.y) }
+
     override func mouseDragged(with event: NSEvent) {
         guard session.document != nil else { return }
         let point = convert(event.locationInWindow, from: nil)
+        if session.tool == .pen, let document = session.document, let drag = penPathDrag {
+            let pixel = session.viewport.documentPoint(from: point, documentSize: document.size)
+            switch drag {
+            case .anchor(let index): session.penPath.moveAnchor(at: index, to: pixel)
+            case .handle(let index, let incoming): session.penPath.moveHandle(at: index, incoming: incoming, to: pixel)
+            }
+            synchronizeDisplay()
+            return
+        }
         if session.tool == .pen, session.penHandleDragIndex != nil, let document = session.document {
             session.dragPenHandle(to: session.viewport.documentPoint(from: point, documentSize: document.size))
             synchronizeDisplay()
@@ -2404,7 +2451,7 @@ final class CanvasView: NSView {
         return horizontal ? CGPoint(x: pixel.x, y: anchor.y) : CGPoint(x: anchor.x, y: pixel.y)
     }
     override func mouseUp(with event: NSEvent) {
-        if session.tool == .pen { session.penHandleDragIndex = nil }
+        if session.tool == .pen { session.penHandleDragIndex = nil; penPathDrag = nil }
         if rgbSplitDrag || volumetricDrag {
             rgbSplitDrag = false
             volumetricDrag = false
