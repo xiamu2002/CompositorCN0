@@ -1667,3 +1667,13 @@
 "Lossless" = "无损";
 "At 100%, WebP is lossless: every pixel is kept, as in a PNG." = "质量设为 100% 时，WebP 为无损格式，会像 PNG 一样保留每个像素。";
 "No profile" = "无配置文件";
+
+
+/* GIF 时间轴 */
+"Pause" = "暂停";
+"Play" = "播放";
+"How long each frame shows" = "每帧的显示时长";
+"Frame delay" = "帧延迟";
+"GIF frame" = "GIF 帧";
+"Duplicate Frame" = "复制帧";
+"Delete Frame" = "删除帧";
