@@ -1686,3 +1686,23 @@
 
 
 /* 图层移动与复制记录 */
+
+
+/* GIF 帧编辑历史 */
+"Change GIF Delays" = "更改 GIF 帧延迟";
+"Duplicate GIF Frame" = "复制 GIF 帧";
+"Delete GIF Frame" = "删除 GIF 帧";
+"Delete GIF Frames" = "删除 GIF 帧";
+
+/* 图层对齐与分布 */
+"Align " = "对齐";
+"Distribute " = "分布";
+"Left Edges" = "左边缘";
+"Horizontal Centers" = "水平中心";
+"Right Edges" = "右边缘";
+"Top Edges" = "上边缘";
+"Vertical Centers" = "垂直中心";
+"Bottom Edges" = "下边缘";
+"Horizontal Spacing" = "水平间距";
+"Vertical Spacing" = "垂直间距";
+"Distribute %@ (three or more layers)" = "分布%@（至少三个图层）";
