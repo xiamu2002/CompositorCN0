@@ -1735,3 +1735,10 @@
 "Pencil" = "铅笔";
 "Convert to 16-Bit" = "转换为 16 位";
 "Convert to 8-Bit" = "转换为 8 位";
+
+
+/* 项目标签页 */
+"Close %@" = "关闭 %@";
+"Add to %@" = "添加到 %@";
+"The copied layers exceed this project’s %lld-megapixel limit." = "复制的图层超出此项目 %lld 百万像素的限制。";
+"The copied GIFs exceed this project’s animation memory limit." = "复制的 GIF 超出此项目的动画内存限制。";
