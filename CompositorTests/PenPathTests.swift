@@ -93,6 +93,19 @@ struct PenPathTests {
     }
 
 
+    @Test func movingAHandleKeepsOppositeHandleSymmetricWhenRequested() {
+        var path = PenPath()
+        path.append(PenAnchor(point: CGPoint(x: 10, y: 10),
+                              incoming: CGPoint(x: 0, y: 10), outgoing: CGPoint(x: 20, y: 10)))
+        path.moveHandle(at: 0, incoming: false, to: CGPoint(x: 10, y: 25), symmetric: true)
+        #expect(path.anchors[0].outgoing == CGPoint(x: 10, y: 25))
+        #expect(path.anchors[0].incoming == CGPoint(x: 10, y: -5))
+
+        path.moveHandle(at: 0, incoming: true, to: CGPoint(x: 2, y: 4), symmetric: false)
+        #expect(path.anchors[0].incoming == CGPoint(x: 2, y: 4))
+        #expect(path.anchors[0].outgoing == CGPoint(x: 10, y: 25))
+    }
+
     @Test func removingAnAnchorReopensAClosedPathWhenTooFewRemain() {
         var path = PenPath()
         path.append(PenAnchor(point: CGPoint(x: 0, y: 0)))
