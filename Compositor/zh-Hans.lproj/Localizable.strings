@@ -1695,7 +1695,6 @@
 "Delete GIF Frames" = "删除 GIF 帧";
 
 /* 图层对齐与分布 */
-"Align " = "对齐";
 "Distribute " = "分布";
 "Left Edges" = "左边缘";
 "Horizontal Centers" = "水平中心";
