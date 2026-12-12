@@ -9,9 +9,9 @@ nonisolated enum ExportError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .webPTooLarge: "WebP images can be up to 16,383 pixels on a side. Export a smaller size.".localized
-        case .tooLarge: "Image export supports canvases up to \(DocumentLimits.maxSurfaceMegapixels) megapixels and \(DocumentLimits.maxSide.formatted()) pixels per side."
-        case .render: "The canvas could not be rendered. Try a smaller canvas."
-        case .encode: "The image could not be encoded."
+        case .tooLarge: String(format: "Image export supports canvases up to %lld megapixels and %@ pixels per side.".localized, Int64(DocumentLimits.maxSurfaceMegapixels), DocumentLimits.maxSide.formatted())
+        case .render: "The canvas could not be rendered. Try a smaller canvas.".localized
+        case .encode: "The image could not be encoded.".localized
         }
     }
 }
