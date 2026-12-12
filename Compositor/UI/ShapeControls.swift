@@ -113,16 +113,16 @@ struct ShapeControls: View {
                                     change: { session.setDisplayedCornerRadius($0) })
                 }
                 .help(editsSelection
-                      ? "Round this rectangle's corners by this many pixels; 0 keeps them square"
-                      : "Round the rectangle's corners by this many pixels; 0 keeps them square")
+                      ? "Round this rectangle's corners by this many pixels; 0 keeps them square".localized
+                      : "Round the rectangle's corners by this many pixels; 0 keeps them square".localized)
                 Toggle("Smooth Corners".localized, isOn: Binding(get: { session.displayedShapeSmoothing },
                                                       set: { session.setDisplayedShapeSmoothing($0) }))
                     .toggleStyle(.checkbox)
                     .fixedSize()
                     .disabled(session.displayedCornerRadius <= 0)
                     .help(session.displayedCornerRadius <= 0
-                          ? "Set a radius above 0 to use smooth corners."
-                          : "Use smooth squircle corners at 60% smoothing, matching Figma's iOS setting")
+                          ? "Set a radius above 0 to use smooth corners.".localized
+                          : "Use smooth squircle corners at 60% smoothing, matching Figma's iOS setting".localized)
             }
             Spacer(minLength: 0)
         }
