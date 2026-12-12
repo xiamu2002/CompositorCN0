@@ -14,7 +14,7 @@ struct LassoControls: View {
                             session.marqueeKind = kind
                         }),
                                                  options: LassoKind.marqueeChoices) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .help("Press M to switch between Rectangle and Ellipse".localized)
                     }
@@ -24,7 +24,7 @@ struct LassoControls: View {
                             session.wandMode = mode
                         }),
                                                  options: WandMode.allCases) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .help("Press Tab to switch between Wand and Object".localized)
                     }
@@ -34,7 +34,7 @@ struct LassoControls: View {
                             session.lassoKind = kind
                         }),
                                                  options: LassoKind.lassoChoices) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .help("Press L to switch between Freehand and Polygonal".localized)
                     }
@@ -42,7 +42,7 @@ struct LassoControls: View {
                     CompositorSegmentedPicker("Mode", selection: Binding(get: { session.displayedSelectionMode },
                                                       set: { session.selectionModeChoice = $0 }),
                                              options: SelectionMode.allCases) {
-                        Text($0.rawValue)
+                        Text($0.rawValue.localized)
                     }.fixedSize()
                                                       .help("Hold Shift to add or Option to subtract for one outline".localized)
                     if session.tool == .wand, session.wandMode == .wand { wandControls }
