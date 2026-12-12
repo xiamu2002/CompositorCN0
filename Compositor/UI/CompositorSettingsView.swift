@@ -26,7 +26,7 @@ struct CompositorSettingsView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: tab.symbol).font(.system(size: 20)).frame(height: 24)
-                            Text(tab.rawValue)
+                            Text(tab.rawValue.localized)
                         }
                         .frame(width: 78, height: 52)
                         .foregroundStyle(page == tab ? .primary : .secondary)
@@ -35,7 +35,7 @@ struct CompositorSettingsView: View {
                         .contentShape(.rect(cornerRadius: 8))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
+                    .accessibilityLabel(tab.rawValue.localized)
                     .accessibilityAddTraits(page == tab ? .isSelected : [])
                 }
             }
@@ -94,7 +94,7 @@ private struct GeneralSettings: View {
                         CompositorSegmentedPicker("Appearance", selection: Binding(get: { appearance }, set: { option in
                             appearance = option
                             option.apply()
-                        }), options: CompositorAppearance.allCases) { Text($0.rawValue) }
+                        }), options: CompositorAppearance.allCases) { Text($0.rawValue.localized) }
                         .fixedSize()
                     }
                 }
@@ -102,7 +102,7 @@ private struct GeneralSettings: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Allow MCP control").font(SettingsText.title)
-                            Text(mcpDescription).font(SettingsText.note).foregroundStyle(.secondary)
+                            Text(mcpDescription.localized).font(SettingsText.note).foregroundStyle(.secondary)
                         }
                         .accessibilityHidden(true)
                         Spacer()
@@ -112,7 +112,7 @@ private struct GeneralSettings: View {
                         .toggleStyle(.switch)
                         .controlSize(.small)
                         .labelsHidden()
-                        .accessibilityHint(mcpDescription)
+                        .accessibilityHint(mcpDescription.localized)
                     }
                     Divider()
                     Text("Add Compositor to your AI app").font(SettingsText.note).foregroundStyle(.secondary)
@@ -124,7 +124,7 @@ private struct GeneralSettings: View {
                         Text("Turn on Allow MCP control to connect AI apps.").font(SettingsText.note).foregroundStyle(.secondary)
                     }
                     if let problem = MCPConnect.shared.problem {
-                        Text(problem).font(SettingsText.note).foregroundStyle(.red)
+                        Text(problem.localized).font(SettingsText.note).foregroundStyle(.red)
                     }
                 }
             }
@@ -191,8 +191,8 @@ private struct UpdateSettings: View {
 
     private func detail(_ label: String, value: String) -> some View {
         HStack(spacing: 8) {
-            Text(label).foregroundStyle(.secondary)
-            Text(value)
+            Text(label.localized).foregroundStyle(.secondary)
+            Text(value.localized)
         }
     }
 }
@@ -241,12 +241,12 @@ private struct MCPClientRow: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
-                    Text(client.rawValue).font(SettingsText.name)
+                    Text(client.rawValue.localized).font(SettingsText.name)
                     if allowed, client == .chatGPT ? connect.chatGPTConnected : client == .claude && connect.claudeConnected {
                         Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel("Connected")
                     }
                 }
-                Text(note).font(SettingsText.note).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(note.localized).font(SettingsText.note).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
             Group {
