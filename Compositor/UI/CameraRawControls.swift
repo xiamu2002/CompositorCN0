@@ -78,8 +78,8 @@ struct CameraRawControls: View {
                 .foregroundStyle(on ? (shadows ? Color.blue : Color.red) : CompositorAppearance.ink.opacity(0.55))
         }
         .buttonStyle(.plain)
-        .help(shadows ? "Show clipped shadows in blue on the preview." : "Show clipped highlights in red on the preview.")
-        .accessibilityLabel(shadows ? "Shadow Clipping Indicator" : "Highlight Clipping Indicator")
+        .help(shadows ? "Show clipped shadows in blue on the preview.".localized : "Show clipped highlights in red on the preview.".localized)
+        .accessibilityLabel(shadows ? "Shadow Clipping Indicator".localized : "Highlight Clipping Indicator".localized)
     }
 
     private func graph(_ scope: CameraRawScope?, mode: CameraRawScopeMode) -> some View {
@@ -232,7 +232,7 @@ struct CameraRawControls: View {
                 .buttonStyle(.borderless)
                 .tint(session.filterEdit?.samplesWhiteBalance == true ? Color.accentColor : Color.secondary)
                 .help("Click a pixel that should be neutral.".localized)
-                .accessibilityLabel("White Balance Selector")
+                .accessibilityLabel("White Balance Selector".localized)
             }
             if session.filterEdit?.samplesWhiteBalance == true {
                 Text("Click the original layer. Click the eyedropper again to stop.")
@@ -320,8 +320,8 @@ struct CameraRawControls: View {
             Image(systemName: shown ? "eye" : "eye.slash")
         }
         .buttonStyle(.borderless)
-        .help(shown ? "Hide \(name) in the preview" : "Show \(name) in the preview")
-        .accessibilityLabel(shown ? "Hide \(name)" : "Show \(name)")
+        .help(String(format: shown ? "Hide %@ in the preview".localized : "Show %@ in the preview".localized, name))
+        .accessibilityLabel(String(format: shown ? "Hide %@".localized : "Show %@".localized, name))
     }
 
     /// Puts an adjusted section back to its defaults.
@@ -331,8 +331,8 @@ struct CameraRawControls: View {
         }
         .buttonStyle(.borderless)
         .disabled(session.filterEdit?.committing == true)
-        .help("Reset \(group.rawValue) to its defaults")
-        .accessibilityLabel("Reset \(group.rawValue)")
+        .help(String(format: "Reset %@ to its defaults".localized, group.rawValue))
+        .accessibilityLabel(String(format: "Reset %@".localized, group.rawValue))
     }
 
     private func slider(_ title: String, _ key: WritableKeyPath<CameraRawSettings, Double>, range: ClosedRange<Double>,
