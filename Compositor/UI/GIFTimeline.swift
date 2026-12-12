@@ -67,8 +67,8 @@ struct GIFTimeline: View {
                     .frame(width: 20, height: 18)
             }
             .disabled(!canPlay || requestedFrame != nil)
-            .help(isPlaying ? "Pause" : "Play")
-            .accessibilityLabel(isPlaying ? "Pause" : "Play")
+            .help(isPlaying ? "Pause".localized : "Play".localized)
+            .accessibilityLabel(isPlaying ? "Pause".localized : "Play".localized)
 
             Menu { delayMenu } label: {
                 Text(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
@@ -76,8 +76,8 @@ struct GIFTimeline: View {
             }
             .menuStyle(.button).buttonStyle(.bordered).menuIndicator(.hidden).fixedSize()
             .disabled(!canEditTiming)
-            .help("How long each frame shows")
-            .accessibilityLabel("Frame delay")
+            .help("How long each frame shows".localized)
+            .accessibilityLabel("Frame delay".localized)
             .accessibilityValue(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
 
             AppSlider(value: Binding(get: { Double(frameNumber) }, set: { value in
@@ -85,11 +85,11 @@ struct GIFTimeline: View {
                 if frames.indices.contains(position) { requestFrame(frames[position].index) }
             }), in: 1...Double(max(1, frames.count)), step: 1)
             .disabled(frames.count < 2)
-            .accessibilityLabel("GIF frame")
+            .accessibilityLabel("GIF frame".localized)
 
             Text(String(format: "%02d / %02d", frameNumber, frames.count))
                 .monospacedDigit()
-                .accessibilityLabel("Frame \(frameNumber) of \(frames.count)")
+                .accessibilityLabel(String(format: "Frame %lld of %lld".localized, Int64(frameNumber), Int64(frames.count)))
         }
         .padding(.horizontal, 10)
         .frame(height: LayersFooter.height)
@@ -137,7 +137,7 @@ struct GIFTimeline: View {
             Button("Delete Frame") { Task { await onDeleteFrame(frame.index) } }.disabled(!canEditFrames || frames.count < 2)
         }
         .id(frame.index)
-        .accessibilityLabel("Frame \(number)")
+        .accessibilityLabel(String(format: "Frame %lld".localized, Int64(number)))
     }
 
     /// Every frame for the same time, from a fast 20 ms up to a second, or each for the GIF's own.
