@@ -1830,3 +1830,10 @@
 "Fringe" = "色边";
 "Hide" = "隐藏";
 "Invalid setting for \"kind\"." = "kind 的设置无效。";
+
+/* RAW 开发面板提示 */
+"Smooths grain, at the cost of fine detail" = "平滑颗粒，同时会损失细节";
+"Removes the lens's distortion and vignetting" = "校正镜头畸变和暗角";
+"Brings back detail in bright areas the camera partly clipped" = "恢复相机部分过曝的高光细节";
+"Not available for this camera" = "此相机不支持";
+"This file has no lens profile" = "此文件没有镜头配置文件";
