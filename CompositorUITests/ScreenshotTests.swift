@@ -62,7 +62,7 @@ final class ScreenshotTests: XCTestCase {
 
     /// Finds menu controls in either the English upstream UI or the Simplified Chinese localization.
     private func menuBarItem(_ app: XCUIApplication, english: String, chinese: String) -> XCUIElement {
-        app.menuBars.menuBarItems.matching(
+        app.descendants(matching: .menuBarItem).matching(
             NSPredicate(format: "label == %@ OR label == %@", english, chinese)
         ).firstMatch
     }
