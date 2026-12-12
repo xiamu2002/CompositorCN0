@@ -131,6 +131,7 @@ jobs:
         run: |
           set -euo pipefail
           CFG="${{ inputs.configuration }}"
+          CFG="${CFG:-Release}"
           APP_PATH="${{ steps.build.outputs.APP_PATH }}"
           STAGE="$PWD/dmg-stage"
           rm -rf "$STAGE"
