@@ -63,7 +63,7 @@ struct BrushControls: View {
                         Toggle(isOn: $session.brushSettings.pressureSize) { Image(systemName: "pencil.tip.crop.circle") }
                             .toggleStyle(PenPressureToggleStyle())
                             .help("Pen pressure sets the size: a light touch paints a thinner line".localized)
-                            .accessibilityLabel("Pressure for size")
+                            .accessibilityLabel("Pressure for size".localized)
                     }
                     // A pencil is always hard, so Hardness has nothing to do with Anti-alias off. The Pen and Pencil
                     // have edges of their own.
@@ -96,7 +96,7 @@ struct BrushControls: View {
                         Toggle(isOn: $session.brushSettings.pressureOpacity) { Image(systemName: "pencil.tip.crop.circle") }
                             .toggleStyle(PenPressureToggleStyle())
                             .help("Pen pressure sets the opacity: a light touch paints fainter, up to the brush’s Opacity".localized)
-                            .accessibilityLabel("Pressure for opacity")
+                            .accessibilityLabel("Pressure for opacity".localized)
                     }
                     // Blur softens by a radius of its own, apart from how strongly it lays the softening down.
                     if session.tool == .blur, session.blurMode == .blur {
@@ -127,7 +127,7 @@ struct BrushControls: View {
                     }
                     if session.tool == .brush, session.brushKind == .airbrush {
                         Toggle("Anti-alias".localized, isOn: $session.brushSettings.antialiased)
-                            .help("Smooth edges; turn off for hard pixel edges, like a pencil")
+                            .help("Smooth edges; turn off for hard pixel edges, like a pencil".localized)
                     }
                     if session.isMaskSelected {
                         Picker("Paint".localized, selection: $session.maskPaintWhite) {
