@@ -1,6 +1,8 @@
 name: MacOS X86_64
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       configuration:
@@ -66,7 +68,7 @@ jobs:
         id: build
         run: |
           set -euo pipefail
-          CFG="${{ inputs.configuration }}"
+          CFG="${{ inputs.configuration || 'Release' }}"
           if [[ "${{ inputs.sign }}" == "true" ]]; then
             IDENTITY="${{ secrets.MACOS_CERT_SIGN_IDENTITY }}"
             TEAM="${{ secrets.MACOS_CERT_TEAM_ID }}"
@@ -189,6 +191,7 @@ jobs:
           retention-days: 14
 
       - name: Publish GitHub Release
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
