@@ -214,7 +214,7 @@ struct ContentView: View {
                     Image(systemName: "plus")
                 }
                     .buttonStyle(EditorToolbarPillStyle(circular: true))
-                    .accessibilityLabel("New canvas")
+                    .accessibilityLabel("New canvas".localized)
                     .help("New canvas (⌘N)".localized).accessibilityIdentifier("newCanvasToolbar")
                     .disabled(session.isImporting || session.showsBusy || session.levels != nil)
                     .modifier(NewProjectDropTarget(workspace: applicationDelegate?.workspace))
@@ -245,11 +245,11 @@ struct ContentView: View {
                     Button { session.zoomKeyboard(by: 1) } label: {
                         Image(systemName: "plus.magnifyingglass")
                     }
-                    .help("Zoom in (⌘+)".localized).accessibilityLabel("Zoom in")
+                    .help("Zoom in (⌘+)".localized).accessibilityLabel("Zoom in".localized)
                     Button { session.zoomKeyboard(by: -1) } label: {
                         Image(systemName: "minus.magnifyingglass")
                     }
-                    .help("Zoom out (⌘−)".localized).accessibilityLabel("Zoom out")
+                    .help("Zoom out (⌘−)".localized).accessibilityLabel("Zoom out".localized)
                 }
                 .buttonStyle(EditorToolbarPillStyle())
                 .disabled(session.document == nil)
@@ -328,13 +328,13 @@ struct ContentView: View {
             get: { session.importError != nil }, set: { if !$0 { session.importError = nil } })) {
                 // No buttons: SwiftUI's own single OK, which clears the error through the binding. A button of ours got a
                 // second OK beside it.
-            } message: { Text(session.importError ?? "") }
+            } message: { Text((session.importError ?? "").localized) }
         .alert("Couldn’t paint", isPresented: Binding(get: { session.brushError != nil },
             set: { if !$0 { session.brushError = nil } })) {
-            } message: { Text(session.brushError ?? "") }
+            } message: { Text((session.brushError ?? "").localized) }
         .alert("Couldn’t crop", isPresented: Binding(get: { session.cropError != nil },
             set: { if !$0 { session.cropError = nil } })) {
-            } message: { Text(session.cropError ?? "") }
+            } message: { Text((session.cropError ?? "").localized) }
     }
     private func requestNewCanvas() {
         if let applicationDelegate { Task { await applicationDelegate.projects.newCanvas() } }
@@ -351,9 +351,11 @@ struct ContentView: View {
                     .frame(width: 62, alignment: .leading).accessibilityIdentifier("zoomStatus")
                 Text("\(document.width) × \(document.height) px").accessibilityIdentifier("canvasDimensions")
                 if let draft = session.shapeDraft, let size = session.dragOutSize {
-                    Text("\(draft.kind == .line ? "Line" : "Shape") \(size.text)").accessibilityIdentifier("shapeDimensions")
+                    Text(draft.kind == .line ? "Line".localized : "Shape".localized) + Text(" \(size.text)").accessibilityIdentifier("shapeDimensions")
                 } else if let size = session.selectionSize {
-                    Text("Selection \(size.width) × \(size.height) px" + (session.selectionFeather.map { " · Feather \($0) px" } ?? ""))
+                    session.selectionFeather.map { feather in
+                        Text(String(format: "Selection %lld × %lld px · Feather %lld px".localized, Int64(size.width), Int64(size.height), Int64(feather)))
+                    } ?? Text(String(format: "Selection %lld × %lld px".localized, Int64(size.width), Int64(size.height)))
                         .accessibilityIdentifier("selectionDimensions")
                 }
                 Text("sRGB · Transparent")
