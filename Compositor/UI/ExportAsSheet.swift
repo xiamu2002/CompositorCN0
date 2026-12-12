@@ -390,11 +390,11 @@ struct ExportAsSheet: View {
         return snapshot.gifExportLayers.contains { (snapshot.animations[$0.id]?.frames.count ?? 0) > 1 }
     }
     private var gifSummary: String {
-        guard !(snapshot?.gifExportLayers ?? []).isEmpty else { return "1 frame · Still canvas" }
+        guard !(snapshot?.gifExportLayers ?? []).isEmpty else { return "1 frame · Still canvas".localized }
         guard let schedule = gifSchedule else { return "—" }
-        let count = "\(schedule.frames.count) \(schedule.frames.count == 1 ? "frame" : "frames")"
+        let count = String(format: schedule.frames.count == 1 ? "%lld frame".localized : "%lld frames".localized, Int64(schedule.frames.count))
         let durations = schedule.durations
-        return "\(count) · \(durations.reduce(0, +).formatted(.number.precision(.fractionLength(0...2)))) s"
+        return String(format: "%@ · %@ s".localized, count, durations.reduce(0, +).formatted(.number.precision(.fractionLength(0...2))))
     }
 
     /// RGB or CMYK: one small menu, as few need CMYK. The profile CMYK goes through is View › CMYK › Profile's, named in
