@@ -286,7 +286,7 @@ struct KeyboardShortcutsSettings: View {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     // A search shows only the groups it finds something in.
                     ForEach(["Menus", "Canvas & Layers", "Text Editing"].filter { !matches(in: $0).isEmpty }, id: \.self) { group in
-                        Text(group.localized).font(.headline.padding(.top, 8)
+                        Text(group.localized).font(.headline).padding(.top, 8)
                         ForEach(matches(in: group)) { definition in
                             HStack {
                                 Text(definition.title.localized)
