@@ -75,7 +75,7 @@ struct ColorPickerSheet: View {
             updated.brightness = 1 - min(1, max(0, value.location.y / fieldSize))
             state.hsb = updated
         })
-        .accessibilityLabel("Saturation and brightness")
+        .accessibilityLabel("Saturation and brightness".localized)
     }
 
     /// The hue strip, marked by an arrow on each side rather than a knob across it, so the hue being chosen stays
@@ -109,19 +109,19 @@ struct ColorPickerSheet: View {
             state.hsb = updated
         })
         .padding(.vertical, -overhang)
-        .accessibilityLabel("Hue")
+        .accessibilityLabel("Hue".localized)
         .accessibilityValue("\(Int(hsb.hue.rounded())) degrees")
     }
 
     /// The new color over the one the picker opened with; clicking the old one goes back to it, as in Photoshop.
     private var preview: some View {
         VStack(spacing: 0) {
-            color.swiftUI.accessibilityLabel("New color")
+            color.swiftUI.accessibilityLabel("New color".localized)
             state.original.swiftUI
                 .contentShape(Rectangle())
                 .onTapGesture { state.pick(state.original) }
-                .help("The color before: click to go back to it")
-                .accessibilityLabel("Current color")
+                .help("The color before: click to go back to it".localized)
+                .accessibilityLabel("Current color".localized)
         }
         .frame(width: 64, height: 64)
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
@@ -142,7 +142,7 @@ struct ColorPickerSheet: View {
                     .focused($hexFocused)
                     // A field's own submit swallows Return, so it confirms the picker itself, as OK does.
                     .onSubmit { state.finishEditingHex(); finish(true) }
-                    .accessibilityLabel("Hex color")
+                    .accessibilityLabel("Hex color".localized)
             }
         }
     }
