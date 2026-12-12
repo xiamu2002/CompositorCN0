@@ -1818,3 +1818,14 @@
 "Other formats: WebP for the web, TIFF, PDF and GIF%@, Channel Pack for game textures, and PSD to keep the layers for Photoshop" = "其他格式：适用于网页的 WebP、TIFF、PDF 和 GIF%@；用于游戏纹理的通道打包；以及可保留图层以供 Photoshop 使用的 PSD";
 "Keep Subject Clear" = "保持主体清晰";
 "Current: %lld × %lld px" = "当前：%lld × %lld 像素";
+
+/* 补齐界面中已调用 .localized 但资源缺失的词条 */
+"Preserve Details" = "保留细节";
+"Color Noise" = "彩色噪点";
+"Haze" = "薄雾";
+"Depth Contrast" = "深度对比度";
+"Intensity" = "强度";
+"Shafts" = "光束";
+"Choke" = "收缩";
+"Fringe" = "色边";
+"Hide" = "隐藏";
