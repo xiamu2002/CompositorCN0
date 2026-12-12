@@ -28,8 +28,8 @@ struct CameraRawCurveControls: View {
             curveGraph
                 .frame(height: 150)
                 .help(edit?.cameraRawCurvePage == .parametric
-                      ? "Drag up or down to lift or lower those tones. Drag a divider along the bottom to change which tones each region covers."
-                      : "Drag a point. Click to add one. Double-click a point to remove it.")
+                      ? "Drag up or down to lift or lower those tones. Drag a divider along the bottom to change which tones each region covers.".localized
+                      : "Drag a point. Click to add one. Double-click a point to remove it.".localized)
             if edit?.cameraRawCurvePage != .point {
                 amount("Highlights", \.highlights, "Lifts or lowers the brightest tones.")
                 amount("Lights", \.lights, "Lifts or lowers the light tones.")
