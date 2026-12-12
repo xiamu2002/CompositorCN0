@@ -39,7 +39,7 @@ enum PanelTitleBar {
     }
 
     static func install(in window: NSWindow, title: String, showsCloseButton: Bool = false) {
-        window.title = title
+        window.title = title.localized
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.styleMask.insert(.fullSizeContentView)
@@ -75,7 +75,7 @@ private struct PanelTitle: ViewModifier {
     // behind it was covered.
     func body(content: Content) -> some View {
         content.overlay(alignment: .top) {
-            Text(title)
+            Text(title.localized)
                 .font(.system(size: NSFont.systemFontSize, weight: .semibold))
                 .lineLimit(1)
                 .truncationMode(.tail)
