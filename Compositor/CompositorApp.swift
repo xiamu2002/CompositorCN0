@@ -70,12 +70,12 @@ struct CompositorApp: App {
                             .configuredKeyboardShortcut("z", modifiers: [.command, .shift]).disabled(!session.canRedoHueSaturationChange)
                     } else {
                         // A Save or Open panel's name field undoes its own typing (see `isEditingText`).
-                        Button(session.history.canUndo ? "Undo \(session.history.undoName)" : "Undo") {
+                        Button(session.history.canUndo ? String(format: "Undo %@".localized, session.history.undoName.localized) : "Undo".localized) {
                             if NSApp.keyWindow is NSSavePanel { NSApp.sendAction(NSSelectorFromString("undo:"), to: nil, from: nil) }
                             else { session.undo() }
                         }
                             .configuredKeyboardShortcut("z").disabled(!session.canUndo)
-                        Button(session.history.canRedo ? "Redo \(session.history.redoName)" : "Redo") {
+                        Button(session.history.canRedo ? String(format: "Redo %@".localized, session.history.redoName.localized) : "Redo".localized) {
                             if NSApp.keyWindow is NSSavePanel { NSApp.sendAction(NSSelectorFromString("redo:"), to: nil, from: nil) }
                             else { session.redo() }
                         }
@@ -407,7 +407,7 @@ struct CompositorApp: App {
                     Button(session.selection == nil ? "Duplicate Layer".localized : "Layer via Copy".localized) { session.layerViaCopy() }
                         .configuredKeyboardShortcut("j").disabled(!session.canCopyPixels && !(session.selection == nil && session.canEditLayers && session.activeLayer != nil))
                     Divider()
-                    Button(session.selectedClippingTitle) { session.toggleSelectedClipping() }
+                    Button(session.selectedClippingTitle.localized) { session.toggleSelectedClipping() }
                     .configuredKeyboardShortcut("g", modifiers: [.command, .option])
                     .disabled(!session.canToggleSelectedClipping)
                     Divider()
@@ -434,11 +434,11 @@ struct CompositorApp: App {
                             .configuredKeyboardShortcut("e").disabled(!session.canMergeLayers)
                         // As in the Layers panel's menu: whichever would change a selected layer, both for a mix.
                         if session.canConvertToSixteenBit || !session.canConvertToEightBit {
-                            Button("Convert to 16-Bit") { session.convertLayers(toSixteenBit: true) }
+                            Button("Convert to 16-Bit".localized) { session.convertLayers(toSixteenBit: true) }
                                 .disabled(!session.canConvertToSixteenBit)
                         }
                         if session.canConvertToEightBit {
-                            Button("Convert to 8-Bit") { session.convertLayers(toSixteenBit: false) }
+                            Button("Convert to 8-Bit".localized) { session.convertLayers(toSixteenBit: false) }
                         }
                         Divider()
                         Button("Flip Layer Horizontal".localized) { session.flipLayers(horizontally: true) }
@@ -447,13 +447,13 @@ struct CompositorApp: App {
                             .disabled(!session.canTransform)
                         Menu("Align".localized) {
                             ForEach(LayerAlignment.allCases, id: \.self) { alignment in
-                                Button(alignment.rawValue) { session.alignLayers(alignment) }
+                                Button(alignment.rawValue.localized) { session.alignLayers(alignment) }
                             }
                         }
                             .disabled(!session.canAlignLayers)
-                        Menu("Distribute") {
+                        Menu("Distribute".localized) {
                             ForEach(LayerDistribution.allCases, id: \.self) { distribution in
-                                Button(distribution.rawValue) { session.distributeLayers(distribution) }
+                                Button(distribution.rawValue.localized) { session.distributeLayers(distribution) }
                             }
                         }
                             .disabled(!session.canDistributeLayers)
