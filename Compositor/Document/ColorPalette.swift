@@ -331,18 +331,21 @@ enum ColorPickerTarget: Equatable {
     /// A dialog's own color, such as Export JPEG's background for transparency. The dialog is told as it changes.
     case dialog(title: String)
     var title: String {
+        func named(_ value: String) -> String {
+            String(format: "Color Picker (%@)".localized, value.localized)
+        }
         switch self {
-        case .text: return "Color Picker (Text Color)"
-        case .shapeFill: return "Color Picker (Fill Color)"
-        case .shapeStroke: return "Color Picker (Stroke Color)"
-        case .effect(let kind): return "Color Picker (\(kind.rawValue) Color)"
-        case .palette(let background): return background ? "Color Picker (Background Color)" : "Color Picker (Foreground Color)"
-        case .gradientMap(let highlights): return highlights ? "Color Picker (Gradient Map Highlights)" : "Color Picker (Gradient Map Shadows)"
-        case .vignette: return "Color Picker (Vignette Color)"
-        case .rimLight(let index): return "Color Picker (Light \(index + 1))"
-        case .volumetricLight: return "Color Picker (Light Color)"
-        case .dither(let light): return light ? "Color Picker (Light Color)" : "Color Picker (Dark Color)"
-        case .dialog(let title): return "Color Picker (\(title))"
+        case .text: return "Color Picker (Text Color)".localized
+        case .shapeFill: return String(format: "Color Picker (%@ Color)".localized, "Fill".localized)
+        case .shapeStroke: return String(format: "Color Picker (%@ Color)".localized, "Stroke".localized)
+        case .effect(let kind): return String(format: "Color Picker (%@ Color)".localized, kind.rawValue.localized)
+        case .palette(let background): return background ? "Color Picker (Background Color)".localized : "Color Picker (Foreground Color)".localized
+        case .gradientMap(let highlights): return highlights ? "Color Picker (Gradient Map Highlights)".localized : "Color Picker (Gradient Map Shadows)".localized
+        case .vignette: return "Color Picker (Vignette Color)".localized
+        case .rimLight(let index): return named(String(format: "Light %lld".localized, Int64(index + 1)))
+        case .volumetricLight: return "Color Picker (Light Color)".localized
+        case .dither(let light): return light ? "Color Picker (Light Color)".localized : "Color Picker (Dark Color)".localized
+        case .dialog(let title): return named(title)
         }
     }
 }
