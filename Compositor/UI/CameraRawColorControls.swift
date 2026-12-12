@@ -20,7 +20,7 @@ struct CameraRawCurveControls: View {
             if edit?.cameraRawCurvePage == .point {
                 CompositorSegmentedPicker("Channel", selection: Binding(get: { edit?.cameraRawPointChannel ?? .rgb }, set: { session.filterEdit?.cameraRawPointChannel = $0 }),
                                          options: CameraRawPointChannel.allCases) {
-                    Text($0.rawValue)
+                    Text($0.rawValue.localized)
                 }
                 .help("RGB changes brightness. Red, green, and blue also shift the color.".localized)
                 .onChange(of: edit?.cameraRawPointChannel) { _, _ in selected = nil; drag = nil }
@@ -274,14 +274,14 @@ struct CameraRawMixerControls: View {
         VStack(alignment: .leading, spacing: 8) {
             CompositorSegmentedPicker("Mixer", selection: Binding(get: { edit?.cameraRawMixerPage ?? .hsl }, set: { session.filterEdit?.cameraRawMixerPage = $0 }),
                                      options: CameraRawMixerPage.allCases) {
-                Text($0.rawValue)
+                Text($0.rawValue.localized)
             }
             .help("HSL lists every color. Color edits one family. Point Color adjusts a color you pick.".localized)
             switch edit?.cameraRawMixerPage ?? .hsl {
             case .hsl:
                 CompositorSegmentedPicker("Component", selection: Binding(get: { edit?.cameraRawMixerTab ?? .hue }, set: { session.filterEdit?.cameraRawMixerTab = $0 }),
                                          options: CameraRawMixerTab.allCases) {
-                    Text($0.rawValue)
+                    Text($0.rawValue.localized)
                 }
                 .help("Hue shifts the color, Saturation its strength, and Luminance its brightness.".localized)
                 ForEach(0..<8, id: \.self) { index in familySlider(index) }
