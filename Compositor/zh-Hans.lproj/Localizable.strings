@@ -1864,3 +1864,8 @@
 "Only 8-bit and 16-bit Photoshop files can be imported." = "仅支持导入 8 位和 16 位 Photoshop 文件。";
 "This project uses format version %lld. This app supports versions 1–%lld and 27." = "此项目使用格式版本 %1$lld。本应用支持版本 1–%2$lld 和 27。";
 "%d degrees" = "%d 度";
+"%d ms" = "%d 毫秒";
+"%lld frame" = "%lld 帧";
+"%lld frames" = "%lld 帧";
+"%@ · %@ s" = "%@ · %@ 秒";
+" · %d DPI: %d × %d pixels" = " · %d DPI：%d × %d 像素";
