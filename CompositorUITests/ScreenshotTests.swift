@@ -63,13 +63,13 @@ final class ScreenshotTests: XCTestCase {
     /// Finds menu controls in either the English upstream UI or the Simplified Chinese localization.
     private func menuBarItem(_ app: XCUIApplication, english: String, chinese: String) -> XCUIElement {
         app.descendants(matching: .menuBarItem).matching(
-            NSPredicate(format: "label == %@ OR label == %@", english, chinese)
+            NSPredicate(format: "title == %@ OR title == %@", english, chinese)
         ).firstMatch
     }
 
     private func menuItem(_ app: XCUIApplication, english: String, chinese: String) -> XCUIElement {
         app.menuItems.matching(
-            NSPredicate(format: "label == %@ OR label == %@", english, chinese)
+            NSPredicate(format: "title == %@ OR title == %@", english, chinese)
         ).firstMatch
     }
 
