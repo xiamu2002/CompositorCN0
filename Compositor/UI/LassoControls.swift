@@ -140,7 +140,7 @@ struct LassoControls: View {
                 }
             }
         }
-        .help("How many pixels to expand, contract or feather the selection by")
+        .help("How many pixels to expand, contract or feather the selection by".localized)
         .disabled(!session.canModifySelection)
     }
 }
