@@ -184,7 +184,7 @@ struct ExportAsSheet: View {
                             Text(format == .webp && options.quality >= 1 ? "Lossless" : "\(Int((options.quality * 100).rounded()))%")
                                 .monospacedDigit().frame(width: format == .webp ? 60 : 45, alignment: .trailing)
                         }
-                        .help(format == .webp ? "At 100%, WebP is lossless: every pixel is kept, as in a PNG." : "")
+                        .help(format == .webp ? "At 100%, WebP is lossless: every pixel is kept, as in a PNG.".localized : "")
                     }
                 }
                 if format == .png, deepRaster != nil {
@@ -236,7 +236,7 @@ struct ExportAsSheet: View {
                         Text("Transparency")
                         Toggle("Keep transparent areas", isOn: $gifOptions.keepsTransparency)
                             .toggleStyle(.checkbox)
-                            .help("GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold.")
+                            .help("GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold.".localized)
                     }
                     GridRow {
                         Text("Frames")
@@ -431,7 +431,7 @@ struct ExportAsSheet: View {
             Text(chosen ? format.rawValue : "More")
         }
         .menuStyle(.button).fixedSize()
-        .help("Other formats: WebP for the web, TIFF, PDF and GIF\(others.contains(.exr) ? ", EXR to keep light brighter than white" : ""), Channel Pack for game textures, and PSD to keep the layers for Photoshop")
+        .help(String(format: "Other formats: WebP for the web, TIFF, PDF and GIF%@, Channel Pack for game textures, and PSD to keep the layers for Photoshop".localized, others.contains(.exr) ? ", EXR to keep light brighter than white".localized : ""))
         if chosen { menu.buttonStyle(.borderedProminent) } else { menu.buttonStyle(.bordered) }
     }
 
