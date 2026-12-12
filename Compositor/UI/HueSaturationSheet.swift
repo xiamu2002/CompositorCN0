@@ -104,7 +104,7 @@ struct HueSaturationSheet: View {
                 .background(session.hueTargeting ? Color.accentColor.opacity(0.25) : .clear,
                             in: RoundedRectangle(cornerRadius: 4))
                 .help("Targeted adjustment: drag on the image to change that color's saturation, or its hue with Command held".localized)
-                .accessibilityLabel("Targeted adjustment")
+                .accessibilityLabel("Targeted adjustment".localized)
             }
         }
     }
