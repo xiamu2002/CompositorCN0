@@ -68,7 +68,8 @@ jobs:
         id: build
         run: |
           set -euo pipefail
-          CFG="${{ inputs.configuration || 'Release' }}"
+          CFG="${{ inputs.configuration }}"
+          CFG="${CFG:-Release}"
           if [[ "${{ inputs.sign }}" == "true" ]]; then
             IDENTITY="${{ secrets.MACOS_CERT_SIGN_IDENTITY }}"
             TEAM="${{ secrets.MACOS_CERT_TEAM_ID }}"
@@ -185,7 +186,7 @@ jobs:
       - name: Upload DMG
         uses: actions/upload-artifact@v7
         with:
-          name: Compositor-MacOS-X86_64-${{ inputs.configuration }}-dmg
+          name: Compositor-MacOS-X86_64-Release-dmg
           path: ${{ steps.dmg.outputs.DMG_PATH }}
           if-no-files-found: error
           retention-days: 14
