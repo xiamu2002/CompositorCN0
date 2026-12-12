@@ -135,8 +135,8 @@ struct LassoControls: View {
                     } label: {
                         SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                     }
-                    .accessibilityLabel(operation.rawValue)
-                    .help("\(operation.rawValue) the selection by this many pixels")
+                    .accessibilityLabel(operation.rawValue.localized)
+                    .help(String(format: "%@ the selection by this many pixels".localized, operation.rawValue.localized))
                 }
             }
         }
