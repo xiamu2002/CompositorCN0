@@ -21,7 +21,7 @@ struct NavigationToolHeader: View {
                     .arrowSteps(editing: editingZoom, stepper: stepper,
                                 value: { Double(zoomText.filter { $0.isNumber || $0 == "." }) ?? Double(session.viewport.zoom * 100) },
                                 change: { step($0) })
-                    .accessibilityLabel("Zoom percentage")
+                    .accessibilityLabel("Zoom percentage".localized)
                     .help("Zoom percentage (0.1–3200%). Press Return to apply.".localized)
                     .disabled(session.document == nil || session.showsBusy)
                     .unitSuffix("%", scrubValue: Binding<Double>(
