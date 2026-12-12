@@ -1809,6 +1809,7 @@
 
 
 /* 数值插值文案：使用与 Swift 整数插值匹配的格式 */
+"Frame %lld" = "第 %lld 帧";
 "Frame %lld of %lld" = "第 %lld 帧，共 %lld 帧";
 "Light %lld" = "光源 %lld";
 "Selection %lld × %lld px" = "选区 %lld × %lld 像素";
