@@ -108,7 +108,7 @@ final class ProjectController {
                     ? String(format: "“%@” already exists. Replace it?".localized, existing[0].lastPathComponent)
                     : String(format: "%lld of these files already exist in “%@”. Replace them?".localized, Int64(existing.count), url.lastPathComponent)
                 alert.addButton(withTitle: "Replace".localized)
-                alert.addButton(withTitle: "Cancel")
+                alert.addButton(withTitle: "Cancel".localized)
                 guard await show(alert) == .alertFirstButtonReturn else { return }
             }
         }
@@ -122,14 +122,14 @@ final class ProjectController {
                 }
                 try await ImageExporter.shared.write(data, to: url)
             }
-        } catch { await showError("Couldn’t export layers", error: error); return }
+        } catch { await showError("Couldn’t export layers".localized, error: error); return }
         if !empty.isEmpty {
             let alert = NSAlert()
             alert.messageText = empty.count == 1
                 ? String(format: "“%@” has nothing to export".localized, empty[0])
                 : String(format: "%lld layers have nothing to export".localized, Int64(empty.count))
-            alert.informativeText = "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG."
-            alert.addButton(withTitle: "OK")
+            alert.informativeText = "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.".localized
+            alert.addButton(withTitle: "OK".localized)
             _ = await show(alert)
         }
     }
@@ -478,11 +478,11 @@ final class ProjectController {
         await finishWriting()
         guard session.isModified, session.document != nil else { return true }
         let alert = NSAlert()
-        alert.messageText = "Save changes to \(savePromptName)?"
-        alert.informativeText = "Your changes will be lost if you don’t save them."
-        alert.addButton(withTitle: "Save")
+        alert.messageText = String(format: "Save changes to %@?".localized, savePromptName)
+        alert.informativeText = "Your changes will be lost if you don’t save them.".localized
+        alert.addButton(withTitle: "Save".localized)
         alert.addButton(withTitle: "Cancel")
-        alert.addButton(withTitle: "Don’t Save")
+        alert.addButton(withTitle: "Don’t Save".localized)
         let response = await show(alert)
         if response == .alertFirstButtonReturn { return await saveCurrent() }
         return response == .alertThirdButtonReturn
