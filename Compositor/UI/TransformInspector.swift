@@ -29,7 +29,7 @@ struct TransformInspector: View {
                                      set: { session.locksTransformRatio = $0 != held.contains(.shift) })) { Image(systemName: "link") }
                     .toggleStyle(.button)
                     .help("Lock aspect ratio. Hold Shift while dragging a handle to turn it the other way.".localized)
-                    .accessibilityLabel("Lock aspect ratio")
+                    .accessibilityLabel("Lock aspect ratio".localized)
                 TransformValueField(label: "Scale", suffix: "%", fieldWidth: Self.scaleField, value: value.scalePercent(pixelSize: pixelSize), range: 0.1...30_000, finish: finish, returned: releaseFocus) { number in
                     change { value in
                         guard number > 0 else { return }
@@ -188,7 +188,7 @@ private struct AlignButton: View {
     var body: some View {
         Button("Align".localized) { showing.toggle() }
             .disabled(!session.canAlignLayers)
-            .help("Line layers up with each other, the selection, or the canvas when one is selected")
+            .help("Line layers up with each other, the selection, or the canvas when one is selected".localized)
             .popover(isPresented: $showing, arrowEdge: .bottom) {
                 // Horizontal on the top row, vertical below: align three ways, then distribute two.
                 VStack(alignment: .leading, spacing: 6) {
