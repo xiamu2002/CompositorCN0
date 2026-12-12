@@ -1829,3 +1829,4 @@
 "Choke" = "收缩";
 "Fringe" = "色边";
 "Hide" = "隐藏";
+"Invalid setting for \"kind\"." = "kind 的设置无效。";
