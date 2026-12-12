@@ -120,14 +120,14 @@ struct LayersHeader: View {
                 searching.toggle()
             } label: { headerIcon(searching ? "xmark" : "magnifyingglass") }
                 .buttonStyle(.plain)
-                .help(searching ? "Close the search" : "Search layers by name")
-                .accessibilityLabel(searching ? "Close search" : "Search layers")
+                .help(searching ? "Close the search".localized : "Search layers by name".localized)
+                .accessibilityLabel(searching ? "Close search".localized : "Search layers".localized)
                 .accessibilityIdentifier("layerSearchButton")
             Button { isPresentingFilter.toggle() } label: {
                 headerIcon("line.3.horizontal.decrease", active: !session.layerTypeFilter.isEmpty)
             }
             .buttonStyle(.plain)
-            .help("Show only some kinds of layer").accessibilityLabel("Filter the layer list")
+            .help("Show only some kinds of layer".localized).accessibilityLabel("Filter the layer list".localized)
             .popover(isPresented: $isPresentingFilter) { typeFilterPopover }
         }
         // As tall as the search field, so the row keeps its height when the title turns into one.
