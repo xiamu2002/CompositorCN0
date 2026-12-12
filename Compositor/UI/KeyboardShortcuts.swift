@@ -352,7 +352,7 @@ struct ShortcutRecorder: NSViewRepresentable {
         button.start = start; button.finish = finish
         button.recording = recording && context.environment.isEnabled
         button.title = recording ? "Press keys…".localized : chord.label
-        button.setAccessibilityLabel(recording ? "Press a shortcut".localized : chord.label
+        button.setAccessibilityLabel(recording ? "Press a shortcut".localized : chord.label)
         if button.recording, button.window?.firstResponder !== button { button.window?.makeFirstResponder(button) }
     }
     final class RecorderButton: NSButton {
