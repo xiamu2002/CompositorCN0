@@ -25,14 +25,14 @@ struct BrushControls: View {
                     if session.tool == .blur {
                         CompositorSegmentedPicker("Mode", selection: $session.blurMode,
                                                  options: BlurToolMode.allCases) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .help("Liquify pushes pixels · Blur softens · Smudge drags color along".localized)
                     }
                     if session.tool == .spotHealing {
                         CompositorSegmentedPicker("Type", selection: $session.spotHealingMode,
                                                  options: SpotHealingMode.allCases) {
-                            Text($0.rawValue)
+                            Text($0.rawValue.localized)
                         }.fixedSize()
                         .accessibilityIdentifier("spotHealingType")
                     }
