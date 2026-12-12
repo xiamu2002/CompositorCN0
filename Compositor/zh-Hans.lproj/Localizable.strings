@@ -1842,15 +1842,8 @@
 "GIF keeps fully transparent or opaque pixels; soft edges use a 50% threshold." = "GIF 会保留完全透明或不透明的像素；柔和边缘使用 50% 阈值处理。";
 "Frames" = "帧";
 "What fills the %@ channel: a layer or group read as grayscale, or solid black or white" = "用于填充 %@ 通道的内容：以灰度读取的图层或组，或纯黑/纯白";
-"Current: %@ × %@ pixels" = "当前：%@ × %@ 像素";
-"New: %@ × %@ pixels · %@ uncompressed" = "新尺寸：%@ × %@ 像素 · 未压缩大小 %@";
-"Frame %@ of %@" = "第 %@ 帧，共 %@ 帧";
 "Reset %@ to its defaults" = "将 %@ 重置为默认值";
 "Reset %@" = "重置 %@";
-"Light %@" = "光源 %@";
-"Selection %@ × %@ px" = "选区 %@ × %@ 像素";
-"Current: %@ × %@ pixels" = "当前：%@ × %@ 像素";
-"In %@   Out %@" = "输入 %@   输出 %@";
 "Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen." = "文本字段保留 macOS 标准编辑快捷键。对话框使用上方设置的应用/取消快捷键。数字字段使用上/下方向键调整，按住 Shift 可进行较大幅度的调整。macOS 标准命令包括 ⌘Q 退出和 ⌃⌘F 切换全屏。";
 
 
@@ -1858,4 +1851,9 @@
 "Show only some kinds of layer" = "仅显示指定类型的图层";
 "Filter the layer list" = "筛选图层列表";
 "Line layers up with each other, the selection, or the canvas when one is selected" = "将图层彼此对齐；选中选区或画布时，也可与其对齐";
-"Enter a whole number from 1 to %@ px." = "请输入 1 到 %@ 像素之间的整数。";
+
+
+/* 数值插值文案：使用与 Swift 整数插值匹配的格式 */
+"Frame %lld of %lld" = "第 %lld 帧，共 %lld 帧";
+"Light %lld" = "光源 %lld";
+"Selection %lld × %lld px" = "选区 %lld × %lld 像素";
