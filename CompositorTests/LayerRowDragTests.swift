@@ -20,7 +20,7 @@ import Testing
         for _ in 0..<layers { session.addBlankLayer() }
         // Keep test fixture names stable across the app's selected UI language.
         for index in session.document!.layers.indices {
-            session.document!.layers[index].name = "Layer \(layers - index)"
+            session.document!.layers[index].name = "Layer \(index + 1)"
         }
         prepare(session)
         let host = NSHostingView(rootView: LayersPanel(session: session))
