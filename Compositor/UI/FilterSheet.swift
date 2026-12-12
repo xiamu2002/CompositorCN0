@@ -623,8 +623,8 @@ struct GradientMapControls: View {
                 ColorSwatch(color: color(value))
             }
             .buttonStyle(.plain)
-            .help("Choose the \(title.lowercased()) color")
-            .accessibilityLabel("\(title) color")
+            .help(String(format: "Choose the %@ color".localized, title.lowercased()))
+            .accessibilityLabel(String(format: "%@ color".localized, title))
             Text(title)
         }
     }
