@@ -19,7 +19,7 @@ struct RawDevelopSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Develop “\(url.lastPathComponent)”")
+            Text(String(format: "Develop “%@”".localized, url.lastPathComponent))
                 .font(.title2.bold())
                 .modifier(PanelTitleColor())
                 .lineLimit(1)
@@ -50,17 +50,17 @@ struct RawDevelopSheet: View {
                 slider("Boost".localized, value: $settings.boost, range: 0...1, unit: "", precision: 2)
                 slider("Noise Reduction".localized, value: $settings.noiseReduction, range: 0...1, unit: "", precision: 2)
                     .disabled(!settings.supportsNoiseReduction)
-                    .help(settings.supportsNoiseReduction ? "Smooths grain, at the cost of fine detail"
-                                                          : "Not available for this camera")
+                    .help(settings.supportsNoiseReduction ? "Smooths grain, at the cost of fine detail".localized
+                                                          : "Not available for this camera".localized)
                 HStack(spacing: 20) {
                     Toggle("Lens Correction".localized, isOn: $settings.lensCorrection)
                         .disabled(!settings.supportsLensCorrection)
-                        .help(settings.supportsLensCorrection ? "Removes the lens's distortion and vignetting"
-                                                              : "This file has no lens profile")
+                        .help(settings.supportsLensCorrection ? "Removes the lens's distortion and vignetting".localized
+                                                              : "This file has no lens profile".localized)
                     Toggle("Highlight Recovery".localized, isOn: $settings.highlightRecovery)
                         .disabled(!settings.supportsHighlightRecovery)
-                        .help(settings.supportsHighlightRecovery ? "Brings back detail in bright areas the camera partly clipped"
-                                                                 : "Not available for this camera")
+                        .help(settings.supportsHighlightRecovery ? "Brings back detail in bright areas the camera partly clipped".localized
+                                                                 : "Not available for this camera".localized)
                 }
                 .padding(.leading, 120)
 
