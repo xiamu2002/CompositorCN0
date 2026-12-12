@@ -23,7 +23,7 @@ struct PSDConversionSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(request.title).font(.title2.bold()).modifier(PanelTitleColor())
+            Text(request.title.localized).font(.title2.bold()).modifier(PanelTitleColor())
             Text(request.isReading ? "Reading the file to see what needs converting."
                  : "Compositor will convert these Photoshop features. Nothing is applied until you continue.")
                 .foregroundStyle(.secondary)
@@ -37,7 +37,7 @@ struct PSDConversionSheet: View {
                 List(request.conversions) { item in
                     VStack(alignment: .leading, spacing: 4) {
                         Text(item.layerName).font(.headline)
-                        Text(item.message)
+                        Text(item.message.localized)
                     }.padding(.vertical, 4)
                 }
                 .frame(minHeight: 180)
@@ -45,7 +45,7 @@ struct PSDConversionSheet: View {
             HStack {
                 Spacer()
                 Button("Cancel".localized) { finish(false) }.keyboardShortcut(.cancelAction)
-                Button(request.confirmTitle) { finish(true) }.keyboardShortcut(.defaultAction)
+                Button(request.confirmTitle.localized) { finish(true) }.keyboardShortcut(.defaultAction)
                     .disabled(request.isReading)
             }
         }
