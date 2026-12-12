@@ -235,7 +235,7 @@ struct MovieTimeline: View {
                 player.play()
             } catch {
                 guard !Task.isCancelled else { return }
-                failure = "Movie unavailable. Right-click the timeline to relink and play."
+                failure = "Movie unavailable. Right-click the timeline to relink and play.".localized
             }
             job = nil
         }
