@@ -54,12 +54,12 @@ struct ShortcutChord: Codable, Equatable, Hashable {
         return flags
     }
     var label: String {
-        if isNone { return "None" }
+        if isNone { return "None".localized }
         let special = ["\u{7f}": "Delete", "\r": "Return", "\u{1b}": "Esc", "\t": "Tab", " ": "Space",
                        "\u{f702}": "←", "\u{f703}": "→", "\u{f701}": "↓", "\u{f700}": "↑"]
         return (modifiers & 4 != 0 ? "⌃" : "") + (modifiers & 2 != 0 ? "⌥" : "")
             + (modifiers & 8 != 0 ? "⇧" : "") + (modifiers & 1 != 0 ? "⌘" : "")
-            + (special[key] ?? key.uppercased())
+            + (special[key] ?? key.uppercased()).localized
     }
     func event(like event: NSEvent) -> NSEvent? {
         let codes: [String: UInt16] = ["\u{7f}": 51, "\r": 36, "\u{1b}": 53, "\t": 48, " ": 49,
@@ -206,14 +206,14 @@ final class ShortcutSettings {
         for definition in ShortcutDefinition.all {
             let chord = values[definition.id] ?? definition.original
             if chord.isNone { continue }
-            guard chord.key.count == 1, (0...15).contains(chord.modifiers) else { return "Choose a single key with optional modifiers." }
+            guard chord.key.count == 1, (0...15).contains(chord.modifiers) else { return "Choose a single key with optional modifiers.".localized }
             if definition.group == "Text Editing", chord.modifiers & 7 == 0 {
-                return "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing."
+                return "Text-editing shortcuts need Command, Option, or Control so they do not replace normal typing.".localized
             }
             if [ShortcutChord("q", 1), ShortcutChord(",", 1), ShortcutChord("m", 3)].contains(chord) {
-                return "\(chord.label) is reserved by macOS."
+                return String(format: "%@ is reserved by macOS.".localized, chord.label.localized)
             }
-            if let other = assigned[chord] { return "\(chord.label) is assigned to both \(other) and \(definition.title)." }
+            if let other = assigned[chord] { return String(format: "%@ is assigned to both %@ and %@.".localized, chord.label.localized, other.localized, definition.title.localized) }
             assigned[chord] = definition.title
         }
         return nil
@@ -286,7 +286,7 @@ struct KeyboardShortcutsSettings: View {
                 LazyVStack(alignment: .leading, spacing: 6) {
                     // A search shows only the groups it finds something in.
                     ForEach(["Menus", "Canvas & Layers", "Text Editing"].filter { !matches(in: $0).isEmpty }, id: \.self) { group in
-                        Text(group).font(.headline).padding(.top, 8)
+                        Text(group.localized).font(.headline.padding(.top, 8)
                         ForEach(matches(in: group)) { definition in
                             HStack {
                                 Text(definition.title.localized)
