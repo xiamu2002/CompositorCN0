@@ -110,7 +110,7 @@ struct ColorPickerSheet: View {
         })
         .padding(.vertical, -overhang)
         .accessibilityLabel("Hue".localized)
-        .accessibilityValue("\(Int(hsb.hue.rounded())) degrees")
+        .accessibilityValue(String(format: "%d degrees".localized, Int(hsb.hue.rounded())))
     }
 
     /// The new color over the one the picker opened with; clicking the old one goes back to it, as in Photoshop.
