@@ -243,7 +243,7 @@ private struct MCPClientRow: View {
                 HStack(spacing: 5) {
                     Text(client.rawValue.localized).font(SettingsText.name)
                     if allowed, client == .chatGPT ? connect.chatGPTConnected : client == .claude && connect.claudeConnected {
-                        Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel("Connected")
+                        Circle().fill(.green).frame(width: 6, height: 6).accessibilityLabel("Connected".localized)
                     }
                 }
                 Text(note.localized).font(SettingsText.note).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
