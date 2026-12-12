@@ -14,7 +14,7 @@ struct CameraRawCurveControls: View {
         VStack(alignment: .leading, spacing: 8) {
             CompositorSegmentedPicker("Curve", selection: Binding(get: { edit?.cameraRawCurvePage ?? .parametric }, set: { session.filterEdit?.cameraRawCurvePage = $0 }),
                                      options: CameraRawCurvePage.allCases) {
-                Text($0.rawValue)
+                Text($0.rawValue.localized)
             }
             .help("Parametric lifts tonal regions. Point places anchors on the curve.".localized)
             if edit?.cameraRawCurvePage == .point {
@@ -315,16 +315,18 @@ struct CameraRawMixerControls: View {
 
     private func familySlider(_ index: Int) -> some View {
         let key = mixerKey
-        let help = "\((edit?.cameraRawMixerTab ?? .hue).rawValue) of \(CameraRawMixerSettings.names[index])."
+        let component = (edit?.cameraRawMixerTab ?? .hue).rawValue.localized
+        let family = CameraRawMixerSettings.names[index].localized
+        let help = String(format: "%@ of %@.".localized, component, family)
         return HStack {
-            Text(CameraRawMixerSettings.names[index]).frame(width: 78, alignment: .leading).help(help)
+            Text(family).frame(width: 78, alignment: .leading).help(help)
                 .scrubbable(sensitivity: 1,
                             value: Binding(get: { raw.mixer[keyPath: key][index] },
                                            set: { value in update { $0.mixer[keyPath: key][index] = value } }), range: -100...100)
             CameraRawSlider(value: raw.mixer[keyPath: key][index], range: -100...100, track: familyTrack(index, key), help: help,
                             onChange: { value in update { $0.mixer[keyPath: key][index] = value } },
                             onReset: { update { $0.mixer[keyPath: key][index] = 0 } })
-            TextField(CameraRawMixerSettings.names[index], value: Binding(get: { raw.mixer[keyPath: key][index] }, set: { value in update { $0.mixer[keyPath: key][index] = value } }),
+            TextField(family, value: Binding(get: { raw.mixer[keyPath: key][index] }, set: { value in update { $0.mixer[keyPath: key][index] = value } }),
                       format: .number.precision(.fractionLength(0...0)))
                 .frame(width: 48).help(help)
                 .arrowSteps(value: { raw.mixer[keyPath: key][index] }, change: { stepped in
@@ -351,7 +353,7 @@ struct CameraRawMixerControls: View {
                         .overlay { Circle().stroke(edit?.cameraRawMixerSwatch == index ? Color.white : Color.clear, lineWidth: 2) }
                 }
                 .buttonStyle(.plain)
-                .help("Edit \(CameraRawMixerSettings.names[index]).")
+                .help(String(format: "Edit %@.".localized, CameraRawMixerSettings.names[index].localized))
             }
         }
     }
