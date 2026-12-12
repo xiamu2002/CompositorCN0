@@ -1696,6 +1696,7 @@
 
 /* 图层对齐与分布 */
 "Distribute " = "分布";
+"Distribute" = "分布";
 "Left Edges" = "左边缘";
 "Horizontal Centers" = "水平中心";
 "Right Edges" = "右边缘";
