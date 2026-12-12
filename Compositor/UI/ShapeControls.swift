@@ -32,11 +32,11 @@ struct ShapeControls: View {
                     ColorSwatch(color: Color(nsColor: session.displayedShapeFill.nsColor))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Fill color")
-                .help(editsLine ? "Color of the selected line"
-                      : session.shapeKind == .line ? "Color of the next line"
-                      : editsSelection ? "Fill color of the selected shape"
-                      : "Shapes fill with the foreground color; click to change it")
+                .accessibilityLabel("Fill color".localized)
+                .help(editsLine ? "Color of the selected line".localized
+                      : session.shapeKind == .line ? "Color of the next line".localized
+                      : editsSelection ? "Fill color of the selected shape".localized
+                      : "Shapes fill with the foreground color; click to change it".localized)
             }
             if showsStroke {
                 HStack(spacing: 6) {
@@ -45,7 +45,7 @@ struct ShapeControls: View {
                         ColorSwatch(color: Color(nsColor: session.displayedShapeStroke.nsColor))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Stroke color")
+                    .accessibilityLabel("Stroke color".localized)
                     Text("Width").scrubbable(sensitivity: 1, value: strokeWidth, range: 0...5000,
                                              onStart: session.beginShapeStyleEdit, onEnd: session.finishShapeStyleEdit)
                     // The slider covers everyday widths; typing or scrubbing reaches up to 5000.
@@ -58,7 +58,7 @@ struct ShapeControls: View {
                         .arrowSteps(value: { session.displayedStrokeWidth },
                                     change: { session.setDisplayedStrokeWidth($0) })
                 }
-                .help("Stroke drawn inside the shape, in pixels. 0 draws none")
+                .help("Stroke drawn inside the shape, in pixels. 0 draws none".localized)
             }
             if showsLine {
                 HStack(spacing: 6) {
@@ -84,8 +84,8 @@ struct ShapeControls: View {
                     }
                     .pickerStyle(.menu).labelsHidden().fixedSize()
                 }
-                .help(editsLine ? "Dashes of the selected line; they grow with its width"
-                      : "Solid, dashed or dotted; dashes grow with the line's width")
+                .help(editsLine ? "Dashes of the selected line; they grow with its width".localized
+                      : "Solid, dashed or dotted; dashes grow with the line's width".localized)
                 HStack(spacing: 6) {
                     Text("Cap")
                     Picker("Cap".localized, selection: Binding(get: { session.displayedLineCap },
@@ -96,8 +96,8 @@ struct ShapeControls: View {
                     }
                     .pickerStyle(.menu).labelsHidden().fixedSize()
                 }
-                .help(editsLine ? "How this line's ends are finished"
-                      : "How the line's ends, and each of its dashes and dots, are finished")
+                .help(editsLine ? "How this line's ends are finished".localized
+                      : "How the line's ends, and each of its dashes and dots, are finished".localized)
             }
             if showsRadius {
                 HStack(spacing: 6) {
