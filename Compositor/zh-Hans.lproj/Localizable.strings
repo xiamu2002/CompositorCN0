@@ -147,7 +147,6 @@
 "Fill" = "填充";
 "Stroke" = "描边";
 "Copy Merged" = "拷贝合并";
-"Cut" = "剪切";
 
 /* 文件导出 */
 "Export PNG…" = "导出 PNG…";
@@ -285,7 +284,6 @@
 "Edge" = "边缘";
 "Mode" = "模式";
 "Preset" = "预设";
-"Preview" = "预览";
 "Histogram" = "直方图";
 "Vectorscope" = "矢量示波器";
 "Loading histogram…" = "正在加载直方图…";
@@ -374,7 +372,6 @@
 "Color Balance" = "色彩平衡";
 "Hue/Saturation" = "色相/饱和度";
 "Levels" = "色阶";
-"Invert" = "反相";
 "RGB" = "RGB";
 "Red" = "红色";
 "Green" = "绿色";
@@ -388,7 +385,6 @@
 "Advanced" = "高级";
 "Uniform" = "均匀";
 "Monochromatic" = "单色";
-"Channel" = "通道";
 "Curve" = "曲线";
 "Reset curve" = "重置曲线";
 "Remove point" = "移除点";
@@ -440,11 +436,8 @@
 "Put each pixel's brightness back afterwards, so only the color moves" = "之后恢复每个像素的亮度,使只有颜色发生变化";
 "Medium Contrast" = "中等对比度";
 "Strong Contrast" = "强对比度";
-"Flip Layer Horizontal" = "水平翻转图层";
-"Flip Layer Vertical" = "垂直翻转图层";
 
 /* 图层效果 */
-"Stroke" = "描边";
 "Drop Shadow" = "投影";
 "Color Overlay" = "颜色叠加";
 "Inner Shadow" = "内阴影";
@@ -490,7 +483,6 @@
 "Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen. The shortcut editor itself always uses Return to save and Esc to cancel when not recording." = "文本输入框保留 macOS 标准编辑按键。对话框使用上面的应用/取消快捷键。数值输入框使用上/下方向键,Shift 步进更大。macOS 标准命令包括 ⌘Q 退出和 ⌃⌘F 全屏。快捷键编辑器在未录制时始终使用回车保存、Esc 取消。";
 
 /* 工具与画笔 */
-"Brush" = "画笔";
 "Brush tool" = "画笔工具";
 "Erase" = "擦除";
 "Liquify" = "液化";
@@ -553,12 +545,10 @@
 "Shift-U (or Tab) steps through Rectangle, Ellipse and Line" = "Shift-U(或 Tab)在矩形、椭圆和线条之间切换";
 "Constrain Crop" = "约束裁剪";
 "Apply Crop" = "应用裁剪";
-"Crops empty edges after the transform and fits the result back into the frame." = "变换后裁掉空白边缘,并将结果重新适应到画框内。";
 "Select layers by clicking the canvas. Hold Command to turn it the other way while you click." = "通过点击画布选择图层。点击时按住 Command 可反选。";
 "Shapes fill with the foreground color; click to change it" = "形状用前景色填充;点击可更改";
 "Liquify pushes pixels · Blur softens · Smudge drags color along" = "液化推挤像素 · 模糊柔化 · 涂抹拖动颜色";
 "Anti-alias" = "消除锯齿";
-"Auto" = "自动";
 "Aligned" = "对齐";
 
 /* 文字工具 */
@@ -576,7 +566,6 @@
 "Horizontal" = "水平";
 
 /* 选区工具 */
-"Lasso" = "套索";
 "Magic Wand" = "魔棒";
 "Object Selection" = "对象选择";
 "Selection" = "选区";
@@ -629,12 +618,7 @@
 "Rectangular Marquee" = "矩形选框";
 "Elliptical Marquee" = "椭圆选框";
 "Polygonal Lasso" = "多边形套索";
-"Magic Wand" = "魔棒";
-"Object Selection" = "对象选择";
 "Spot Healing Brush" = "污点修复画笔";
-"Clone Stamp" = "仿制图章";
-"Liquify" = "液化";
-"Smudge" = "涂抹";
 "Move / Transform" = "移动 / 变换";
 "Tool › " = "工具与子项 · ";
 "Tool › %@" = "工具与子项 · %@";
@@ -656,7 +640,6 @@
 /* 选择模式与工具 */
 "New" = "新建";
 "Add" = "添加";
-"Subtract" = "减去";
 
 /* 变换检查器 */
 "Show Controls" = "显示控件";
@@ -734,7 +717,6 @@
 "Version 6" = "版本 6";
 
 /* 色阶自动模式 */
-"Contrast" = "对比度";
 "Color + neutral midtones" = "颜色 + 中性中间调";
 
 /* LevelsSheet 取色提示 */
@@ -773,14 +755,9 @@
 "Edit %@." = "编辑 %@。";
 
 /* 相机原始设置 */
-"Reds" = "红色";
 "Oranges" = "橙色";
-"Yellows" = "黄色";
-"Greens" = "绿色";
 "Aquas" = "青色";
-"Blues" = "蓝色";
 "Purples" = "紫色";
-"Magentas" = "洋红";
 
 /* 网格与标尺 */
 "Show Grid" = "显示网格";
@@ -790,12 +767,9 @@
 "Snap to Layers" = "吸附到图层";
 "Snap to Document Bounds" = "吸附到文档边界";
 "Remove every guide line." = "移除所有参考线。";
-"Reset" = "重置";
 "Restore Defaults" = "恢复默认值";
 "Grid color" = "网格颜色";
 "Grid style" = "网格样式";
-"Lines" = "线条";
-"Dots" = "点";
 "Solid" = "实线";
 "Crosses" = "十字";
 
@@ -860,7 +834,6 @@
 
 /* Camera Raw 与抖动枚举名 */
 "Point Color" = "点颜色";
-"Luminance" = "明度";
 "Three-Way" = "三向";
 "Global" = "全局";
 "Bloom" = "泛光";
@@ -895,44 +868,27 @@
 "Glow" = "光晕";
 "Sharpening" = "锐化";
 "Noise Reduction" = "降噪";
-"Develop “%@”" = "处理“%@”";
 
 /* 历史记录名称(beginEdit 统一查找) */
 "Layer Opacity" = "图层不透明度";
 "Layer Blend Mode" = "图层混合模式";
-"Edit Text" = "编辑文字";
 "Fill Text" = "填充文字";
-"Levels" = "色阶";
 "Transform Layers" = "变换图层";
-"Transform Layer" = "变换图层";
-"New Blank Layer" = "新建空白图层";
 "Rename Layer" = "重命名图层";
 "Reorder Layers" = "调整图层顺序";
 "Import Image" = "导入图像";
 "Import Photoshop File" = "导入 Photoshop 文件";
 "New Canvas" = "新建画布";
 "Group Layers" = "图层编组";
-"Ungroup Layers" = "取消图层编组";
 "New Folder" = "新建文件夹";
 "Move Layer" = "移动图层";
-"Create Clipping Mask" = "创建剪贴蒙版";
-"Release Clipping Mask" = "释放剪贴蒙版";
-"Delete Layer" = "删除图层";
-"Delete Layers" = "删除图层";
 "Delete Guide" = "删除参考线";
 "New Guide" = "新建参考线";
 "Move Guide" = "移动参考线";
-"Clear Guides" = "清除参考线";
-"Hue/Saturation" = "色相/饱和度";
-"Transform Selection" = "变换选区";
 "Copy Layers from Project" = "从项目复制图层";
 "Merge Down" = "向下合并";
 "Merge Layers" = "合并图层";
 "Merge Group" = "合并组";
-"Canvas Size" = "画布大小";
-"Image Size" = "图像大小";
-"Trim" = "裁切";
-"Crop" = "裁剪";
 
 /* 图层面板右键菜单 */
 "Rename…" = "重命名…";
@@ -1844,7 +1800,6 @@
 "What fills the %@ channel: a layer or group read as grayscale, or solid black or white" = "用于填充 %@ 通道的内容：以灰度读取的图层或组，或纯黑/纯白";
 "Reset %@ to its defaults" = "将 %@ 重置为默认值";
 "Reset %@" = "重置 %@";
-"Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen." = "文本字段保留 macOS 标准编辑快捷键。对话框使用上方设置的应用/取消快捷键。数字字段使用上/下方向键调整，按住 Shift 可进行较大幅度的调整。macOS 标准命令包括 ⌘Q 退出和 ⌃⌘F 切换全屏。";
 
 
 /* 补充图层筛选、选区与调整面板文案 */
