@@ -1856,3 +1856,7 @@
 "“%@” is a folder, which has no pixels of its own. Paint on a layer inside it, or on the folder’s mask." = "“%@”是一个文件夹，本身没有像素。请在文件夹内的图层或文件夹蒙版上绘制。";
 "“%@” is hidden, or inside a hidden folder. Show it to paint on it." = "“%@”已隐藏，或位于隐藏的文件夹中。请先将其显示，再进行绘制。";
 "“%@” is an adjustment layer, with no pixels to paint. Paint on its mask instead." = "“%@”是调整图层，没有可供绘制的像素。请改在其蒙版上绘制。";
+"That profile isn’t a CMYK output profile." = "该配置文件不是 CMYK 输出配置文件。";
+"Animation export supports up to %@ frames, %lld megapixels across all exported frames, and 512 MiB of encoded data. Reduce the export size or frame count." = "动画导出最多支持 %@ 帧、所有导出帧合计 %2$lld 兆像素，以及 512 MiB 编码数据。请缩小导出尺寸或减少帧数。";
+"This import exceeds the current %@-megapixel document budget or %@-pixel side limit." = "此导入内容超出当前 %@ 兆像素文档预算或 %@ 像素的单边限制。";
+"This animation has more than %@ frames, which exceeds the current timeline limit." = "此动画超过 %@ 帧，超出了当前时间轴限制。";
