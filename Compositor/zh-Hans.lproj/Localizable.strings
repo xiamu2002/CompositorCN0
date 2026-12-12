@@ -1852,3 +1852,10 @@
 "Current: %@ × %@ pixels" = "当前：%@ × %@ 像素";
 "In %@   Out %@" = "输入 %@   输出 %@";
 "Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen." = "文本字段保留 macOS 标准编辑快捷键。对话框使用上方设置的应用/取消快捷键。数字字段使用上/下方向键调整，按住 Shift 可进行较大幅度的调整。macOS 标准命令包括 ⌘Q 退出和 ⌃⌘F 切换全屏。";
+
+
+/* 补充图层筛选、选区与调整面板文案 */
+"Show only some kinds of layer" = "仅显示指定类型的图层";
+"Filter the layer list" = "筛选图层列表";
+"Line layers up with each other, the selection, or the canvas when one is selected" = "将图层彼此对齐；选中选区或画布时，也可与其对齐";
+"Enter a whole number from 1 to %@ px." = "请输入 1 到 %@ 像素之间的整数。";
