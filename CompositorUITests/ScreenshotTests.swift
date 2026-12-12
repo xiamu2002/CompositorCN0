@@ -20,7 +20,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["canvasDimensions"].waitForExistence(timeout: 10), "the opened picture")
         shoot("02 Editor", window)
 
-        app.menuBars.menuBarItems["Filter"].click()
+        menuBarItem(app, english: "Filter", chinese: "滤镜").click()
         shoot("03 Filter menu")
         app.typeKey(.escape, modifierFlags: [])
 
@@ -32,8 +32,8 @@ final class ScreenshotTests: XCTestCase {
         shoot("05 Hue Saturation")
         dismiss(app)
 
-        app.menuBars.menuBarItems["Filter"].click()
-        app.menuItems["Camera Raw Filter…"].click()
+        menuBarItem(app, english: "Filter", chinese: "滤镜").click()
+        menuItem(app, english: "Camera Raw Filter…", chinese: "Camera Raw 滤镜…").click()
         shoot("06 Camera Raw", settle: 2)
         dismiss(app)
 
@@ -53,9 +53,24 @@ final class ScreenshotTests: XCTestCase {
 
     /// Cancels the sheet or panel showing, by its Cancel button where it has one.
     private func dismiss(_ app: XCUIApplication) {
-        let cancel = app.buttons["Cancel"].firstMatch
+        let cancel = app.buttons.matching(
+            NSPredicate(format: "label == %@ OR label == %@", "Cancel", "取消")
+        ).firstMatch
         if cancel.exists { cancel.click() } else { app.typeKey(.escape, modifierFlags: []) }
         Thread.sleep(forTimeInterval: 0.5)
+    }
+
+    /// Finds menu controls in either the English upstream UI or the Simplified Chinese localization.
+    private func menuBarItem(_ app: XCUIApplication, english: String, chinese: String) -> XCUIElement {
+        app.menuBars.menuBarItems.matching(
+            NSPredicate(format: "label == %@ OR label == %@", english, chinese)
+        ).firstMatch
+    }
+
+    private func menuItem(_ app: XCUIApplication, english: String, chinese: String) -> XCUIElement {
+        app.menuItems.matching(
+            NSPredicate(format: "label == %@ OR label == %@", english, chinese)
+        ).firstMatch
     }
 
     /// Opens a file in the app under test as the Finder would.
