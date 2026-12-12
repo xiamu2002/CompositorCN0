@@ -1860,3 +1860,6 @@
 "Animation export supports up to %@ frames, %lld megapixels across all exported frames, and 512 MiB of encoded data. Reduce the export size or frame count." = "动画导出最多支持 %@ 帧、所有导出帧合计 %2$lld 兆像素，以及 512 MiB 编码数据。请缩小导出尺寸或减少帧数。";
 "This import exceeds the current %@-megapixel document budget or %@-pixel side limit." = "此导入内容超出当前 %@ 兆像素文档预算或 %@ 像素的单边限制。";
 "This animation has more than %@ frames, which exceeds the current timeline limit." = "此动画超过 %@ 帧，超出了当前时间轴限制。";
+"Only RGB and CMYK Photoshop files can be imported." = "仅支持导入 RGB 和 CMYK Photoshop 文件。";
+"Only 8-bit and 16-bit Photoshop files can be imported." = "仅支持导入 8 位和 16 位 Photoshop 文件。";
+"This project uses format version %lld. This app supports versions 1–%lld and 27." = "此项目使用格式版本 %1$lld。本应用支持版本 1–%2$lld 和 27。";
