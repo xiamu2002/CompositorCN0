@@ -75,19 +75,19 @@ struct MovieTimeline: View {
             Button { togglePlayback() } label: {
                 controlIcon(observer == nil ? "play.fill" : "pause.fill")
             }
-            .accessibilityLabel(observer == nil ? "Play" : "Pause")
+            .accessibilityLabel(observer == nil ? "Play".localized : "Pause".localized)
             Button { muted.toggle() } label: {
                 controlIcon(muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
             }
-                .accessibilityLabel(muted ? "Unmute movie" : "Mute movie")
-                .help(muted ? "Unmute movie" : "Mute movie")
+                .accessibilityLabel(muted ? "Unmute movie".localized : "Mute movie".localized)
+                .help(muted ? "Unmute movie".localized : "Mute movie".localized)
             AppSlider(value: Binding(get: { requested ?? link.seconds }, set: { if dragging { scrub($0) } else { seek($0) } }),
                       in: 0...link.duration, onEditingChanged: { editing in
                 if editing { job?.cancel(); job = nil; stopPlayback() }
                 dragging = editing
                 if !editing { seek(requested ?? link.seconds) }
             })
-            .accessibilityLabel("Movie playhead")
+            .accessibilityLabel("Movie playhead".localized)
             Text(Duration.seconds(requested ?? link.seconds).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1, fractionalSecondsLength: 2))))
                 .monospacedDigit()
         }
