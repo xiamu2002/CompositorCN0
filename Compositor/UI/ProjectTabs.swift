@@ -124,7 +124,7 @@ struct ProjectTabStrip: View {
             }
         }
         .frame(width: contentWidth, height: 34, alignment: .topLeading)
-        .accessibilityLabel("Project tabs")
+        .accessibilityLabel("Project tabs".localized)
         .onReceive(dragTimer) { _ in
             // External drags don't deliver mouse-down to our window. Track the
             // drag pasteboard's new session, and clear on release/cancel.
@@ -265,7 +265,7 @@ private struct NewTabDropSlot: View {
             .contentShape(Capsule())
             .fixedSize()
             .help("Drop to open in a new canvas".localized)
-            .accessibilityLabel("Drop into new canvas")
+            .accessibilityLabel("Drop into new canvas".localized)
             .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
                 ProjectTabDropDelegate(workspace: workspace, destination: nil, targeted: $targeted))
     }
@@ -373,7 +373,7 @@ private struct ProjectTabButton: View {
             Button { workspace.select(tab.id) } label: {
                 HStack(spacing: 5) {
                     if tab.session.isModified {
-                        Circle().frame(width: 5, height: 5).accessibilityLabel("Unsaved changes")
+                        Circle().frame(width: 5, height: 5).accessibilityLabel("Unsaved changes".localized)
                     }
                     Text(tab.title).font(.system(size: 12, weight: active ? .semibold : .medium)).lineLimit(1)
                 }
@@ -418,7 +418,7 @@ struct NewProjectDropTarget: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2))
-            .help(targeted ? "Open in a new project tab" : "New canvas (⌘N) · Drop images here for new tabs")
+            .help(targeted ? "Open in a new project tab".localized : "New canvas (⌘N) · Drop images here for new tabs".localized)
             .onDrop(of: [UTType.fileURL.identifier, UTType.image.identifier, ProjectWorkspace.layerType], delegate:
                 ProjectTabDropDelegate(workspace: workspace, destination: nil, targeted: $targeted))
     }
