@@ -378,7 +378,7 @@ struct FilterSheet: View {
             ColorSwatch(color: Color(.sRGB, red: color.red, green: color.green, blue: color.blue))
         }
         .buttonStyle(.plain)
-        .help(help)
+        .help(help.localized)
     }
 
     /// Lens Effects: which effect, then its own settings.
