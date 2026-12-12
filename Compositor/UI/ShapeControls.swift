@@ -23,7 +23,7 @@ struct ShapeControls: View {
                 session.shapeKind = kind
             }),
                                      options: ShapeKind.allCases) {
-                Text($0.rawValue)
+                Text($0.rawValue.localized)
             }.fixedSize()
             .help("Shift-U (or Tab) steps through Rectangle, Ellipse and Line".localized)
             HStack(spacing: 6) {
