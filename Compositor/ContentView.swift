@@ -351,12 +351,17 @@ struct ContentView: View {
                     .frame(width: 62, alignment: .leading).accessibilityIdentifier("zoomStatus")
                 Text("\(document.width) × \(document.height) px").accessibilityIdentifier("canvasDimensions")
                 if let draft = session.shapeDraft, let size = session.dragOutSize {
-                    Text(draft.kind == .line ? "Line".localized : "Shape".localized) + Text(" \(size.text)").accessibilityIdentifier("shapeDimensions")
+                    (Text(draft.kind == .line ? "Line".localized : "Shape".localized) + Text(" \(size.text)"))
+                        .accessibilityIdentifier("shapeDimensions")
                 } else if let size = session.selectionSize {
-                    session.selectionFeather.map { feather in
-                        Text(String(format: "Selection %lld × %lld px · Feather %lld px".localized, Int64(size.width), Int64(size.height), Int64(feather)))
-                    } ?? Text(String(format: "Selection %lld × %lld px".localized, Int64(size.width), Int64(size.height)))
-                        .accessibilityIdentifier("selectionDimensions")
+                    Group {
+                        if let feather = session.selectionFeather {
+                            Text(String(format: "Selection %lld × %lld px · Feather %lld px".localized, Int64(size.width), Int64(size.height), Int64(feather)))
+                        } else {
+                            Text(String(format: "Selection %lld × %lld px".localized, Int64(size.width), Int64(size.height)))
+                        }
+                    }
+                    .accessibilityIdentifier("selectionDimensions")
                 }
                 Text("sRGB · Transparent")
             } else { Text("Ready when you are") }
