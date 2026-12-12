@@ -1853,3 +1853,6 @@
 "Show Layers" = "显示图层";
 "Hide Layers" = "隐藏图层";
 "Selection %lld × %lld px · Feather %lld px" = "选区 %1$lld × %2$lld 像素 · 羽化 %3$lld 像素";
+"“%@” is a folder, which has no pixels of its own. Paint on a layer inside it, or on the folder’s mask." = "“%@”是一个文件夹，本身没有像素。请在文件夹内的图层或文件夹蒙版上绘制。";
+"“%@” is hidden, or inside a hidden folder. Show it to paint on it." = "“%@”已隐藏，或位于隐藏的文件夹中。请先将其显示，再进行绘制。";
+"“%@” is an adjustment layer, with no pixels to paint. Paint on its mask instead." = "“%@”是调整图层，没有可供绘制的像素。请改在其蒙版上绘制。";
