@@ -56,8 +56,8 @@ struct ColorPaletteControls: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!session.canEditPalette)
-                .help("Reset colors to black and white (D)")
-                .accessibilityLabel("Reset colors")
+                .help("Reset colors to black and white (D)".localized)
+                .accessibilityLabel("Reset colors".localized)
                 Button { session.swapPaletteColors() } label: {
                     Image(systemName: "arrow.left.arrow.right")
                         .font(.system(size: 10, weight: .regular))
@@ -68,7 +68,7 @@ struct ColorPaletteControls: View {
                 .foregroundStyle(.secondary)
                 .disabled(!session.canEditPalette)
                 .help("Swap foreground and background (X)".localized)
-                .accessibilityLabel("Swap colors")
+                .accessibilityLabel("Swap colors".localized)
             }
         }
         // While a picker is open the swatches can be sampled into it, even where the palette itself can't change.
