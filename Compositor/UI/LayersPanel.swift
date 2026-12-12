@@ -95,7 +95,7 @@ struct LayersFooter: View {
             FooterMenu(items: AdjustmentKind.filters.map { kind in
                 (kind.rawValue, { session.addAdjustment(kind) })
             }) { CheckerCircleIcon() }
-                .help("New filter layer").accessibilityLabel("New filter layer")
+                .help("New filter layer".localized).accessibilityLabel("New filter layer".localized)
                 .disabled(!session.layersLookEditable)
             FooterMenu(systemName: "sparkles", items: LayerEffectKind.allCases.map { kind in
                 (kind.rawValue + "…", { session.addEffect(kind) })
