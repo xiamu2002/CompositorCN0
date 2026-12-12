@@ -78,7 +78,7 @@ struct GIFTimeline: View {
             .disabled(!canEditTiming)
             .help("How long each frame shows".localized)
             .accessibilityLabel("Frame delay".localized)
-            .accessibilityValue(timing.mode == .uniform ? "\(Int(delay.rounded())) ms" : originalDelays())
+            .accessibilityValue(timing.mode == .uniform ? String(format: "%d ms".localized, Int(delay.rounded())) : originalDelays())
 
             AppSlider(value: Binding(get: { Double(frameNumber) }, set: { value in
                 let position = Int(value) - 1
