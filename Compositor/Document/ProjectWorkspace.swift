@@ -9,7 +9,7 @@ import UniformTypeIdentifiers
     let controller: ProjectController
     /// Shown until the project is saved: Untitled, the opened file's name, or a Photoshop artboard's.
     var defaultName: String
-    var title: String { session.projectURL?.deletingPathExtension().lastPathComponent ?? defaultName }
+    var title: String { session.projectURL?.deletingPathExtension().lastPathComponent ?? (defaultName == "Untitled" ? "Untitled".localized : defaultName) }
     init(name: String) {
         defaultName = name
         session = EditorSession()
