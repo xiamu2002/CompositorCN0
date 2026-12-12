@@ -18,6 +18,10 @@ import Testing
         let session = EditorSession()
         session.createDocument(width: 400, height: 300)
         for _ in 0..<layers { session.addBlankLayer() }
+        // Keep test fixture names stable across the app's selected UI language.
+        for index in session.document!.layers.indices {
+            session.document!.layers[index].name = "Layer \(layers - index)"
+        }
         prepare(session)
         let host = NSHostingView(rootView: LayersPanel(session: session))
         host.frame = CGRect(x: 0, y: 0, width: 261, height: 600)
