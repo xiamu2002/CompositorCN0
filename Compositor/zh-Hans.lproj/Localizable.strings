@@ -1837,3 +1837,11 @@
 "Brings back detail in bright areas the camera partly clipped" = "恢复相机部分过曝的高光细节";
 "Not available for this camera" = "此相机不支持";
 "This file has no lens profile" = "此文件没有镜头配置文件";
+
+/* 导出面板状态与格式说明 */
+"Layers, folders and masks kept · sRGB" = "保留图层、文件夹和蒙版 · sRGB";
+"Each channel from a layer, read as grayscale · PNG" = "每个通道均来自图层，并以灰度读取 · PNG";
+"Up to 256 colors · sRGB" = "最多 256 色 · sRGB";
+"Brighter than white kept · Transparency kept" = "保留高于白色的亮度 · 保留透明度";
+"CMYK – %@" = "CMYK – %@";
+"Encoding frame %lld of %lld…" = "正在编码第 %1$lld / %2$lld 帧…";
