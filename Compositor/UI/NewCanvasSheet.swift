@@ -122,7 +122,7 @@ struct NewCanvasSheet: View {
                     }
                     .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
                     .help("Preset sizes for screens and common formats".localized)
-                    .accessibilityLabel("Preset sizes")
+                    .accessibilityLabel("Preset sizes".localized)
                 }
             }
             HStack(spacing: 16) {
