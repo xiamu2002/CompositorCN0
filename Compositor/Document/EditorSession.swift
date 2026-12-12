@@ -1061,7 +1061,7 @@ final class EditorSession {
     }
     /// The menus' name for `toggleSelectedLayersVisibility`.
     var visibilityTitle: String {
-        (activeLayer?.isVisible == false ? "Show " : "Hide ") + (selectedLayerIDs.count > 1 ? "Layers" : "Layer")
+        ((activeLayer?.isVisible == false ? "Show" : "Hide") + " " + (selectedLayerIDs.count > 1 ? "Layers" : "Layer")).localized
     }
 
     /// Photoshop's eye swipe: pressing an eye shows or hides that layer, and dragging over other eyes gives them the
