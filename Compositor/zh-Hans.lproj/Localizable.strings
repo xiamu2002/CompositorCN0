@@ -1863,3 +1863,4 @@
 "Only RGB and CMYK Photoshop files can be imported." = "仅支持导入 RGB 和 CMYK Photoshop 文件。";
 "Only 8-bit and 16-bit Photoshop files can be imported." = "仅支持导入 8 位和 16 位 Photoshop 文件。";
 "This project uses format version %lld. This app supports versions 1–%lld and 27." = "此项目使用格式版本 %1$lld。本应用支持版本 1–%2$lld 和 27。";
+"%d degrees" = "%d 度";
