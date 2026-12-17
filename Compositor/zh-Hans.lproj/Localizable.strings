@@ -1870,3 +1870,13 @@
 "%lld frames" = "%lld 帧";
 "%@ · %@ s" = "%@ · %@ 秒";
 " · %d DPI: %d × %d pixels" = " · %d DPI：%d × %d 像素";
+
+"Pixelate" = "像素化";
+"Exclude Areas…" = "排除区域…";
+"Clear Exclusions" = "清除排除区域";
+"Reset Warp" = "重置变形";
+"Warp" = "网格变形";
+"Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it." = "拖动方块可调整形状，拖动圆点可弯曲边缘。按住 Option 单击方块可固定或解除固定。";
+"Warp a single image layer with a mesh" = "使用网格扭曲单个图像图层";
+"Perspective Crop" = "透视裁剪";
+"Perspective Crop can’t resample an animated GIF layer. Crop it with the frame instead." = "透视裁剪无法重新采样动画 GIF 图层，请改用裁剪框进行裁剪。";
