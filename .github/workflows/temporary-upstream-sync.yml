@@ -55,7 +55,7 @@ jobs:
           p = Path("Compositor/ContentView.swift")
           s = p.read_text()
           old = '''        case .crop:
-                      return NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")'''
+            return NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")'''
           new = '''        case .crop:
             return session.cropPerspective
                 ? NSLocalizedString("Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel", comment: "")
