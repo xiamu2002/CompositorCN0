@@ -9,7 +9,15 @@ import UniformTypeIdentifiers
     let controller: ProjectController
     /// Shown until the project is saved: Untitled, the opened file's name, or a Photoshop artboard's.
     var defaultName: String
-    var title: String { session.projectURL?.deletingPathExtension().lastPathComponent ?? (defaultName == "Untitled" ? "Untitled".localized : defaultName) }
+    var title: String {
+        if let url = session.projectURL { return url.deletingPathExtension().lastPathComponent }
+        if defaultName == "Untitled" { return "Untitled".localized }
+        let prefix = "Untitled "
+        if defaultName.hasPrefix(prefix), let number = Int(defaultName.dropFirst(prefix.count)) {
+            return String.localizedStringWithFormat(NSLocalizedString("Untitled %lld", comment: ""), Int64(number))
+        }
+        return defaultName
+    }
     init(name: String) {
         defaultName = name
         session = EditorSession()
@@ -39,9 +47,9 @@ final class ProjectWorkspace {
     /// A new tab's name: "Untitled" if no tab shows it, otherwise the lowest "Untitled N" free, as Finder and Safari
     /// number them. Counting up for ever, closing the last tab made Untitled 2, then 3, and on.
     private var freeUntitledName: String {
-        let taken = Set(tabs.map(\.title))
+        let taken = Set(tabs.map(\.defaultName))
         guard taken.contains("Untitled") else { return "Untitled" }
-        return (2...).lazy.map { String(format: "Untitled %lld".localized, Int64($0)) }.first { !taken.contains($0) }!
+        return (2...).lazy.map { "Untitled \($0)" }.first { !taken.contains($0) }!
     }
     /// Whether a tab can close: not the only one while it's empty, the blank start it would only be replaced with.
     func canClose(_ tab: ProjectTab) -> Bool {
