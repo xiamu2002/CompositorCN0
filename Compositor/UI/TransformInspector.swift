@@ -15,9 +15,9 @@ struct TransformInspector: View {
                   Button { session.transformEdit?.mesh = WarpMesh() } label: {
                       Image(systemName: "arrow.counterclockwise")
                   }
-                  .help("Reset Warp").accessibilityLabel("Reset Warp")
+                  .help("Reset Warp".localized).accessibilityLabel("Reset Warp".localized)
               }
-              Text("Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it.")
+              Text("Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it.".localized)
                   .foregroundStyle(.secondary).lineLimit(2)
               Spacer(minLength: 0)
           } else {
@@ -75,8 +75,8 @@ struct TransformInspector: View {
                 Button { releaseFocus(); session.beginWarp() } label: {
                     WarpIcon()
                 }
-                .help("Warp a single image layer with a mesh")
-                .accessibilityLabel("Warp")
+                .help("Warp a single image layer with a mesh".localized)
+                .accessibilityLabel("Warp".localized)
                 .accessibilityIdentifier("warpTransform")
             }
             .disabled(!session.canStartWarp)
