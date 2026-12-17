@@ -1880,3 +1880,14 @@
 "Reset Warp" = "重置变形";
 "Warp a single image layer with a mesh" = "使用网格变形单个图像图层";
 "Warp" = "变形";
+
+/* 标签页溢出提示 */
+"1 more tab" = "另外 1 个标签页";
+"%lld more tabs" = "另外 %lld 个标签页";
+
+/* 导出与图层信息 */
+"1 frame · Still canvas" = "1 帧 · 静态画布";
+", EXR to keep light brighter than white" = "，EXR 用于保留高于白色亮度的光线";
+"Export Layer as PNG…" = "将图层导出为 PNG…";
+"Export Layers as PNGs…" = "将多个图层导出为 PNG…";
+"16-Bit" = "16 位";
