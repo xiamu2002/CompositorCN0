@@ -202,7 +202,7 @@ final class ProjectController {
 
     /// The name an export starts with: the project's, or the image the document began as, or Untitled.
     static func exportName(projectURL: URL?, source: URL?, format: ExportFormat) -> String {
-        ((projectURL ?? source)?.deletingPathExtension().lastPathComponent ?? "Untitled".localized)
+        ((projectURL ?? source)?.deletingPathExtension().lastPathComponent ?? "Untitled")
             + "." + (format.type.preferredFilenameExtension ?? format.rawValue.lowercased())
     }
 
