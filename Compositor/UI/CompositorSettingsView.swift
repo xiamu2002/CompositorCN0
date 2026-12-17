@@ -52,7 +52,7 @@ struct CompositorSettingsView: View {
         }
         .frame(width: 560, height: 580)
         .panelSurface()
-        .panelTitle("Settings")
+        .panelTitle("Settings".localized)
         .toolbar(removing: .title)
         // The toolbar's glass blurred the header drawn under it.
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
@@ -72,7 +72,7 @@ struct SettingsWindowMarker: NSViewRepresentable {
             window?.identifier = SettingsWindowMarker.identifier
             DispatchQueue.main.async { [weak self] in
                 guard let window = self?.window else { return }
-                PanelTitleBar.install(in: window, title: "Settings", showsCloseButton: true)
+                PanelTitleBar.install(in: window, title: "Settings".localized, showsCloseButton: true)
             }
         }
     }
