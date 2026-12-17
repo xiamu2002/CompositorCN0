@@ -1869,3 +1869,9 @@
 "%lld frames" = "%lld 帧";
 "%@ · %@ s" = "%@ · %@ 秒";
 " · %d DPI: %d × %d pixels" = " · %d DPI：%d × %d 像素";
+"Drag squares to reshape or circles to bend edges. Option-click a square to pin or release it." = "拖动方块可调整网格形状，拖动圆形控制点可弯曲边缘。按住 Option 并点按方块可固定或取消固定。";
+"Exclude Areas…" = "排除区域…";
+"Clear Exclusions" = "清除排除区域";
+"Drag over anything the fill should avoid copying." = "在不希望内容填充取样复制的区域上拖动。";
+"Undo Last" = "撤销上一步";
+"Light %ld" = "灯光 %ld";
