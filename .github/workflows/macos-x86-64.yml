@@ -2,7 +2,7 @@ name: MacOS X86_64
 
 on:
   push:
-    branches: [main, "automation/upstream-v1.9.5"]
+    branches: [main]
   workflow_dispatch:
     inputs:
       configuration:
