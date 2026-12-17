@@ -345,7 +345,7 @@ extension EditorSession {
             showEffects(before, on: editing.layerID)
             if commit {
                 setEffects(edited, on: editing.layerID,
-                           name: (original.contains(editing.kind) ? "Edit ".localized : "Add ".localized) + editing.kind.localizedName)
+                           name: (original.contains(editing.kind) ? "Edit " : "Add ") + editing.kind.rawValue)
             }
         }
         effectsEditing = nil
