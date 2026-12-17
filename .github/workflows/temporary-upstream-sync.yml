@@ -1,0 +1,122 @@
+name: Temporary upstream 1.9.5 sync and Intel build
+
+on:
+  push:
+    branches:
+      - automation/upstream-v1.9.5
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Merge upstream v1.9.5
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout temporary branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/upstream-v1.9.5
+          fetch-depth: 0
+
+      - name: Merge upstream tag and open review PR
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BRANCH="automation/upstream-v1.9.5"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/robbietilton/Compositor.git
+          git fetch upstream --tags --prune
+
+          if ! git merge-base HEAD refs/tags/v1.9.5 >/dev/null; then
+            echo "The current branch and upstream v1.9.5 do not share a merge base." | tee merge-conflicts.txt
+            exit 1
+          fi
+
+          set +e
+          git merge --no-commit --no-ff refs/tags/v1.9.5
+          MERGE_STATUS=$?
+          set -e
+
+          if [ "$MERGE_STATUS" -ne 0 ]; then
+            git diff --name-only --diff-filter=U > merge-conflicts.txt
+            if [ ! -s merge-conflicts.txt ]; then
+              echo "Merge failed for a reason other than file conflicts; inspect the workflow log." > merge-conflicts.txt
+            fi
+            git merge --abort || true
+            echo "Upstream merge needs manual conflict resolution. main was not changed." >&2
+            exit 1
+          fi
+
+          # Remove this one-off workflow from the resulting source tree.
+          git rm -f .github/workflows/temporary-upstream-sync.yml
+          git add -A
+          git commit -m "Merge upstream Compositor v1.9.5"
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+          gh pr create \
+            --repo xiamu2002/CompositorCN0 \
+            --base main \
+            --head "$BRANCH" \
+            --title "Sync upstream Compositor v1.9.5" \
+            --body "同步上游官方 v1.9.5。保留本仓库现有中文翻译、Intel x86 构建工作流及本地维护内容；此 PR 不包含钢笔工具分支。已在此分支执行 Intel x86_64 构建验证。"
+
+      - name: Upload merge conflict report
+        if: failure() && hashFiles('merge-conflicts.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-1.9.5-merge-conflicts
+          path: merge-conflicts.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build-x86:
+    name: Build Intel x86_64
+    needs: sync
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Checkout merged branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/upstream-v1.9.5
+          fetch-depth: 0
+
+      - name: Select Xcode 26.6
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+
+      - name: Resolve Swift packages
+        run: >
+          xcodebuild -resolvePackageDependencies
+          -project Compositor.xcodeproj
+          -scheme Compositor
+          -onlyUsePackageVersionsFromResolvedFile
+
+      - name: Build Intel app
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Compositor.xcodeproj \
+            -scheme Compositor \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
+            'GCC_PREPROCESSOR_DEFINITIONS=$(inherited) WEBP_DISABLE_X86_SIMD=1' \
+            -derivedDataPath DerivedData \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+          APP_PATH="$PWD/DerivedData/Build/Products/Release/Compositor.app"
+          test -d "$APP_PATH"
+          lipo -info "$APP_PATH/Contents/MacOS/Compositor"
+          ditto -c -k --keepParent "$APP_PATH" "$RUNNER_TEMP/Compositor-1.9.5-x86_64.zip"
+
+      - name: Upload Intel app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Compositor-1.9.5-x86_64-app
+          path: ${{ runner.temp }}/Compositor-1.9.5-x86_64.zip
+          if-no-files-found: error
+          retention-days: 14
