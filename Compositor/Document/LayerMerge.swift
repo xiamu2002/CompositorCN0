@@ -13,17 +13,17 @@ extension EditorSession {
             let ordered = layers.filter { picked.contains($0.id) }
             guard ordered.contains(where: { !$0.isGroup }),
                   let top = ordered.last(where: { selectedLayerIDs.contains($0.id) }) else { return nil }
-            return (ordered.map(\.id), picked, top.name, top.parentID, top.id, "Merge Layers".localized)
+            return (ordered.map(\.id), picked, top.name, top.parentID, top.id, "Merge Layers")
         }
         if active.isGroup {
             let inside = descendantIDs(of: active.id)
             guard layers.contains(where: { inside.contains($0.id) && !$0.isGroup }) else { return nil }
             let ids = layers.filter { inside.contains($0.id) || $0.id == active.id }.map(\.id)
-            return (ids, Set(ids), active.name, active.parentID, active.id, "Merge Group".localized)
+            return (ids, Set(ids), active.name, active.parentID, active.id, "Merge Group")
         }
         guard let index = layers.firstIndex(where: { $0.id == active.id }),
               let below = layers[..<index].last(where: { $0.parentID == active.parentID }), !below.isGroup else { return nil }
-        return ([below.id, active.id], [below.id, active.id], below.name, active.parentID, active.id, "Merge Down".localized)
+        return ([below.id, active.id], [below.id, active.id], below.name, active.parentID, active.id, "Merge Down")
     }
 
     var canMergeLayers: Bool { mergePlan() != nil }
