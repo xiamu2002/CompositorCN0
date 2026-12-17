@@ -46,7 +46,7 @@ struct BrushControls: View {
                         .help("Copy from the active layer only, or from every visible layer as shown".localized)
                     }
                     HStack(spacing: 6) {
-                        Text("Size").scrubbable(sensitivity: 1.0, value: $session.brushSettings.diameter, range: 1...2000)
+                        Text("Size".localized).scrubbable(sensitivity: 1.0, value: $session.brushSettings.diameter, range: 1...2000)
                         TextField("Size", value: Binding<Double>(get: { Double(session.brushSettings.diameter) },
                                                                  set: { session.brushSettings.diameter = $0.isFinite ? CGFloat(min(2000, max(1, $0))) : 40 }),
                                   format: .number.precision(.fractionLength(0)))
@@ -114,7 +114,7 @@ struct BrushControls: View {
                     }
                     // Paint and Erase only: healing, cloning and smearing have their own feel.
                     if session.tool == .brush {
-                        Text("Smoothing")
+                        Text("Smoothing".localized)
                             .scrubbable(sensitivity: 1, value: $session.brushSettings.smoothing, range: 0...100)
                         AppSlider(value: $session.brushSettings.smoothing, in: 0...100).frame(width: 100)
                         TextField("Smoothing", value: Binding<Double>(get: { Double(session.brushSettings.smoothing) },
@@ -131,15 +131,15 @@ struct BrushControls: View {
                     }
                     if session.isMaskSelected {
                         Picker("Paint".localized, selection: $session.maskPaintWhite) {
-                            Text("Black · Hide").tag(false)
-                            Text("White · Reveal").tag(true)
+                            Text("Black · Hide".localized).tag(false)
+                            Text("White · Reveal".localized).tag(true)
                         }.frame(width: 180)
                     }
                     Spacer(minLength: 0)
                     if session.tool == .cloneStamp, session.cloneSource == nil {
-                        Text("Option-click to set the source").foregroundStyle(.secondary)
+                        Text("Option-click to set the source".localized).foregroundStyle(.secondary)
                     }
-                    if session.isMaskSelected { Text("Mask").foregroundStyle(.secondary) }
+                    if session.isMaskSelected { Text("Mask".localized).foregroundStyle(.secondary) }
                 }
             }
             .scrollIndicators(.never)
