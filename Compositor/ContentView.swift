@@ -421,7 +421,9 @@ struct ContentView: View {
         case .gradient:
             return NSLocalizedString("Drag to draw · Drag ends to adjust · Shift 45° · 1–0 opacity · Enter apply · Escape cancel", comment: "")
         case .crop:
-            return NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")
+            return session.cropPerspective
+                ? NSLocalizedString("Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel", comment: "")
+                : NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")
         case .move:
             return NSLocalizedString("Drag to move · Handles to resize · Circle to rotate · 1–0 layer opacity · Space to pan", comment: "")
         case .hand:
