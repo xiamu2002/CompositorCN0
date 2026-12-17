@@ -1882,8 +1882,6 @@
 "Warp" = "变形";
 
 /* 标签页溢出提示 */
-"1 more tab" = "另外 1 个标签页";
-"%lld more tabs" = "另外 %lld 个标签页";
 
 /* 导出与图层信息 */
 "1 frame · Still canvas" = "1 帧 · 静态画布";
