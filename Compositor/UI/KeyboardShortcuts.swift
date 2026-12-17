@@ -316,9 +316,9 @@ struct KeyboardShortcutsSettings: View {
                     // The fixed keys and gestures are the end of the full list, not a search result.
                     if search.isEmpty {
                         Divider().padding(.vertical, 8)
-                        Text("Contextual keys & mouse gestures").font(.headline)
-                        Text("Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen.")
-                        Text("Option temporarily selects the eyedropper in painting tools. Shift constrains shapes/movement or adds to a selection; Option subtracts from selections or draws from center. Command-drag moves selected pixels; Command-Option-drag copies them. Option-drag duplicates layers/folders/effects; Option-click at a layer boundary toggles clipping. Command-click a thumbnail loads its selection. Control bypasses snapping. Right-drag adjusts brush size. Modifier-and-mouse gestures are fixed.")
+                        Text("Contextual keys & mouse gestures".localized).font(.headline)
+                        Text("Text fields keep standard macOS editing keys. Dialogs share the Apply/Cancel assignments above. Numeric fields use Up/Down, with Shift for larger steps. Standard macOS commands include ⌘Q to quit and ⌃⌘F for full screen.".localized)
+                        Text("Option temporarily selects the eyedropper in painting tools. Shift constrains shapes/movement or adds to a selection; Option subtracts from selections or draws from center. Command-drag moves selected pixels; Command-Option-drag copies them. Option-drag duplicates layers/folders/effects; Option-click at a layer boundary toggles clipping. Command-click a thumbnail loads its selection. Control bypasses snapping. Right-drag adjusts brush size. Modifier-and-mouse gestures are fixed.".localized)
                     }
                 }.padding(.trailing, 8)
             }
@@ -332,7 +332,7 @@ struct KeyboardShortcutsSettings: View {
             HStack {
                 Button("Restore Defaults".localized) { recording = nil; draft = [:] }
                 Spacer()
-                Button("Revert Changes") { recording = nil; draft = settings.overrides }
+                Button("Revert Changes".localized) { recording = nil; draft = settings.overrides }
                     .disabled(recording == nil && draft == settings.overrides)
                 Button("Save".localized) { settings.save(draft) }.keyboardShortcut(.defaultAction)
                     .buttonStyle(.borderedProminent)
