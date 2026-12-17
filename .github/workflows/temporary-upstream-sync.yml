@@ -43,13 +43,81 @@ jobs:
           set -e
 
           if [ "$MERGE_STATUS" -ne 0 ]; then
-            git diff --name-only --diff-filter=U > merge-conflicts.txt
-            if [ ! -s merge-conflicts.txt ]; then
-              echo "Merge failed for a reason other than file conflicts; inspect the workflow log." > merge-conflicts.txt
+            CONFLICTS="$(git diff --name-only --diff-filter=U)"
+            printf '%s\n' "$CONFLICTS" > merge-conflicts.txt
+
+            # Keep the existing Chinese-localized status-hint helper, while
+            # carrying forward upstream's new Perspective Crop hint.
+            if printf '%s\n' "$CONFLICTS" | grep -Fxq 'Compositor/ContentView.swift'; then
+              git checkout --ours -- Compositor/ContentView.swift
+              python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Compositor/ContentView.swift")
+          s = p.read_text()
+          old = '''        case .crop:
+                      return NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")'''
+          new = '''        case .crop:
+                      return session.cropPerspective
+                          ? NSLocalizedString("Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel", comment: "")
+                          : NSLocalizedString("Drag to crop · Enter apply · Escape cancel · Space to pan", comment: "")'''
+          if old not in s:
+              raise SystemExit("Could not locate the localized crop hint in ContentView.swift")
+          p.write_text(s.replace(old, new, 1))
+          PY
+              git add Compositor/ContentView.swift
             fi
-            git merge --abort || true
-            echo "Upstream merge needs manual conflict resolution. main was not changed." >&2
-            exit 1
+
+            # Preserve the existing .localized calls and merge upstream's
+            # Perspective option and perspective-crop size display.
+            if printf '%s\n' "$CONFLICTS" | grep -Fxq 'Compositor/UI/CropControls.swift'; then
+              git checkout --ours -- Compositor/UI/CropControls.swift
+              python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Compositor/UI/CropControls.swift")
+          s = p.read_text()
+          s = s.replace(
+              'private let ratioGroups = [["Free", "Canvas"], [',
+              'private let ratioGroups = [["Free", "Canvas", "Perspective"], [', 1)
+          s = s.replace(
+              '// Grouped by shape: free and the canvas\'s own proportions, square, wide, tall.',
+              '// Grouped by shape: general choices, square, wide, tall.', 1)
+          old = '''            if let rect = session.cropRect {
+                          Text("\\(Int(rect.width)) × \\(Int(rect.height)) px").monospacedDigit()
+                      }'''
+          new = '''            if let corners = session.cropCorners, let size = PerspectiveCrop.size(of: corners) {
+                          Text("\\(Int(size.width)) × \\(Int(size.height)) px").monospacedDigit()
+                      } else if let rect = session.cropRect {
+                          Text("\\(Int(rect.width)) × \\(Int(rect.height)) px").monospacedDigit()
+                      }'''
+          if old not in s:
+              raise SystemExit("Could not locate the crop-size display in CropControls.swift")
+          p.write_text(s.replace(old, new, 1))
+          PY
+              git add Compositor/UI/CropControls.swift
+            fi
+
+            REMAINING="$(git diff --name-only --diff-filter=U)"
+            if [ -n "$REMAINING" ]; then
+              printf '%s\n' "$REMAINING" > merge-conflicts.txt
+              git merge --abort || true
+              echo "Unresolved upstream merge conflicts remain; main was not changed." >&2
+              exit 1
+            fi
+
+            # Add the new Perspective Crop hint to the existing Chinese catalog.
+            python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Compositor/zh-Hans.lproj/Localizable.strings")
+          s = p.read_text()
+          key = '"Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel"'
+          if key not in s:
+              needle = '"Crop" = "裁剪";'
+              if needle not in s:
+                  raise SystemExit("Could not find the Crop entry in Localizable.strings")
+              s = s.replace(needle, needle + '\\n' + key + ' = "将每个角拖到正方形物体的边缘上 · 在内部拖动以移动 · 按 Enter 应用 · 按 Esc 取消";', 1)
+              p.write_text(s)
+          PY
+            git add -A
           fi
 
           # Remove this one-off workflow from the resulting source tree.
