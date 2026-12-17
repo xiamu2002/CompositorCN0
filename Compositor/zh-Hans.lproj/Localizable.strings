@@ -1875,3 +1875,8 @@
 "Drag over anything the fill should avoid copying." = "在不希望内容填充取样复制的区域上拖动。";
 "Undo Last" = "撤销上一步";
 "Light %ld" = "灯光 %ld";
+
+/* Transform tool translations */
+"Reset Warp" = "重置变形";
+"Warp a single image layer with a mesh" = "使用网格变形单个图像图层";
+"Warp" = "变形";
