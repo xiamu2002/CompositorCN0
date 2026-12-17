@@ -9,8 +9,13 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testMainScreens() throws {
         let app = XCUIApplication()
-        // A fresh window at its default size, and no update check.
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-SUEnableAutomaticChecks", "NO"]
+        // A fresh window at its default size, no update check, and Chinese UI so the artifacts verify localization.
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES",
+            "-SUEnableAutomaticChecks", "NO",
+            "-AppleLanguages", "(zh-Hans)",
+            "-AppleLocale", "zh_CN"
+        ]
         app.launch()
         let window = app.windows.firstMatch
         XCTAssertTrue(window.waitForExistence(timeout: 10), "the editor window")
