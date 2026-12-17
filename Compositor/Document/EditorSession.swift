@@ -934,7 +934,7 @@ final class EditorSession {
 
     /// Nestable transaction boundary; future tools can group a complete gesture.
     func beginEdit(_ name: String) {
-        history.begin(name.localized, document: document, selection: activeLayerID)
+        history.begin(name, document: document, selection: activeLayerID)
     }
 
     func endEdit() {
@@ -989,8 +989,8 @@ final class EditorSession {
         guard canEditLayers, let document else { return }
         let names = Set(document.layers.map(\.name))
         var number = 1
-        while names.contains(String.localizedStringWithFormat(NSLocalizedString("Layer %d", comment: ""), number)) { number += 1 }
-        var layer = ImageLayer(name: String.localizedStringWithFormat(NSLocalizedString("Layer %d", comment: ""), number), blankSize: document.size)
+        while names.contains("Layer \(number)") { number += 1 }
+        var layer = ImageLayer(name: "Layer \(number)", blankSize: document.size)
         layer.parentID = activeLayer?.isGroup == true ? activeLayerID : activeLayer?.parentID
         if let parent = layer.parentID { collapsedGroupIDs.remove(parent) }
         let insertion = newLayerIndex(in: document.layers)
@@ -1061,7 +1061,7 @@ final class EditorSession {
         guard canEditLayers, let active = activeLayer else { return }
         let ids = selectedLayerIDs.union([active.id])
         let visible = !active.isVisible
-        beginEdit(visibilityTitle)
+        beginEdit(visibilityHistoryName)
         defer { endEdit() }
         guard let layers = document?.layers else { return }
         document?.layers = layers.map { layer in
@@ -1070,9 +1070,10 @@ final class EditorSession {
             return layer
         }
     }
-    /// The menus' name for `toggleSelectedLayersVisibility`.
-    var visibilityTitle: String {
-        ((activeLayer?.isVisible == false ? "Show" : "Hide") + " " + (selectedLayerIDs.count > 1 ? "Layers" : "Layer")).localized
+    /// The localized menu title and stable history name for `toggleSelectedLayersVisibility`.
+    var visibilityTitle: String { visibilityHistoryName.localized }
+    private var visibilityHistoryName: String {
+        (activeLayer?.isVisible == false ? "Show" : "Hide") + " " + (selectedLayerIDs.count > 1 ? "Layers" : "Layer")
     }
 
     /// Photoshop's eye swipe: pressing an eye shows or hides that layer, and dragging over other eyes gives them the
@@ -1527,13 +1528,13 @@ final class EditorSession {
     /// every pixel's detail.
     private static func firstLayer(size: CGSize, background: CGColor?) -> ImageLayer {
         guard let background, let context = try? BrushRaster.context(width: Int(size.width), height: Int(size.height), mask: false)
-        else { return ImageLayer(name: String.localizedStringWithFormat(NSLocalizedString("Layer %d", comment: ""), 1), blankSize: size) }
+        else { return ImageLayer(name: "Layer 1", blankSize: size) }
         context.setFillColor(background)
         context.fill(CGRect(origin: .zero, size: size))
         guard let image = context.makeImage(), let thumbnail = try? PixelAdjust.thumbnail(of: image)
         else { return ImageLayer(name: String.localizedStringWithFormat(NSLocalizedString("Layer %d", comment: ""), 1), blankSize: size) }
-        var layer = ImageLayer(name: "Background".localized, blankSize: size)
-        layer.asset = ImportedImage(image: image, thumbnail: thumbnail, name: "Background".localized)
+        var layer = ImageLayer(name: "Background", blankSize: size)
+        layer.asset = ImportedImage(image: image, thumbnail: thumbnail, name: "Background")
         return layer
     }
 
