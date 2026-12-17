@@ -1465,16 +1465,16 @@ private final class LayerCell: NSTableCellView, NSTextFieldDelegate {
         linkButton.isEnabled = thumbnail.isEnabled
         linkButton.toolTip = layer.mask?.isLinked == false ? "Link layer and mask so they move together".localized
             : "Unlink layer and mask to move or transform them separately".localized
-        linkButton.setAccessibilityLabel(String(format: (layer.mask?.isLinked == false ? "Link mask: %@" : "Unlink mask: %@").localized, layer.name))
+        linkButton.setAccessibilityLabel(String(format: (layer.mask?.isLinked == false ? "Link mask: %@" : "Unlink mask: %@").localized, layer.localizedDisplayName))
         thumbnail.toolTip = editableText ? "Editable text layer".localized : "Select image pixels".localized
         maskThumbnail.toolTip = "Select layer mask; Option-click to view it alone; Shift-click to enable/disable; Cmd-click to select its black areas (Cmd-Shift adds, Cmd-Option subtracts)".localized
-        thumbnail.setAccessibilityLabel(String(format: "Select %@: %@".localized, (editableText ? "text" : "image").localized, layer.name))
-        maskThumbnail.setAccessibilityLabel(String(format: "Select mask: %@".localized, layer.name))
+        thumbnail.setAccessibilityLabel(String(format: "Select %@: %@".localized, (editableText ? "text" : "image").localized, layer.localizedDisplayName))
+        maskThumbnail.setAccessibilityLabel(String(format: "Select mask: %@".localized, layer.localizedDisplayName))
         updateTarget()
         layerName = layer.name
         // A reused cell must not carry another row's half-finished rename.
         if renaming, layerID != layer.id { restoreLabel() }
-        if !renaming { nameLabel.stringValue = (layer.maskSourceID == nil ? "" : "↳ ") + layer.name }
+        if !renaming { nameLabel.stringValue = (layer.maskSourceID == nil ? "" : "↳ ") + layer.localizedDisplayName }
         dimensions.stringValue = layer.liveText != nil ? "Text · Double-click to edit".localized : layer.adjustment != nil ? "Adjustment · Double-click to edit".localized : layer.isGroup ? "Folder".localized : layer.sizeLabel
         depthTag.text = layer.depthLabel ?? ""
         depthTag.toolTip = layer.gifAnimation != nil ? "Animated GIF: select it to show its frames under the canvas".localized
@@ -1483,12 +1483,12 @@ private final class LayerCell: NSTableCellView, NSTextFieldDelegate {
         depthTag.isHidden = layer.depthLabel == nil || layer.maskSourceID != nil
         depthTagFits.isActive = !depthTag.isHidden
         if let source = layer.maskSourceID {
-            let sourceName = session.document?.layers.first(where: { $0.id == source })?.name ?? "Missing source".localized
+            let sourceName = session.document?.layers.first(where: { $0.id == source })?.localizedDisplayName ?? "Missing source".localized
             dimensions.stringValue = String(format: "Clipped to %@".localized, sourceName)
             dimensions.toolTip = String(format: "Clipping mask based on %@. Option-click the bottom of its row to release.".localized, sourceName)
         } else { dimensions.toolTip = nil }
         eye.image = NSImage(systemSymbolName: layer.isVisible ? "eye" : "eye.slash", accessibilityDescription: nil)
-        eye.setAccessibilityLabel((layer.isVisible ? "Hide" : "Show").localized + " \(layer.name)")
+        eye.setAccessibilityLabel((layer.isVisible ? "Hide" : "Show").localized + " \(layer.localizedDisplayName)")
         eye.isEnabled = enabled
         eye.layerID = layer.id
         eye.session = session
@@ -1505,8 +1505,8 @@ private final class LayerCell: NSTableCellView, NSTextFieldDelegate {
         if let layer = session?.document?.layers.first(where: { $0.id == layerID }),
            let sourceID = layer.maskSourceID,
            let source = session?.document?.layers.first(where: { $0.id == sourceID }) {
-            dimensions.stringValue = String(format: "Clipped to %@".localized, source.name)
-            dimensions.toolTip = String(format: "Clipping mask based on %@. Option-click the bottom of its row to release.".localized, source.name)
+            dimensions.stringValue = String(format: "Clipped to %@".localized, source.localizedDisplayName)
+            dimensions.toolTip = String(format: "Clipping mask based on %@. Option-click the bottom of its row to release.".localized, source.localizedDisplayName)
         }
         let active = session?.activeLayerID == layerID && session?.selectedLayerIDs.count == 1
         let mask = session?.isMaskSelected == true
@@ -1547,7 +1547,7 @@ private final class LayerCell: NSTableCellView, NSTextFieldDelegate {
         // Show whatever name the layer ended up with, marked as the row shows it.
         if let layer = session.document?.layers.first(where: { $0.id == layerID }) {
             layerName = layer.name
-            nameLabel.stringValue = (layer.maskSourceID == nil ? "" : "↳ ") + layer.name
+            nameLabel.stringValue = (layer.maskSourceID == nil ? "" : "↳ ") + layer.localizedDisplayName
         }
         // Hand focus back to the list, so tool shortcuts and the arrow keys work straight away.
         var ancestor = superview
