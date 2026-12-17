@@ -1532,7 +1532,7 @@ final class EditorSession {
         context.setFillColor(background)
         context.fill(CGRect(origin: .zero, size: size))
         guard let image = context.makeImage(), let thumbnail = try? PixelAdjust.thumbnail(of: image)
-        else { return ImageLayer(name: String.localizedStringWithFormat(NSLocalizedString("Layer %d", comment: ""), 1), blankSize: size) }
+        else { return ImageLayer(name: "Layer 1", blankSize: size) }
         var layer = ImageLayer(name: "Background", blankSize: size)
         layer.asset = ImportedImage(image: image, thumbnail: thumbnail, name: "Background")
         return layer
