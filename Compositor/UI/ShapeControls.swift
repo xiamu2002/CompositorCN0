@@ -17,7 +17,7 @@ struct ShapeControls: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text("Shape").font(ToolHeaderStyle.titleFont)
+            Text("Shape".localized).font(ToolHeaderStyle.titleFont)
             CompositorSegmentedPicker("Shape", selection: Binding(get: { session.shapeKind }, set: { kind in
                 session.cancelShape()
                 session.shapeKind = kind
@@ -27,7 +27,7 @@ struct ShapeControls: View {
             }.fixedSize()
             .help("Shift-U (or Tab) steps through Rectangle, Ellipse and Line".localized)
             HStack(spacing: 6) {
-                Text(showsStroke ? "Fill" : "Color")
+                Text((showsStroke ? "Fill" : "Color").localized)
                 Button { session.openShapeFillPicker() } label: {
                     ColorSwatch(color: Color(nsColor: session.displayedShapeFill.nsColor))
                 }
@@ -40,13 +40,13 @@ struct ShapeControls: View {
             }
             if showsStroke {
                 HStack(spacing: 6) {
-                    Text("Stroke")
+                    Text("Stroke".localized)
                     Button { session.openShapeStrokePicker() } label: {
                         ColorSwatch(color: Color(nsColor: session.displayedShapeStroke.nsColor))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Stroke color".localized)
-                    Text("Width").scrubbable(sensitivity: 1, value: strokeWidth, range: 0...5000,
+                    Text("Width".localized).scrubbable(sensitivity: 1, value: strokeWidth, range: 0...5000,
                                              onStart: session.beginShapeStyleEdit, onEnd: session.finishShapeStyleEdit)
                     // The slider covers everyday widths; typing or scrubbing reaches up to 5000.
                     AppSlider(value: Binding(get: { min(50, strokeWidth.wrappedValue) },
@@ -75,7 +75,7 @@ struct ShapeControls: View {
                                     change: { session.setDisplayedLineWidth($0) })
                 }
                 HStack(spacing: 6) {
-                    Text("Style")
+                    Text("Style".localized)
                     Picker("Style".localized, selection: Binding(get: { session.displayedLineStyle },
                                                       set: { session.setDisplayedLineStyle($0) })) {
                         ForEach(ShapeLineStyle.allCases, id: \.self) { style in
@@ -87,7 +87,7 @@ struct ShapeControls: View {
                 .help(editsLine ? "Dashes of the selected line; they grow with its width".localized
                       : "Solid, dashed or dotted; dashes grow with the line's width".localized)
                 HStack(spacing: 6) {
-                    Text("Cap")
+                    Text("Cap".localized)
                     Picker("Cap".localized, selection: Binding(get: { session.displayedLineCap },
                                                     set: { session.setDisplayedLineCap($0) })) {
                         ForEach(ShapeLineCap.allCases, id: \.self) { cap in
@@ -101,7 +101,7 @@ struct ShapeControls: View {
             }
             if showsRadius {
                 HStack(spacing: 6) {
-                    Text("Radius").scrubbable(sensitivity: 1, value: cornerRadius, range: 0...5000,
+                    Text("Radius".localized).scrubbable(sensitivity: 1, value: cornerRadius, range: 0...5000,
                                               onStart: session.beginShapeStyleEdit, onEnd: session.finishShapeStyleEdit)
                     AppSlider(value: Binding(get: { min(200, cornerRadius.wrappedValue) },
                                           set: { cornerRadius.wrappedValue = $0.rounded() }), in: 0...200,
