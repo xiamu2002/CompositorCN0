@@ -1,0 +1,2 @@
+Compositor/ContentView.swift
+Compositor/UI/CropControls.swift
