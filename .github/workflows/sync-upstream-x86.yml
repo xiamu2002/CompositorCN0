@@ -2,7 +2,7 @@ name: Sync upstream main and build Intel
 
 on:
   push:
-    branches: [automation/upstream-v2.0]
+    branches: [automation/upstream-v2.0, automation/upstream-v2.0-run]
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
 
