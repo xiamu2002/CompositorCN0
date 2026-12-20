@@ -1,8 +1,13 @@
 name: Sync upstream main and build Intel
+# Temporary trigger comment; removed after the sync run.
 
 on:
   push:
     branches: [automation/upstream-v2.0, automation/upstream-v2.0-run]
+    paths:
+      - ".github/workflows/sync-upstream-x86.yml"
+  pull_request:
+    branches: [automation/upstream-v2.0]
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
 
@@ -17,6 +22,7 @@ jobs:
       - name: Checkout localization branch
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 0
 
       - name: Merge upstream main without overwriting localization
