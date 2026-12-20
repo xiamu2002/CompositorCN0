@@ -18,6 +18,10 @@ on:
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
 
+concurrency:
+  group: upstream-x86-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
