@@ -1,0 +1,113 @@
+name: Sync upstream main and build Intel
+
+on:
+  push:
+    branches: [automation/upstream-v2.0]
+    paths:
+      - ".github/workflows/sync-upstream-x86.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - name: Checkout localization branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream main without overwriting localization
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/robbietilton/Compositor.git
+          git fetch upstream main --no-tags
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Upstream main is already included."
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+          else
+            if git merge --no-ff -m "Merge upstream main into Chinese localization [skip ci]" upstream/main; then
+              git push origin HEAD:automation/upstream-v2.0
+              echo "merged=true" >> "$GITHUB_OUTPUT"
+            else
+              git diff --name-only --diff-filter=U | tee "$RUNNER_TEMP/upstream-conflicts.txt"
+              git merge --abort
+              echo "Upstream merge has conflicts; branch was not changed."
+              exit 1
+            fi
+          fi
+
+      - name: Select Xcode 26.6
+        if: success()
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+
+      - name: Resolve Swift packages
+        if: success()
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Compositor.xcodeproj \
+            -scheme Compositor \
+            -onlyUsePackageVersionsFromResolvedFile
+
+      - name: Build Intel x86_64
+        id: build
+        if: success()
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Compositor.xcodeproj \
+            -scheme Compositor \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO \
+            'GCC_PREPROCESSOR_DEFINITIONS=$(inherited) WEBP_DISABLE_X86_SIMD=1' \
+            -derivedDataPath DerivedData \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+          APP_PATH="$PWD/DerivedData/Build/Products/Release/Compositor.app"
+          test -d "$APP_PATH"
+          lipo -info "$APP_PATH/Contents/MacOS/Compositor"
+          echo "APP_PATH=$APP_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Package Intel DMG
+        id: dmg
+        if: success()
+        run: |
+          set -euo pipefail
+          brew install create-dmg
+          APP_PATH="${{ steps.build.outputs.APP_PATH }}"
+          STAGE="$PWD/dmg-stage"
+          mkdir -p "$STAGE"
+          cp -R "$APP_PATH" "$STAGE/"
+          DMG="$PWD/Compositor-MacOS-X86_64-Release.dmg"
+          create-dmg \
+            --volname "Compositor" \
+            --window-pos 200 120 --window-size 600 380 \
+            --icon-size 128 --text-size 13 \
+            --icon "Compositor.app" 160 180 --hide-extension "Compositor.app" \
+            --app-drop-link 440 180 \
+            "$DMG" "$STAGE"
+          echo "DMG_PATH=$DMG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Intel DMG
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: CompositorCN0-upstream-main-X86_64
+          path: ${{ steps.dmg.outputs.DMG_PATH }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload merge conflict report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: upstream-merge-conflict-report
+          path: ${{ runner.temp }}/upstream-conflicts.txt
+          if-no-files-found: ignore
+          retention-days: 7
