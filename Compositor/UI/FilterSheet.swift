@@ -203,7 +203,7 @@ struct FilterSheet: View {
                 control("Amount", \.bloomAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 control("Radius", \.bloomRadius, range: 1...150, unit: "px", decimals: 0, logarithmic: true)
                 control("Threshold", \.bloomThreshold, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                    .help("Raise the threshold to make only the brightest areas cast a glow")
+                    .help("Raise the threshold to make only the brightest areas cast a glow".localized)
             case .tonalContrast:
                 control("Amount".localized, \.tonalAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 control("Shadows".localized, \.tonalShadows, range: -100...100, unit: "%", decimals: 0, logarithmic: false)
@@ -355,18 +355,18 @@ struct FilterSheet: View {
     }
 
     @ViewBuilder private var retroPrintControls: some View {
-        control("Dot Size", \.retroPrint.dotSize, range: RetroPrintSettings.dotRange, unit: "px", decimals: 1, logarithmic: true)
-            .help("Spacing of the diagonal halftone dots in layer pixels")
-        control("Ink", \.retroPrint.ink, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Strength of the halftone, deep shadows and warm paper highlights")
-        control("Grain", \.retroPrint.grain, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Fine colored grain, strongest in the midtones")
-        control("Color Separation", \.retroPrint.separation, range: RetroPrintSettings.separationRange, unit: "px", decimals: 1, logarithmic: false)
-            .help("Offset the printing plates to give dots and edges colored fringes")
-        control("Distress", \.retroPrint.distress, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Add flecks and fine scratches where the ink has worn away")
-        control("Glow", \.retroPrint.glow, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-            .help("Spread light from bright areas beneath the printed texture")
+        control("Dot Size".localized, \.retroPrint.dotSize, range: RetroPrintSettings.dotRange, unit: "px", decimals: 1, logarithmic: true)
+            .help("Spacing of the diagonal halftone dots in layer pixels".localized)
+        control("Ink".localized, \.retroPrint.ink, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+            .help("Strength of the halftone, deep shadows and warm paper highlights".localized)
+        control("Grain".localized, \.retroPrint.grain, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+            .help("Fine colored grain, strongest in the midtones".localized)
+        control("Color Separation".localized, \.retroPrint.separation, range: RetroPrintSettings.separationRange, unit: "px", decimals: 1, logarithmic: false)
+            .help("Offset the printing plates to give dots and edges colored fringes".localized)
+        control("Distress".localized, \.retroPrint.distress, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+            .help("Add flecks and fine scratches where the ink has worn away".localized)
+        control("Glow".localized, \.retroPrint.glow, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+            .help("Spread light from bright areas beneath the printed texture".localized)
     }
 
     @ViewBuilder private var scanlinesControls: some View {
