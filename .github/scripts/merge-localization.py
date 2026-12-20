@@ -15,10 +15,10 @@ for path in paths:
     merged = merged_path.read_text()
 
     # Reapply every localization wrapper that existed before the upstream merge.
-    literals = set(re.findall(r'("(?:\\.|[^"\\])*")\\.localized', original))
+    literals = set(re.findall(r'("(?:\\.|[^"\\])*")\.localized', original))
     for literal in sorted(literals, key=len, reverse=True):
         merged = re.sub(
-            re.escape(literal) + r'(?!\\s*\\.localized)',
+            re.escape(literal) + r'(?!\s*\.localized)',
             lambda match: match.group(1) + ".localized",
             merged,
         )
