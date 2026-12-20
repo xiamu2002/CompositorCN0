@@ -88,7 +88,7 @@ struct LayersFooter: View {
             LayerMaskMenu(session: session)
             // Two menus, as the menu bar has: the Image menu's adjustments, then the Filter menu's filters.
             FooterMenu(systemName: "circle.lefthalf.filled", items: AdjustmentKind.imageAdjustments.map { kind in
-                (kind.rawValue, { @MainActor in session.addAdjustment(kind) })
+                (kind.localizedName, { @MainActor in session.addAdjustment(kind) })
             })
                 .help("New adjustment layer".localized).accessibilityLabel("New adjustment layer")
                 .disabled(!session.layersLookEditable)
@@ -97,7 +97,7 @@ struct LayersFooter: View {
                 FooterMenu(items: filters.map { kind in
                     (kind.rawValue, { @MainActor in session.addAdjustment(kind) })
                 }) { CheckerCircleIcon() }
-                    .help("New filter layer").accessibilityLabel("New filter layer")
+                    .help("New filter layer".localized).accessibilityLabel("New filter layer".localized)
                     .disabled(!session.layersLookEditable)
             }
             FooterMenu(systemName: "sparkles", items: LayerEffectKind.allCases.map { kind in
