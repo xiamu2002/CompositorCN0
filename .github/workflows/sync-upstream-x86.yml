@@ -9,6 +9,10 @@ on:
       - "Compositor/zh-Hans.lproj/Localizable.strings"
       - "Compositor/UI/FilterSheet.swift"
       - "Compositor/UI/CompositorSettingsView.swift"
+      - "Compositor/UI/LayersPanel.swift"
+      - "Compositor/CompositorApp.swift"
+      - "Compositor/Document/Filters.swift"
+      - "Compositor/Document/LayerAdjustment.swift"
   pull_request:
     branches: [automation/upstream-v2.0]
     paths:
