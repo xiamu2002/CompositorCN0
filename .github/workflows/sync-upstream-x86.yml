@@ -5,6 +5,7 @@ on:
     branches: [automation/upstream-v2.0, automation/upstream-v2.0-run]
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
+      - ".github/scripts/merge-localization.py"
   pull_request:
     branches: [automation/upstream-v2.0]
     paths:
@@ -38,40 +39,7 @@ jobs:
             echo "merged=false" >> "$GITHUB_OUTPUT"
           else
             if git merge --no-ff --no-commit -X theirs upstream/main; then
-              python3 - <<'PY'
-              import pathlib, re, subprocess
-              paths = [
-                  "Compositor/CompositorApp.swift",
-                  "Compositor/UI/FilterSheet.swift",
-                  "Compositor/UI/LayersPanel.swift",
-              ]
-              for path in paths:
-                  original = subprocess.check_output(["git", "show", "HEAD:" + path], text=True)
-                  merged = pathlib.Path(path).read_text()
-                  literals = set(re.findall(r'("(?:\\.|[^"\\])*")\\.localized', original))
-                  for literal in sorted(literals, key=len, reverse=True):
-                      merged = re.sub(re.escape(literal) + r'(?!\\s*\\.localized)',
-                                      lambda match: match.group(1) + ".localized", merged)
-                  if path.endswith("CompositorApp.swift"):
-                      merged = merged.replace('Button("\\(kind.rawValue)…")',
-                                               'Button(kind.localizedName + "…")')
-                      merged = merged.replace(
-                          'Button(session.history.canUndo ? "Undo \\(session.history.undoName)" : "Undo")',
-                          'Button(session.history.canUndo ? String(format: "Undo %@".localized, session.history.undoName.localized) : "Undo".localized)')
-                      merged = merged.replace(
-                          'Button(session.history.canRedo ? "Redo \\(session.history.redoName)" : "Redo")',
-                          'Button(session.history.canRedo ? String(format: "Redo %@".localized, session.history.redoName.localized) : "Redo".localized)')
-                  if path.endswith("FilterSheet.swift"):
-                      merged = merged.replace(
-                          '.help("Choose the \\(title.lowercased()) color")',
-                          '.help(String(format: "Choose the %@ color".localized, title.lowercased()))')
-                      merged = merged.replace(
-                          '.accessibilityLabel("\\(title) color")',
-                          '.accessibilityLabel(String(format: "%@ color".localized, title))')
-                      merged = merged.replace('Text("Light \\(index + 1)")',
-                                               'Text(String(format: "Light %ld".localized, index + 1))')
-                  pathlib.Path(path).write_text(merged)
-              PY
+              python3 .github/scripts/merge-localization.py
               git add Compositor/CompositorApp.swift Compositor/UI/FilterSheet.swift Compositor/UI/LayersPanel.swift
               git commit -m "Merge upstream main and preserve Chinese localization [skip ci]"
               git push origin HEAD:automation/upstream-v2.0
