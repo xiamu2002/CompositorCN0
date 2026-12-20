@@ -6,6 +6,9 @@ on:
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
       - ".github/scripts/merge-localization.py"
+      - "Compositor/zh-Hans.lproj/Localizable.strings"
+      - "Compositor/UI/FilterSheet.swift"
+      - "Compositor/UI/CompositorSettingsView.swift"
   pull_request:
     branches: [automation/upstream-v2.0]
     paths:
