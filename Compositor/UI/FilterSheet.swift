@@ -168,7 +168,7 @@ struct FilterSheet: View {
             case .scanlines:
                 scanlinesControls
             case .pixelate:
-                control("Cell Size", \.pixelSize, range: Pixelate.sizeRange, unit: "px", decimals: 0, logarithmic: true)
+                control("Cell Size".localized, \.pixelSize, range: Pixelate.sizeRange, unit: "px", decimals: 0, logarithmic: true)
             case .vignette:
                 HStack(spacing: 10) {
                     Text("Color").frame(width: labelWidth, alignment: .leading)
@@ -200,9 +200,9 @@ struct FilterSheet: View {
                 control("Color Noise".localized, \.reduceNoiseColor, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                     .help("How much colored speckle is smoothed into the colors around it")
             case .bloomGlow:
-                control("Amount", \.bloomAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
-                control("Radius", \.bloomRadius, range: 1...150, unit: "px", decimals: 0, logarithmic: true)
-                control("Threshold", \.bloomThreshold, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+                control("Amount".localized, \.bloomAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
+                control("Radius".localized, \.bloomRadius, range: 1...150, unit: "px", decimals: 0, logarithmic: true)
+                control("Threshold".localized, \.bloomThreshold, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                     .help("Raise the threshold to make only the brightest areas cast a glow".localized)
             case .tonalContrast:
                 control("Amount".localized, \.tonalAmount, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
