@@ -323,6 +323,8 @@ nonisolated struct FilterLayerSettings: Codable, Equatable, Sendable {
     var progressiveInverted = false
     var bloomAmount: Double = 40
     var bloomRadius: Double = 24
+    /// Projects before version 25 let every brightness contribute.
+    var bloomThreshold: Double?
     var rgbSplitDistance: Double = 10
     var rgbSplitBlur: Double = 0
     var rgbSplitAngle: Double = 0
@@ -346,6 +348,7 @@ nonisolated struct FilterLayerSettings: Codable, Equatable, Sendable {
         progressiveStart = settings.progressiveStart; progressiveEnd = settings.progressiveEnd
         progressiveRadial = settings.progressiveRadial; progressiveInverted = settings.progressiveInverted
         bloomAmount = settings.bloomAmount; bloomRadius = settings.bloomRadius
+        bloomThreshold = settings.bloomThreshold == 0 ? nil : settings.bloomThreshold
         rgbSplitDistance = settings.rgbSplitDistance; rgbSplitBlur = settings.rgbSplitBlur; rgbSplitAngle = settings.rgbSplitAngle
         rgbSplitRadial = settings.rgbSplitRadial; rgbSplitCenter = settings.rgbSplitCenter; rgbSplitReach = settings.rgbSplitReach
     }
@@ -357,6 +360,7 @@ nonisolated struct FilterLayerSettings: Codable, Equatable, Sendable {
         settings.progressiveStart = progressiveStart; settings.progressiveEnd = progressiveEnd
         settings.progressiveRadial = progressiveRadial; settings.progressiveInverted = progressiveInverted
         settings.bloomAmount = bloomAmount; settings.bloomRadius = bloomRadius
+        settings.bloomThreshold = bloomThreshold ?? 0
         settings.rgbSplitDistance = rgbSplitDistance; settings.rgbSplitBlur = rgbSplitBlur; settings.rgbSplitAngle = rgbSplitAngle
         settings.rgbSplitRadial = rgbSplitRadial; settings.rgbSplitCenter = rgbSplitCenter; settings.rgbSplitReach = rgbSplitReach
         if let vignette { settings = vignette.applied(to: settings) }
@@ -371,6 +375,7 @@ nonisolated struct FilterLayerSettings: Codable, Equatable, Sendable {
     var invalidField: String? {
         let points = [progressiveStart, progressiveEnd, rgbSplitCenter].compactMap { $0 }
         var shared = self
+        if shared.bloomThreshold == 0 { shared.bloomThreshold = nil }
         shared.vignette = nil; shared.tonal = nil; shared.lens = nil; shared.sharpen = nil; shared.reduceNoise = nil
         if shared != Self(shared.applied(to: FilterSettings())) || !points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) { return "filter" }
         if let vignette, vignette != VignetteLayerSettings(vignette.applied(to: FilterSettings())) { return "vignette" }
