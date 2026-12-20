@@ -158,7 +158,7 @@ private struct FilterSettingsPage: View {
                         .disabled(settings.hidden.isEmpty)
                 }
                 let shortcut = ShortcutSettings.shared.menu("f", modifiers: [.command])
-                Text("Hidden filters are still available in Search Commands\(shortcut.isNone ? "" : " (\(shortcut.label))").")
+                Text(String(format: "Hidden filters are still available in Search Commands%@.".localized, shortcut.isNone ? "" : " (\(shortcut.label))"))
                     .font(.callout).foregroundStyle(.secondary)
                 HStack(alignment: .top, spacing: 14) {
                     column("Filter & Adjustment Layer", filters: FilterMenuSettings.layerFilters)
@@ -172,11 +172,11 @@ private struct FilterSettingsPage: View {
 
     private func column(_ title: String, filters: [FilterKind]) -> some View {
         SettingsCard(spacing: 0, insets: EdgeInsets(top: 15, leading: 8, bottom: 10, trailing: 8)) {
-            Text(title).font(SettingsText.title).padding(.horizontal, 7)
+            Text(title.localized).font(SettingsText.title).padding(.horizontal, 7)
                 .accessibilityAddTraits(.isHeader)
             Divider().padding(.horizontal, 7).padding(.top, 11).padding(.bottom, 6)
             ForEach(filters, id: \.self) { kind in
-                FilterVisibilityRow(name: kind.rawValue, isVisible: Binding(get: { !settings.hidden.contains(kind) }, set: {
+                FilterVisibilityRow(name: kind.localizedName, isVisible: Binding(get: { !settings.hidden.contains(kind) }, set: {
                     settings.setVisible($0, for: kind)
                 }))
             }
