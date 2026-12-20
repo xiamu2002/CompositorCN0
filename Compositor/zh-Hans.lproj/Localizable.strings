@@ -1892,3 +1892,23 @@
 "16-Bit" = "16 位";
 /* 裁剪工具提示 */
 "Drag each corner onto the edge of something square · Drag inside to move · Enter apply · Escape cancel" = "将四个角分别拖到正方形物体的边缘 · 在内部拖动以移动 · 按 Enter 应用 · 按 Esc 取消";
+
+
+/* 上游新增滤镜与设置 */
+"Pixelate" = "像素化";
+"Retro Print" = "复古印刷";
+"Filters" = "滤镜";
+"Filter & Adjustment Layer" = "滤镜与调整图层";
+"Filter Only" = "仅滤镜";
+"Hidden filters are still available in Search Commands%@." = "隐藏的滤镜仍可在“搜索命令”中使用%@。";
+"Raise the threshold to make only the brightest areas cast a glow" = "提高阈值，让只有最亮的区域产生辉光";
+"Dot Size" = "网点大小";
+"Spacing of the diagonal halftone dots in layer pixels" = "以图层像素为单位设置斜向半色调网点的间距";
+"Ink" = "油墨量";
+"Strength of the halftone, deep shadows and warm paper highlights" = "控制半色调效果强度，呈现浓重阴影和温暖的纸张高光";
+"Fine colored grain, strongest in the midtones" = "细腻的彩色颗粒，主要集中在中间调";
+"Color Separation" = "色彩分版";
+"Offset the printing plates to give dots and edges colored fringes" = "偏移印版，为网点和边缘添加彩色错位效果";
+"Distress" = "磨损";
+"Add flecks and fine scratches where the ink has worn away" = "在油墨磨损处添加斑点和细微划痕";
+"Spread light from bright areas beneath the printed texture" = "在印刷纹理下方扩散亮部光线";
