@@ -95,13 +95,13 @@ struct LayersFooter: View {
             let filters = FilterMenuSettings.shared.visibleAdjustments
             if !filters.isEmpty {
                 FooterMenu(items: filters.map { kind in
-                    (kind.rawValue, { @MainActor in session.addAdjustment(kind) })
+                    (kind.localizedName, { @MainActor in session.addAdjustment(kind) })
                 }) { CheckerCircleIcon() }
                     .help("New filter layer".localized).accessibilityLabel("New filter layer".localized)
                     .disabled(!session.layersLookEditable)
             }
             FooterMenu(systemName: "sparkles", items: LayerEffectKind.allCases.map { kind in
-                (kind.rawValue + "…", { session.addEffect(kind) })
+                (kind.localizedName + "…", { session.addEffect(kind) })
             })
                 .help("Add layer effect".localized).accessibilityLabel("Layer effects")
                 .accessibilityIdentifier("layerEffects").disabled(!session.layersLookEditable || session.activeLayer?.isGroup != false || session.activeLayer?.asset == nil)
