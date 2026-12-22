@@ -48,15 +48,15 @@ struct FilterSheet: View {
                 CameraRawControls(session: session)
                     .frame(maxHeight: .infinity, alignment: .top)
             case .colorBalance:
-                Text("Shadows").font(.headline)
+                Text("Shadows".localized).font(.headline)
                 control("Cyan / Red".localized, \.colorBalance.shadowCyanRed, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.cyanRedTrack)
                 control("Magenta / Green".localized, \.colorBalance.shadowMagentaGreen, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.magentaGreenTrack)
                 control("Yellow / Blue".localized, \.colorBalance.shadowYellowBlue, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.yellowBlueTrack)
-                Text("Midtones").font(.headline)
+                Text("Midtones".localized).font(.headline)
                 control("Cyan / Red".localized, \.colorBalance.midCyanRed, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.cyanRedTrack)
                 control("Magenta / Green".localized, \.colorBalance.midMagentaGreen, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.magentaGreenTrack)
                 control("Yellow / Blue".localized, \.colorBalance.midYellowBlue, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.yellowBlueTrack)
-                Text("Highlights").font(.headline)
+                Text("Highlights".localized).font(.headline)
                 control("Cyan / Red".localized, \.colorBalance.highlightCyanRed, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.cyanRedTrack)
                 control("Magenta / Green".localized, \.colorBalance.highlightMagentaGreen, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.magentaGreenTrack)
                 control("Yellow / Blue".localized, \.colorBalance.highlightYellowBlue, range: ColorBalanceSettings.range, unit: "", decimals: 0, logarithmic: false, track: Self.yellowBlueTrack)
@@ -108,8 +108,8 @@ struct FilterSheet: View {
                 Text("Click and drag two points on canvas")
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 10) {
-                    Text("Shape")
-                    CompositorSegmentedPicker("Shape", selection: flag(\.progressiveRadial),
+                    Text("Shape".localized)
+                    CompositorSegmentedPicker("Shape".localized, selection: flag(\.progressiveRadial),
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
@@ -123,8 +123,8 @@ struct FilterSheet: View {
                     .help("Swap From and To: blur the start and sharpen toward the end".localized)
             case .rgbSplit:
                 HStack(spacing: 10) {
-                    Text("Shape")
-                    CompositorSegmentedPicker("Shape", selection: flag(\.rgbSplitRadial),
+                    Text("Shape".localized)
+                    CompositorSegmentedPicker("Shape".localized, selection: flag(\.rgbSplitRadial),
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
@@ -563,7 +563,7 @@ struct FilterSheet: View {
             control("Ring".localized, \.lens.bokehRing, range: 0...100, unit: "%", decimals: 0, logarithmic: false)
                 .help("Light gathered at each disc's rim, as some lenses draw it")
             HStack(spacing: 10) {
-                Text("Shape")
+                Text("Shape".localized)
                 Picker("Shape".localized, selection: Binding(get: { settings.lens.bokehShape }, set: { new in update { $0.lens.bokehShape = new } })) {
                     ForEach(BokehShape.allCases, id: \.self) { Text($0.rawValue.localized).tag($0) }
                 }
