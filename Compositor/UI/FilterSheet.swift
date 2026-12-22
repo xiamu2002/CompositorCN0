@@ -109,7 +109,7 @@ struct FilterSheet: View {
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 10) {
                     Text("Shape".localized)
-                    CompositorSegmentedPicker("Shape".localized, selection: flag(\.progressiveRadial),
+                    CompositorSegmentedPicker("Shape", selection: flag(\.progressiveRadial),
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
