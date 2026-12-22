@@ -50,6 +50,11 @@ for path in paths:
             'Text("Light \\(index + 1)")',
             'Text(String(format: "Light %ld".localized, index + 1))',
         )
+        # CompositorSegmentedPicker takes a LocalizedStringKey, not String.
+        merged = merged.replace(
+            'CompositorSegmentedPicker("Shape".localized,',
+            'CompositorSegmentedPicker("Shape",',
+        )
 
     merged_path.write_text(merged)
     print(f"Reapplied localization wrappers: {path}")
