@@ -19,7 +19,7 @@ for path in paths:
     for literal in sorted(literals, key=len, reverse=True):
         merged = re.sub(
             re.escape(literal) + r'(?!\s*\.localized)',
-            lambda match: match.group(1) + ".localized",
+            lambda match: match.group(0) + ".localized",
             merged,
         )
 
