@@ -124,7 +124,7 @@ struct FilterSheet: View {
             case .rgbSplit:
                 HStack(spacing: 10) {
                     Text("Shape".localized)
-                    CompositorSegmentedPicker("Shape".localized, selection: flag(\.rgbSplitRadial),
+                    CompositorSegmentedPicker("Shape", selection: flag(\.rgbSplitRadial),
                                              options: [false, true]) {
                         $0 ? Text("Radial") : Text("Linear")
                     }.fixedSize()
