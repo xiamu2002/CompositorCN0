@@ -18,6 +18,7 @@ on:
     branches: [automation/upstream-v2.0]
     paths:
       - ".github/workflows/sync-upstream-x86.yml"
+  workflow_dispatch:
 
 concurrency:
   group: upstream-x86-${{ github.ref }}
