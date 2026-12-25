@@ -1,5 +1,5 @@
 name: Sync upstream main and build Intel
-# Refresh trigger: fetch the latest upstream main before the Intel build.
+# Refresh trigger: sync upstream 2.2.1 and build Intel x86_64.
 
 on:
   push:
