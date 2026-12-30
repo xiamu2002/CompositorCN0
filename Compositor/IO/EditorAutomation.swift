@@ -380,7 +380,9 @@ final class EditorAutomation {
             guard session.activeLayer != nil else { throw Failure("Select a pixel layer first.") }
             await session.invertPixels()
         case "brush_stroke":
-            guard session.canPaint, let target = session.activeLayer, target.movie == nil,
+            guard let kind = BrushKind.allCases.first(where: { $0.rawValue.lowercased() == (args["brush"] as? String ?? "airbrush") })
+            else { throw Failure("Use airbrush, pen, pencil, or light for brush.") }
+            guard (session.canPaint || (kind == .light && session.canStartFirstBrushLayer)), session.activeLayer?.movie == nil,
                   let samples = args["points"] as? [[String: Any]], (1...256).contains(samples.count) else {
                 throw Failure("Select a paintable layer or mask and provide between 1 and 256 brush points.")
             }
@@ -395,25 +397,20 @@ final class EditorAutomation {
                 throw Failure("Brush settings are out of range or a point is too far outside the canvas.")
             }
             let fill = try color(args)
-            guard let kind = BrushKind.allCases.first(where: { $0.rawValue.lowercased() == (args["brush"] as? String ?? "airbrush") })
-            else { throw Failure("Use airbrush, pen, or pencil for brush.") }
-            let tool = session.tool, settings = session.brushSettings, mode = session.brushMode, brush = session.brushKind
+            let tool = session.tool, settings = session.brushSettings, mode = session.brushMode
             let previousError = session.brushError
             defer {
                 session.tool = tool
                 session.brushSettings = settings
                 session.brushMode = mode
-                session.brushKind = brush
-                session.brushSettings = settings
                 session.brushError = previousError
             }
             session.tool = .brush
             session.brushMode = .paint
-            session.brushKind = kind
             session.brushSettings = BrushSettings(diameter: diameter, hardness: hardness, red: fill.red,
                                                    green: fill.green, blue: fill.blue, opacity: opacity)
             session.brushError = nil
-            session.beginBrush(at: points[0])
+            session.beginBrush(at: points[0], tip: kind)
             for point in points.dropFirst() { session.continueBrush(at: point) }
             session.finishBrushImmediately()
             if let error = session.brushError { throw Failure(error) }

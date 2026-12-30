@@ -17,11 +17,10 @@ extension UTType {
 
 nonisolated struct ProjectManifest: Codable, Sendable {
     /// The format version new saves write.
-    static let current = 25
-    /// Every version `load` accepts: each one a release has written (1 through `current`), and 27 from the
-    /// GIF branch's own builds. Leaving out 15 and 16 once locked out projects saved by 1.5.4 and 1.5.5.
+    static let current = 28
+    /// Includes the Light brush preview (26) and the GIF branch's own builds (27).
     /// The package-header and manifest checks both read this, so they can't drift apart when `current` is bumped.
-    static let supported = Set(1...current).union([27])
+    static let supported = Set(1...current)
 
     var format = "com.compositor.project"
     var version = ProjectManifest.current
@@ -34,6 +33,23 @@ nonisolated struct ProjectManifest: Codable, Sendable {
     var layers: [ProjectLayerRecord]
     /// Alignment guides. Missing on versions 1–7.
     var guides: [CanvasGuide]? = nil
+}
+
+extension LayerBlendMode {
+    /// The v26 preview used Soft Light for PSD export. Keep its paint editable with the same approximation.
+    fileprivate static let lightPreview = CodingUserInfoKey(rawValue: "com.compositor.lightPreview")!
+
+    nonisolated init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let name = try container.decode(String.self)
+        if name == "Light", decoder.userInfo[Self.lightPreview] as? Bool == true {
+            self = .softLight
+        } else if let mode = Self(rawValue: name) {
+            self = mode
+        } else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Unknown layer blend mode.")
+        }
+    }
 }
 
 nonisolated struct ProjectLayerRecord: Codable, Sendable {
@@ -145,11 +161,11 @@ nonisolated enum ProjectError: LocalizedError {
     case invalid, version(Int), missingImage, tooLarge, encode
     var errorDescription: String? {
         switch self {
-        case .invalid: "This is not a valid Compositor project, or its metadata is damaged.".localized
-        case .version(let version): String(format: "This project uses format version %lld. This app supports versions 1–%lld and 27.".localized, Int64(version), Int64(ProjectManifest.current))
-        case .missingImage: "An image inside the project is missing or damaged. The current document has not been replaced.".localized
-        case .tooLarge: String(format: "This project exceeds the supported canvas, layer, file-size, or %lld-megapixel document limit.".localized, Int64(DocumentLimits.documentBudgetMegapixels))
-        case .encode: "An image could not be saved. The previous project has not been replaced.".localized
+        case .invalid: "This is not a valid Compositor project, or its metadata is damaged."
+        case .version(let version): "This project uses format version \(version). This app supports versions 1–\(ProjectManifest.current)."
+        case .missingImage: "An image inside the project is missing or damaged. The current document has not been replaced."
+        case .tooLarge: "This project exceeds the supported canvas, layer, file-size, or \(DocumentLimits.documentBudgetMegapixels)-megapixel document limit."
+        case .encode: "An image could not be saved. The previous project has not been replaced."
         }
     }
 }
@@ -315,7 +331,9 @@ actor ProjectStore {
         catch { throw ProjectError.invalid }
         guard header.format == "com.compositor.project" else { throw ProjectError.invalid }
         guard ProjectManifest.supported.contains(header.version) else { throw ProjectError.version(header.version) }
-        do { manifest = try JSONDecoder().decode(ProjectManifest.self, from: metadata) }
+        let decoder = JSONDecoder()
+        if header.version == 26 { decoder.userInfo[LayerBlendMode.lightPreview] = true }
+        do { manifest = try decoder.decode(ProjectManifest.self, from: metadata) }
         catch { throw ProjectError.invalid }
         try validate(manifest)
         var images: [UUID: ImportedImage] = [:]

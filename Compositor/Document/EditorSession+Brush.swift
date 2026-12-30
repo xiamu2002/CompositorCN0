@@ -40,6 +40,9 @@ extension EditorSession {
         let sourceLayer = pixelEditingLayer(for: layer)
         let stroke = try BrushStroke(layer: sourceLayer, mask: isMaskSelected, settings: settings, canvas: document.size,
                                      useGPU: useGPU, growsMask: growsMask)
+        if settings.kind == .light, !isMaskSelected, !settings.erasing {
+            stroke.lightSample = lightSampler(document, through: sourceLayer)
+        }
         func maskPixels(_ candidate: ImageLayer) -> Int {
             candidate.mask.map { $0.asset.image.width * $0.asset.image.height } ?? 0
         }
@@ -60,12 +63,30 @@ extension EditorSession {
         }
         return stroke
     }
+    var canStartFirstBrushLayer: Bool {
+        document?.layers.isEmpty == true && canEditLayers && selection?.isEmpty != true
+    }
+
     /// `pressure` is a pen's, 0–1; nil for a mouse or trackpad, which presses fully.
-    func beginBrush(at point: CGPoint, pressure: CGFloat? = nil) {
+    func beginBrush(at point: CGPoint, pressure: CGFloat? = nil, tip: BrushKind? = nil) {
         // Spot Healing and Clone Stamp rework image pixels; they have nothing to do on a mask.
         if tool == .blur, blurMode != .blur { beginWarp(at: point); return }
         guard tool == .brush || tool == .blur || (tool.isBrushTool && !isMaskSelected) else { return }
-        guard canPaint, let layer = activeLayer, let document else { brushError = paintRefusal; return }
+        let brushKind = tip ?? self.brushKind
+        if tool == .brush, brushKind == .light, brushMode == .paint, !isMaskSelected {
+            guard LightBrush.strength(brushSettings) > 0 else { return }
+            if canStartFirstBrushLayer {
+                // Group the first layer with its paint so one Undo returns to the empty canvas.
+                beginEdit("Light")
+                addBlankLayer()
+                firstBrushLayerID = activeLayerID
+            }
+        }
+        guard canPaint, let layer = activeLayer, let document else {
+            brushError = paintRefusal
+            if firstBrushLayerID != nil && brushStroke == nil { cancelBrush() }
+            return
+        }
         var sourceOffset: CGSize?
         if tool == .cloneStamp {
             guard let offset = cloneStrokeOffset(at: point) else {
@@ -77,9 +98,11 @@ extension EditorSession {
         finishOpacityEdit()
         do {
             var settings = brushSettings
-            settings.kind = tool == .brush ? brushKind : .airbrush
+            // On a mask or when erasing, Light acts like the Airbrush.
+            let useAirbrush = tool != .brush || (brushKind == .light && (brushMode == .erase || isMaskSelected))
+            settings.kind = useAirbrush ? .airbrush : brushKind
             settings.fromPen = pressure != nil
-            settings.usesAirbrushFalloff = tool == .brush && settings.kind == .airbrush
+            settings.usesAirbrushFalloff = tool == .brush && settings.kind.isRound
             settings.healing = tool == .spotHealing
             settings.erasing = tool == .brush && brushMode == .erase && !isMaskSelected
             settings.healingMode = spotHealingMode
@@ -88,7 +111,7 @@ extension EditorSession {
             // A pencil is always hard.
             if !settings.antialiased { settings.hardness = 1 }
             // The Pen and Pencil are what they are: their edges, and what a pen's pressure does, are their own.
-            if settings.kind != .airbrush {
+            if !settings.kind.isRound {
                 settings.hardness = 1
                 settings.antialiased = true
                 settings.pressureSize = false
@@ -112,6 +135,7 @@ extension EditorSession {
                 }
             }
             stroke.isBlur = tool == .blur
+            if settings.kind == .light { stroke.editName = "Light" }
             limitGrowth(of: stroke)
             // A layer scaled so far down that paint across the canvas would outgrow it, and a stroke starting past its
             // edges: the stroke is likely to outgrow it, so it starts on the layer at its displayed size rather than
@@ -120,6 +144,7 @@ extension EditorSession {
                 let resized = try makeRasterEdit(for: try Self.atDisplayedSize(stroke.layer), settings: settings,
                                                  growsMask: tool == .brush)
                 resized.originalLayer = stroke.originalLayer
+                resized.editName = stroke.editName
                 stroke = resized
             }
             brushStroke = stroke
@@ -134,7 +159,7 @@ extension EditorSession {
     }
     func continueBrush(at point: CGPoint, pressure: CGFloat? = nil) {
         if let warpStroke { warpStroke.append(point); lastBrushPoint?.point = point; brushRevision += 1; return }
-        guard let brushStroke else { return }
+        guard brushStroke != nil else { return }
         brushPointer = point
         if let pressure { brushPressure = pressure }
         guard let painted = smoothed(point) else { return }
@@ -236,6 +261,14 @@ extension EditorSession {
     }
 
     func cancelBrush() {
+        if let id = firstBrushLayerID {
+            firstBrushLayerID = nil
+            if let layer = document?.layers.first, layer.id == id, layer.asset == nil {
+                document?.layers.removeFirst()
+                activeLayerID = nil
+            }
+            endEdit()
+        }
         brushInput = []
         warpStroke = nil
         brushStroke = nil
@@ -275,6 +308,8 @@ extension EditorSession {
     /// stroke and other tools can start without awaiting full-image assembly.
     func commitPaintSnapshot(_ stroke: BrushStroke) throws {
         let result = try stroke.paintSnapshot()
+        // A selection or a clipped stroke can leave the new layer completely clear.
+        if stroke.settings.kind == .light && !result.hasPixels { return }
         guard result.transform.isValid,
               let index = document?.layers.firstIndex(where: { $0.id == stroke.layer.id }),
               let current = document?.layers[index], pixelEditTransformMatches(current, original: stroke.originalLayer) else { return }

@@ -398,6 +398,8 @@ private struct EditorStatusBar: View {
             } else if session.isImporting {
                 ProgressView().controlSize(.mini)
                 Text("Importing images…")
+            } else if session.tool == .brush, session.brushKind == .light, session.brushMode == .paint, !session.isMaskSelected {
+                Text("\(session.lightBrushAction) · D black and white · X swap · [ ] size · Shift-[ ] hardness · 1–0 opacity · Escape cancel")
             } else {
                 Text(hint(for: session))
             }

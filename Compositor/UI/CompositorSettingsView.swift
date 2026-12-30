@@ -94,7 +94,10 @@ struct SettingsWindowMarker: NSViewRepresentable {
 
 private struct GeneralSettings: View {
     @AppStorage(CompositorAppearance.defaultsKey) private var appearance = CompositorAppearance.dark
+    @AppStorage(DirectImageSave.defaultsKey) private var directImageSave = false
+    @AppStorage(DirectImageSave.qualityKey) private var jpegQuality = DirectImageSave.defaultQuality
     @AppStorage(MCPAccess.defaultsKey) private var access = MCPAccess.undecided
+    private let directImageSaveDescription = "Open a compatible PNG or JPEG, then press ⌘S to overwrite the original. Layered images and unsupported edits save as .comp projects."
     private let mcpDescription = "Lets AI apps view and edit your open projects."
 
     var body: some View {
@@ -110,6 +113,31 @@ private struct GeneralSettings: View {
                             option.apply()
                         }), options: CompositorAppearance.allCases) { Text($0.rawValue.localized) }
                         .fixedSize()
+                    }
+                }
+                SettingsCard {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Save edits to original images").font(SettingsText.title)
+                            Text(directImageSaveDescription).font(SettingsText.note).foregroundStyle(.secondary)
+                        }
+                        .accessibilityHidden(true)
+                        Spacer()
+                        Toggle("Save edits to original images", isOn: $directImageSave)
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                            .labelsHidden()
+                            .accessibilityHint(directImageSaveDescription)
+                    }
+                    if directImageSave {
+                        Divider()
+                        HStack {
+                            Text("JPEG quality").font(SettingsText.title)
+                            Spacer()
+                            AppSlider(value: $jpegQuality, in: 1...100, step: 1).frame(width: 150)
+                                .accessibilityLabel("JPEG quality")
+                            Text("\(Int(jpegQuality))%").monospacedDigit().frame(width: 48, alignment: .trailing)
+                        }
                     }
                 }
                 SettingsCard {
@@ -134,9 +162,6 @@ private struct GeneralSettings: View {
                     // though what's connected is kept for when it's turned on again.
                     ForEach(MCPClient.allCases, id: \.self) { MCPClientRow(client: $0, allowed: access == .allowed) }
                         .disabled(access != .allowed)
-                    if access != .allowed {
-                        Text("Turn on Allow MCP control to connect AI apps.").font(SettingsText.note).foregroundStyle(.secondary)
-                    }
                     if let problem = MCPConnect.shared.problem {
                         Text(problem.localized).font(SettingsText.note).foregroundStyle(.red)
                     }

@@ -77,7 +77,7 @@ final class CanvasView: NSView {
     private func blendMode(of layer: ImageLayer) -> LayerBlendMode {
         layer.id == normalBlendLayerID ? .normal : session.displayedBlendMode(for: layer)
     }
-    private let brushCursor = BrushCursorOverlay()
+    let brushCursor = BrushCursorOverlay()
     private var lastDragPoint: CGPoint?
     /// Where a middle-button pan last was (see otherMouseDown).
     private var middlePanPoint: CGPoint?
@@ -909,8 +909,7 @@ final class CanvasView: NSView {
             // Brush size ([ ]) and hardness (Shift-[ ]); with focus on the canvas its own keyDown handles them.
             guard (self.session.tool.isBrushTool), self.session.levels == nil, window.firstResponder !== self,
                   ["[", "]", "{", "}"].contains(key) else { return originalEvent }
-            if key == "[" || key == "]" { self.session.changeBrushSize(increase: key == "]") }
-            else { self.session.changeBrushHardness(increase: key == "}") }
+            self.stepBrushTip(key)
             return nil
         }
     }
@@ -1711,9 +1710,55 @@ final class CanvasView: NSView {
         addTrackingArea(area)
         hoverTrackingArea = area
     }
-    private func updateBrushCursor() {
+    /// The brush's size and hardness as last shown, with the tool and tip they belong to: a change to them alone, from
+    /// the options bar or a key, shows the circle at its new size for a moment, even with the pointer off the canvas.
+    private var shownBrushTip: (tool: NavigationTool, kind: BrushKind, diameter: CGFloat, hardness: CGFloat,
+                                field: EditorSession.BrushTipField?)?
+    private var brushTipPreviewTimer: Timer?
+    private var previewsHardness = false
+    private func clearBrushTipPreview() {
+        brushTipPreviewTimer?.invalidate()
+        brushTipPreviewTimer = nil
+        previewsHardness = false
+    }
+    private func previewBrushTip(for duration: TimeInterval, hardnessChanged: Bool) {
+        clearBrushTipPreview()
+        previewsHardness = hardnessChanged
+        let timer = Timer(timeInterval: duration, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.clearBrushTipPreview()
+                self?.updateBrushCursor()
+            }
+        }
+        brushTipPreviewTimer = timer
+        RunLoop.main.add(timer, forMode: .common)
+    }
+    private func stepBrushTip(_ key: String) {
+        if key == "[" || key == "]" { session.changeBrushSize(increase: key == "]") }
+        else { session.changeBrushHardness(increase: key == "}") }
+        updateBrushCursor(fromShortcut: true)
+    }
+    private func updateBrushCursor(fromShortcut: Bool = false) {
         let shows = session.tool.isBrushTool && !spaceHeld && !picking && !placingOnCanvas && middlePanPoint == nil && middleZoom == nil
         let diameter = session.brushStroke?.settings.diameter ?? session.brushSettings.diameter
+        let tip = (tool: session.tool, kind: session.brushKind, diameter: session.brushSettings.diameter,
+                   hardness: session.brushSettings.hardness, field: session.focusedBrushTipField)
+        // A focused field owns the preview through pauses between keystrokes. Committing it ends the preview.
+        if tip.field != nil || shownBrushTip?.field != nil || shownBrushTip?.tool != tip.tool
+            || shownBrushTip?.kind != tip.kind || brushTipDrag != nil {
+            clearBrushTipPreview()
+        } else if let shown = shownBrushTip, shown.diameter != tip.diameter || shown.hardness != tip.hardness,
+                  shows, session.brushStroke == nil {
+            // Clear the toolbar preview quickly. Allow more time to see each bracket-key step.
+            previewBrushTip(for: fromShortcut ? 0.6 : 0.3, hardnessChanged: shown.hardness != tip.hardness)
+        }
+        shownBrushTip = tip
+        let previewsBrushTip = tip.field != nil || brushTipPreviewTimer != nil
+        // Away from the canvas, the preview sits in the middle of what's shown of it.
+        let point = brushPointer ?? (previewsBrushTip ? CGPoint(x: visibleRect.midX, y: visibleRect.midY) : nil)
+        // The Pen and Pencil have edges of their own, and Anti-alias off is always hard: no ring for them.
+        let hasHardness = session.tool != .brush || (session.brushKind.isRound && session.brushSettings.antialiased)
+        let showsHardness = hasHardness && (brushTipDrag?.hardnessShown == true || tip.field == .hardness || previewsHardness)
         // Clone Stamp also marks where it is copying from and, between strokes, previews inside
         // the circle what a click would stamp there.
         var sample: CGPoint?
@@ -1728,10 +1773,10 @@ final class CanvasView: NSView {
                                        diameter: diameter, document: document)
             }
         }
-        brushCursor.update(point: shows ? brushPointer : nil, diameter: max(1, diameter * session.viewport.pointsPerPixel),
+        brushCursor.update(point: shows ? point : nil, diameter: max(1, diameter * session.viewport.pointsPerPixel),
                            sample: sample, preview: preview, previewOpacity: session.brushSettings.opacity,
                            tip: preview == nil ? nil : cloneTip(diameter: diameter, hardness: session.brushSettings.hardness),
-                           hardness: brushTipDrag?.hardnessShown == true ? session.brushSettings.hardness : nil)
+                           hardness: showsHardness ? session.brushSettings.hardness : nil)
     }
 
     private var cloneTipCache: (diameter: CGFloat, hardness: CGFloat, image: CGImage?)?
@@ -2571,8 +2616,9 @@ final class CanvasView: NSView {
             gradientDrag = nil
             Task { await session.commitGradient() }
         } else if session.tool == .crop, event.keyCode == 53 {
+            guard !event.isARepeat else { return }
+            session.escapeCrop(dragging: cropDrag != nil)
             cropDrag = nil
-            session.cancelCrop()
         } else if session.tool == .crop, [36, 76].contains(event.keyCode) {
             cropDrag = nil
             Task { await session.commitCrop() }
@@ -2644,11 +2690,9 @@ final class CanvasView: NSView {
             case "l": if !event.isARepeat { session.pressLassoKey(); refreshLassoCursor() }
             case let key? where Int(key) != nil && session.usesOpacityKeys:
                 session.typeOpacityDigit(Int(key) ?? 0)
-            case "[" where session.tool.isBrushTool: session.changeBrushSize(increase: false)
-            case "]" where session.tool.isBrushTool: session.changeBrushSize(increase: true)
             // Shift turns [ and ] into { and }.
-            case "{" where session.tool.isBrushTool: session.changeBrushHardness(increase: false)
-            case "}" where session.tool.isBrushTool: session.changeBrushHardness(increase: true)
+            case let key? where session.tool.isBrushTool && ["[", "]", "{", "}"].contains(key):
+                stepBrushTip(key)
             case "a": session.selectTool(.idle)
             case "r": session.selectTool(.blur)
             case "c": session.selectTool(.crop)
