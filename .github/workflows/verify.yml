@@ -2,6 +2,9 @@ name: Verify
 
 on:
   push:
+    branches-ignore:
+      - automation/upstream-v2.0
+      - automation/upstream-v2.0-run
   pull_request:
   # Weekly, and by hand from the Actions tab, every suite runs, the filter suites included.
   schedule:
@@ -113,6 +116,7 @@ jobs:
       - name: Allow UI automation
         run: sudo automationmodetool enable-automationmode-without-authentication
 
+      # Take screenshots
       - name: Take screenshots
         run: >
           xcodebuild test
