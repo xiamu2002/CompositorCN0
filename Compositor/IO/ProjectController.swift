@@ -534,16 +534,16 @@ final class ProjectController {
         if let direct, direct.original.matches(direct.snapshot) { return await writeDirectImage(direct) }
         let alert = NSAlert()
         if let url = direct?.original.source.target.url {
-            alert.messageText = "Overwrite “\(url.lastPathComponent)”?"
-            alert.informativeText = "Saving will replace the original image. To keep both, cancel and choose File › Save As."
-            alert.addButton(withTitle: "Overwrite")
+            alert.messageText = String.localizedStringWithFormat(NSLocalizedString("Overwrite “%@”?", comment: ""), url.lastPathComponent)
+            alert.informativeText = "Saving will replace the original image. To keep both, cancel and choose File › Save As.".localized
+            alert.addButton(withTitle: "Overwrite".localized)
         } else {
-            alert.messageText = "Save changes to \(savePromptName)?"
-            alert.informativeText = "Your changes will be lost if you don’t save them."
-            alert.addButton(withTitle: "Save")
+            alert.messageText = String.localizedStringWithFormat(NSLocalizedString("Save changes to %@?", comment: ""), savePromptName)
+            alert.informativeText = "Your changes will be lost if you don’t save them.".localized
+            alert.addButton(withTitle: "Save".localized)
         }
-        alert.addButton(withTitle: "Cancel")
-        alert.addButton(withTitle: "Don’t Save")
+        alert.addButton(withTitle: "Cancel".localized)
+        alert.addButton(withTitle: "Don’t Save".localized)
         let response = await show(alert)
         if response == .alertFirstButtonReturn {
             if let direct { return await writeDirectImage(direct) }

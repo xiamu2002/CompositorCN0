@@ -1911,3 +1911,12 @@
 "Distress" = "磨损";
 "Add flecks and fine scratches where the ink has worn away" = "在油墨磨损处添加斑点和细微划痕";
 "Spread light from bright areas beneath the printed texture" = "在印刷纹理下方扩散亮部光线";
+
+/* 原图直接保存设置 */
+"Save edits to original images" = "将编辑保存到原图";
+"Open a compatible PNG or JPEG, then press ⌘S to overwrite the original. Layered images and unsupported edits save as .comp projects." = "打开兼容的 PNG 或 JPEG 后，按 ⌘S 即可覆盖原图。包含图层的图像以及不支持直接保存的编辑内容将保存为 .comp 项目。";
+
+/* 关闭画布时的保存确认 */
+"Overwrite “%@”?" = "要覆盖“%@”吗？";
+"Saving will replace the original image. To keep both, cancel and choose File › Save As." = "保存将替换原图。如需保留原图和修改后的版本，请取消并选择“文件 › 另存为”。";
+"Overwrite" = "覆盖";
