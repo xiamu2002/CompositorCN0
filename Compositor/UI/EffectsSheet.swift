@@ -7,6 +7,18 @@ struct EffectsSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
+            if let color = session.editingEffects.color(kind) {
+                HStack {
+                    Text("Color")
+                    Spacer()
+                    Button { session.openEffectColorPicker(kind) } label: {
+                        ColorSwatch(color: Color(red: Double(color.red), green: Double(color.green), blue: Double(color.blue)))
+                    }
+                    .buttonStyle(.plain)
+                    .help(kind.rawValue + " color")
+                    .accessibilityLabel(kind.rawValue + " color")
+                }
+            }
             switch kind {
             case .stroke: stroke
             case .shadow: shadow
@@ -31,14 +43,8 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var stroke: some View {
-        let effect = session.editingEffects.stroke
-        HStack {
-            Text("Stroke").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.stroke) }
-        }
-        if let effect {
-            slider("Size".localized, value: Binding(get: { effect.size }, set: { size in
+        if let effect = session.editingEffects.stroke {
+            slider("Size", value: Binding(get: { effect.size }, set: { size in
                 session.changeEffects { $0.stroke?.size = size }
             }), range: 0...20, inputRange: 0...StrokeEffect.maxSize, unit: "px")
             slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
@@ -58,14 +64,8 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var shadow: some View {
-        let effect = session.editingEffects.shadow
-        HStack {
-            Text("Drop Shadow").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.shadow) }
-        }
-        if let effect {
-            slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
+        if let effect = session.editingEffects.shadow {
+            slider("Opacity", value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
                 session.changeEffects { $0.shadow?.opacity = Double(value) / 100 }
             }), range: 0...100, unit: "%")
             slider("Angle".localized, value: Binding(get: { effect.angle }, set: { angle in
@@ -81,28 +81,16 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var colorOverlay: some View {
-        let effect = session.editingEffects.colorOverlay
-        HStack {
-            Text("Color Overlay").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.colorOverlay) }
-        }
-        if let effect {
-            slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
+        if let effect = session.editingEffects.colorOverlay {
+            slider("Opacity", value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
                 session.changeEffects { $0.colorOverlay?.opacity = Double(value) / 100 }
             }), range: 0...100, unit: "%")
         }
     }
 
     @ViewBuilder private var innerShadow: some View {
-        let effect = session.editingEffects.innerShadow
-        HStack {
-            Text("Inner Shadow").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.innerShadow) }
-        }
-        if let effect {
-            slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
+        if let effect = session.editingEffects.innerShadow {
+            slider("Opacity", value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
                 session.changeEffects { $0.innerShadow?.opacity = Double(value) / 100 }
             }), range: 0...100, unit: "%")
             slider("Angle".localized, value: Binding(get: { effect.angle }, set: { angle in
@@ -118,14 +106,8 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var outerGlow: some View {
-        let effect = session.editingEffects.outerGlow
-        HStack {
-            Text("Outer Glow").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.outerGlow) }
-        }
-        if let effect {
-            slider("Size".localized, value: Binding(get: { effect.size }, set: { size in
+        if let effect = session.editingEffects.outerGlow {
+            slider("Size", value: Binding(get: { effect.size }, set: { size in
                 session.changeEffects { $0.outerGlow?.size = size }
             }), range: 0...100, inputRange: 0...500, unit: "px")
             slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
@@ -135,14 +117,8 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var innerGlow: some View {
-        let effect = session.editingEffects.innerGlow
-        HStack {
-            Text("Inner Glow").font(.headline)
-            Spacer()
-            if effect != nil { swatch(.innerGlow) }
-        }
-        if let effect {
-            slider("Size".localized, value: Binding(get: { effect.size }, set: { size in
+        if let effect = session.editingEffects.innerGlow {
+            slider("Size", value: Binding(get: { effect.size }, set: { size in
                 session.changeEffects { $0.innerGlow?.size = size }
             }), range: 0...100, inputRange: 0...500, unit: "px")
             slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
@@ -152,23 +128,11 @@ struct EffectsSheet: View {
     }
 
     @ViewBuilder private var fill: some View {
-        Text("Fill").font(.headline)
         if let effect = session.editingEffects.fill {
             slider("Opacity".localized, value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
                 session.changeEffects { $0.fill?.opacity = Double(value) / 100 }
             }), range: 0...100, unit: "%")
         }
-    }
-
-    /// The effect's color, opened in the app's own picker.
-    private func swatch(_ kind: LayerEffectKind) -> some View {
-        let color = session.editingEffects.color(kind)
-        return Button { session.openEffectColorPicker(kind) } label: {
-            ColorSwatch(color: Color(red: Double(color?.red ?? 0), green: Double(color?.green ?? 0), blue: Double(color?.blue ?? 0)))
-        }
-        .buttonStyle(.plain)
-        .help(String.localizedStringWithFormat(NSLocalizedString("%@ color", comment: ""), kind.rawValue.localized))
-        .accessibilityLabel(String.localizedStringWithFormat(NSLocalizedString("%@ color", comment: ""), kind.rawValue.localized))
     }
 
     private func slider(_ title: String, value: Binding<CGFloat>, range: ClosedRange<CGFloat>,
