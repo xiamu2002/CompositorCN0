@@ -267,6 +267,10 @@ nonisolated enum LayerEffectKind: String, CaseIterable, Sendable {
     case fill = "Fill"
 }
 
+extension LayerEffectKind {
+    var localizedName: String { rawValue.localized }
+}
+
 struct LayerEffectSelection: Equatable {
     let layerID: UUID
     let kind: LayerEffectKind
